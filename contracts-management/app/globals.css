@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f0f0f0;
+  --foreground: #1a1a1a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-barlow);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Impact theme palette: violet-* is remapped to the near-black accent, slate-* to neutral greys */
+@theme {
+  --color-violet-50: #f5f5f5;
+  --color-violet-100: #ebebeb;
+  --color-violet-200: #d9d9d9;
+  --color-violet-300: #bdbdbd;
+  --color-violet-400: #8c8c8c;
+  --color-violet-500: #1a1a1a;
+  --color-violet-600: #1a1a1a;
+  --color-violet-700: #3d3d3d;
+  --color-violet-800: #0f0f0f;
+  --color-violet-900: #0a0a0a;
+  --color-violet-950: #050505;
+
+  --color-slate-50: #f7f7f7;
+  --color-slate-100: #f0f0f0;
+  --color-slate-200: #e3e3e3;
+  --color-slate-300: #cccccc;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #666666;
+  --color-slate-600: #4d4d4d;
+  --color-slate-700: #333333;
+  --color-slate-800: #262626;
+  --color-slate-900: #1a1a1a;
+  --color-slate-950: #0d0d0d;
+
+  /* Secondary accent used for highlights (Impact yellow) */
+  --color-highlight: #f0c417;
+  --color-highlight-soft: #fdf6d8;
+
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 24px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
