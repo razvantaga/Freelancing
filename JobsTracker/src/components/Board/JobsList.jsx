@@ -65,27 +65,26 @@ export default function JobsList({ name, status, statusClass, jobs, onMove, onOr
                     }
                 }}
                 onDrop={handleDrop}
-                className={`rounded-2xl border max-h-max transition-colors ${isDragOver ? "border-indigo-300 bg-indigo-50/60 ring-2 ring-indigo-500/20" : "border-slate-200/80 bg-slate-50/80"}`}
+                className={`max-h-max snap-start rounded-xl bg-column transition-shadow ${isDragOver ? "shadow-[inset_0_0_0_2px_var(--color-focus)]" : ""}`}
             >
 
-                <div className="px-4 pb-1 pt-4">
+                <div className="px-3 pb-1 pt-3">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                            <span className={`h-2.5 w-2.5 rounded-full  ${statusClass}`}></span>
-                            <h2 className="text-sm font-semibold text-slate-800"> {name} </h2>
+                        <div className="flex items-center gap-2">
+                            <span className={`h-2 w-2 rounded-full ${statusClass}`}></span>
+                            <h2 className="text-[13px] font-semibold text-ink"> {name} </h2>
+                            <span className="badge px-1.5"> {jobs.length} </span>
                         </div>
-
-                        <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200"> {jobs.length} </span>
                     </div>
                 </div>
 
-                <div className="space-y-3 p-3">
+                <div className="space-y-2 p-2">
                     {jobs.map(job => <Job key={job.id} job={job} setJobApplication={setJobApplication} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={onDelete} onView={(selectedJob) => setSelectedJob(selectedJob)} onDrop={event => handleJobDrop(event, job.id)} onDragStart={event => {
                         event.dataTransfer.effectAllowed = "move";
                         event.dataTransfer.setData("text/plain", String(job.id));
                     }} />)}
                     {jobs.length === 0 && (
-                        <div className="rounded-xl border-2 border-dashed border-slate-200 bg-white/60 px-3 py-8 text-center text-xs font-medium text-slate-400">
+                        <div className="rounded-lg border border-dashed border-line-strong/50 px-3 py-8 text-center text-xs font-medium text-ink-subdued">
                             Drop applications here
                         </div>
                     )}

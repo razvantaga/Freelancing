@@ -99,42 +99,42 @@ export default function CalendarSide({ jobApplications = [] }) {
 
 
     return (
-        <div className="lg:col-span-3 bg-slate-50/60 p-6 border-t lg:border-t-0 lg:border-l border-slate-200/80">
-            <h2 className="text-base font-semibold text-slate-900 mb-1">Events for today</h2>
-            <p className="text-xs text-indigo-600 font-semibold uppercase tracking-wide mb-5">{todayFormatted}</p>
+        <div className="lg:col-span-3 bg-surface-subdued p-4 sm:p-5 border-t lg:border-t-0 lg:border-l border-line">
+            <h2 className="text-[13px] font-semibold text-ink mb-0.5">Events for today</h2>
+            <p className="text-xs text-ink-subdued mb-3">{todayFormatted}</p>
 
-            <div className="space-y-4">
+            <div className="space-y-2">
                 {sortedEvents.length === 0 && sortedFeaturedEvents.length === 0 && (
-                    <div className="rounded-xl border border-dashed border-slate-200 bg-white p-4 text-sm text-slate-500">
+                    <div className="rounded-lg border border-dashed border-line-strong/50 p-3 text-[13px] text-ink-subdued">
                         No upcoming events for today.
                     </div>
                 )}
 
                 {sortedEvents.map((event) => (
-                    <div key={event.id} className="flex items-start space-x-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-slate-300">
+                    <div key={event.id} className="card card-interactive flex items-start gap-2.5 p-3">
                         <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500"></div>
                         <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-slate-900">{event.job.position} at {event.job.company?.name || "Company"}</p>
-                            <p className="mt-0.5 text-xs text-slate-500">{formatTime(event.date)} - {event.interviewType}</p>
+                            <p className="truncate text-[13px] font-semibold text-ink">{event.job.position} at {event.job.company?.name || "Company"}</p>
+                            <p className="mt-0.5 text-xs text-ink-subdued">{formatTime(event.date)} - {event.interviewType}</p>
                         </div>
                     </div>
                 ))}
             </div>
 
-            <h2 className="text-base font-semibold text-slate-900 mt-8 mb-4">Upcoming events</h2>
-            <div className="space-y-4">
+            <h2 className="text-[13px] font-semibold text-ink mt-6 mb-3">Upcoming events</h2>
+            <div className="space-y-2">
                 {sortedFeaturedEvents.length === 0 && (
-                    <div className="rounded-xl border border-dashed border-slate-200 bg-white p-4 text-sm text-slate-500">
+                    <div className="rounded-lg border border-dashed border-line-strong/50 p-3 text-[13px] text-ink-subdued">
                         No future events.
                     </div>
                 )}
 
                 {sortedFeaturedEvents.map((event) => (
-                    <div key={`${event.type}-${event.id}`} className="flex items-start space-x-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-slate-300">
-                        <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></div>
+                    <div key={`${event.type}-${event.id}`} className="card card-interactive flex items-start gap-2.5 p-3">
+                        <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-500"></div>
                         <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-slate-900">{event.job.position} at {event.job.company?.name || "Company"}</p>
-                            <p className="mt-0.5 text-xs text-slate-500">
+                            <p className="truncate text-[13px] font-semibold text-ink">{event.job.position} at {event.job.company?.name || "Company"}</p>
+                            <p className="mt-0.5 text-xs text-ink-subdued">
                                 {event.date} - {formatTime(event.date)} - {event.type === "interview" ? event.interviewType : event.type === "applied" ? "Applied" : "Offer received"}
                             </p>
                         </div>
@@ -142,8 +142,8 @@ export default function CalendarSide({ jobApplications = [] }) {
                 ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-200/80">
-                <p className="text-xs text-slate-400 text-center">Fus orar: EET (Bucharest)</p>
+            <div className="mt-6 pt-4 border-t border-line">
+                <p className="text-xs text-ink-subdued text-center">Fus orar: EET (Bucharest)</p>
             </div>
         </div>
     )

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FiX } from "react-icons/fi";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -283,76 +284,76 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm" onClick={() => setFormModal(false)}>
-            <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-900/5" onClick={event => event.stopPropagation()} >
-                <div className="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <div className="overlay z-50 flex items-center justify-center p-4" onClick={() => setFormModal(false)}>
+            <div className="modal max-w-2xl" onClick={event => event.stopPropagation()} >
+                <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
                     <div>
-                        <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+                        <h2 className="text-base font-semibold text-ink">
                             {isEditing ? "Edit application" : "Add application"}
                         </h2>
 
-                        <p className="mt-0.5 text-sm text-slate-500">
+                        <p className="mt-0.5 text-[13px] text-ink-subdued">
                             {isEditing ? "Update the details of this application." : "Add a new job application to your board."}
                         </p>
                     </div>
 
-                    <button type="button" onClick={() => setFormModal(false)} className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40" aria-label="Close modal" > ✕ </button>
+                    <button type="button" onClick={() => setFormModal(false)} className="btn-plain" aria-label="Close modal" ><FiX size={16} /></button>
                 </div>
 
                 <form onSubmit={(e) => handleSubmit(e)}>
-                    <div className="max-h-[70vh] space-y-5 overflow-y-auto px-6 py-5">
+                    <div className="max-h-[70vh] space-y-4 overflow-y-auto px-5 py-4">
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <label htmlFor="position" className="mb-1.5 block text-sm font-medium text-slate-700">Job position</label>
+                                <label htmlFor="position" className="field-label">Job position</label>
                                 <input id="position" name="position" type="text" value={formData.position} onChange={handleChange} placeholder="Frontend Developer"
-                                    className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${errors.position ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                    className={`input ${errors.position ? "input-error" : ""}`}
                                 />
-                                {errors.position && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.position}</div>)}
+                                {errors.position && (<div className="field-error">{errors.position}</div>)}
                             </div>
 
                             <div>
-                                <label htmlFor="company" className="mb-1.5 block text-sm font-medium text-slate-700">Company</label>
+                                <label htmlFor="company" className="field-label">Company</label>
                                 <input id="company" name="company" type="text" value={formData.company} onChange={handleChange} placeholder="Google"
-                                    className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${errors.company ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                    className={`input ${errors.company ? "input-error" : ""}`}
                                 />
-                                {errors.company && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.company}</div>)}
+                                {errors.company && (<div className="field-error">{errors.company}</div>)}
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <label htmlFor="location" className="mb-1.5 block text-sm font-medium text-slate-700">Location</label>
+                                <label htmlFor="location" className="field-label">Location</label>
                                 <input id="location" name="location" type="text" value={formData.location} onChange={handleChange} placeholder="Bucharest, Romania"
-                                    className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${errors.location ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                    className={`input ${errors.location ? "input-error" : ""}`}
                                 />
-                                {errors.location && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.location}</div>)}
+                                {errors.location && (<div className="field-error">{errors.location}</div>)}
                             </div>
 
                             <div>
-                                <label htmlFor="workType" className="mb-1.5 block text-sm font-medium text-slate-700">Work type</label>
+                                <label htmlFor="workType" className="field-label">Work type</label>
                                 <select id="workType" name="workType" value={formData.workType} onChange={handleChange}
-                                    className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:ring-4 ${errors.workType ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                    className={`input ${errors.workType ? "input-error" : ""}`}
                                 >
                                     <option value="Remote">Remote</option>
                                     <option value="Hybrid">Hybrid</option>
                                     <option value="On-site">On-site</option>
                                 </select>
-                                {errors.workType && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.workType}</div>)}
+                                {errors.workType && (<div className="field-error">{errors.workType}</div>)}
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <label htmlFor="salaryMin" className="mb-1.5 block text-sm font-medium text-slate-700">Min salary</label>
+                                <label htmlFor="salaryMin" className="field-label">Min salary</label>
                                 <input id="salaryMin" name="salaryMin" type="number" min="0" value={formData.salaryMin} onChange={handleChange} placeholder="65000"
-                                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                                    className="input"
                                 />
                             </div>
 
                             <div>
-                                <label htmlFor="salaryMax" className="mb-1.5 block text-sm font-medium text-slate-700">Max salary</label>
+                                <label htmlFor="salaryMax" className="field-label">Max salary</label>
                                 <input id="salaryMax" name="salaryMax" type="number" min="0" value={formData.salaryMax} onChange={handleChange} placeholder="85000"
-                                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                                    className="input"
                                 />
                             </div>
 
@@ -360,15 +361,15 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <label htmlFor="priority" className="mb-1.5 block text-sm font-medium text-slate-700">Priority</label>
+                                <label htmlFor="priority" className="field-label">Priority</label>
                                 <select id="priority" name="priority" value={formData.priority} onChange={handleChange}
-                                    className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:ring-4 ${errors.priority ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                    className={`input ${errors.priority ? "input-error" : ""}`}
                                 >
                                     <option value="high">High</option>
                                     <option value="medium">Medium</option>
                                     <option value="low">Low</option>
                                 </select>
-                                {errors.priority && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.priority}</div>)}
+                                {errors.priority && (<div className="field-error">{errors.priority}</div>)}
                             </div>
                             {/* <div>
                                 <label htmlFor="status" className="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
@@ -384,9 +385,9 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                             </div> */}
 
                             <div>
-                                <label htmlFor="salaryCurrency" className="mb-1.5 block text-sm font-medium text-slate-700">Currency</label>
+                                <label htmlFor="salaryCurrency" className="field-label">Currency</label>
                                 <select id="salaryCurrency" name="salaryCurrency" value={formData.salaryCurrency} onChange={handleChange}
-                                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                                    className="input"
                                 >
                                     <option value="USD">USD</option>
                                     <option value="EUR">EUR</option>
@@ -396,35 +397,35 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                         </div>
 
                         <div>
-                            <label htmlFor="tags" className="mb-1.5 block text-sm font-medium text-slate-700">Tags</label>
+                            <label htmlFor="tags" className="field-label">Tags</label>
                             <input id="tags" name="tags" type="text" value={formData.tags} onChange={handleChange} placeholder="React, TypeScript, Design"
-                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                                className="input"
                             />
                         </div>
 
                         <div>
-                            <label htmlFor="jobUrl" className="mb-1.5 block text-sm font-medium text-slate-700">Job posting URL</label>
+                            <label htmlFor="jobUrl" className="field-label">Job posting URL</label>
                             <input id="jobUrl" name="jobUrl" type="url" value={formData.jobUrl} onChange={handleChange} placeholder="https://company.com/jobs/..."
-                                className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${errors.jobUrl ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                className={`input ${errors.jobUrl ? "input-error" : ""}`}
                             />
-                            {errors.jobUrl && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.jobUrl}</div>)}
+                            {errors.jobUrl && (<div className="field-error">{errors.jobUrl}</div>)}
                         </div>
 
                         <div>
-                            <label htmlFor="notes" className="mb-1.5 block text-sm font-medium text-slate-700">Notes</label>
+                            <label htmlFor="notes" className="field-label">Notes</label>
                             <textarea id="notes" name="notes" value={formData.notes} onChange={handleChange} rows="4" placeholder="Add notes about this application..."
-                                className={`w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${errors.notes ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10"}`}
+                                className={`input ${errors.notes ? "input-error" : ""}`}
                             />
-                            {errors.notes && (<div className="mt-1.5 text-xs font-medium text-rose-600">{errors.notes}</div>)}
+                            {errors.notes && (<div className="field-error">{errors.notes}</div>)}
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 rounded-b-2xl border-t border-slate-100 bg-slate-50/60 px-6 py-4">
-                        <button type="button" onClick={() => setFormModal(false)} className="inline-flex h-10 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
+                    <div className="flex items-center justify-end gap-2 border-t border-line px-5 py-3">
+                        <button type="button" onClick={() => setFormModal(false)} className="btn">
                             Cancel
                         </button>
 
-                        <button type="submit" className="inline-flex h-10 items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
+                        <button type="submit" className="btn btn-primary">
                             {isEditing ? "Save changes" : "Add application"}
                         </button>
                     </div>

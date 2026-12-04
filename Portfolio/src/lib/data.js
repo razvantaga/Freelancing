@@ -20,6 +20,9 @@ import {
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons.jsx'
 import profilePhoto from '../assets/profile.jpg'
 import cvFile from '../assets/Taga-Stefan-Razvan.pdf'
+import contractsManagerImage from '../assets/project-contracts-manager.png'
+import jobsTrackerImage from '../assets/project-jobs-tracker.png'
+import crmImage from '../assets/project-crm.png'
 
 // Placeholder personal data: replace with real values
 export const PROFILE = {
@@ -54,35 +57,37 @@ export const NAV_LINKS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export const CATEGORIES = ['Toate', 'Laravel', 'React', 'Next.js', 'Full-Stack']
+export const CATEGORIES = ['Toate', 'Laravel', 'React.js', 'Next.js', 'Full-Stack']
 
 export const PROJECTS = [
-  {
-    title: 'Platformă E-commerce',
-    description: 'Magazin online de produse personalizate cu coș de cumpărături, plăți online, gestiune stocuri și panou de administrare pentru comenzi.',
-    category: 'Laravel',
-    tags: ['React', 'Laravel', 'MySQL'],
-    icon: ShoppingCart,
-    gradient: 'from-indigo-600/40 to-blue-500/20',
-    github: '#',
-    demo: '#',
-  },
+  // {
+  //   title: 'Platformă E-commerce',
+  //   description: 'Magazin online de produse personalizate cu coș de cumpărături, plăți online, gestiune stocuri și panou de administrare pentru comenzi.',
+  //   category: 'Laravel',
+  //   tags: ['React', 'Laravel', 'MySQL'],
+  //   icon: ShoppingCart,
+  //   gradient: 'from-indigo-600/40 to-blue-500/20',
+  //   github: '#',
+  //   demo: '#',
+  // },
   {
     title: 'Contracts Manager SaaS',
     description: 'Aplicație de management al contractelor, roluri, autentificare și API Laravel consumat din Next.js.',
-    category: 'Full-Stack',
+    category: 'Next.js',
     tags: ['Next.js', 'Sanctum'],
     icon: ListTodo,
+    image: contractsManagerImage,
     gradient: 'from-indigo-600/40 to-purple-500/20',
     github: '#',
     demo: '#',
   },
   {
-    title: 'Jobs Trucker',
+    title: 'Jobs Tracker',
     description: 'Aplicație de management al joburilor, aplicarile la joburi, situatia interviurilor si calendar interactiv.',
-    category: 'Full-Stack',
+    category: 'React.js',
     tags: ['React.js', 'REST API'],
     icon: ListTodo,
+    image: jobsTrackerImage,
     gradient: 'from-indigo-600/40 to-purple-500/20',
     github: '#',
     demo: '#',
@@ -90,9 +95,10 @@ export const PROJECTS = [
   {
     title: 'CRM Intern',
     description: 'Sistem de gestiune a clienților cu pipeline de vânzări, istoric de interacțiuni și rapoarte lunare.',
-    category: 'Full-Stack',
-    tags: ['React', 'REST API'],
+    category: 'React.js',
+    tags: ['React.js', 'REST API'],
     icon: Users,
+    image: crmImage,
     gradient: 'from-blue-600/40 to-indigo-500/20',
     github: '#',
     demo: '#',

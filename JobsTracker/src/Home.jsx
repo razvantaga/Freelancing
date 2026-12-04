@@ -177,20 +177,22 @@ function Home() {
   }, [canUndo, showShortcuts, showCommandPalette, undoLastOperation, runShortcutAction]);
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 antialiased font-sans">
-      <div className="max-w-[1600px] mx-auto px-4 py-6 sm:px-6 lg:px-8">
-        <Header
-          applications={jobApplications}
-          currentTab={currentTab}
-          setCurrentTab={setCurrentTab}
-          canUndo={canUndo}
-          onUndo={undoLastOperation}
-          onShowShortcuts={() => setShowShortcuts(true)}
-          showShortcuts={showShortcuts}
-          onCloseShortcuts={() => setShowShortcuts(false)}
-          onOpenCommandPalette={() => setShowCommandPalette(true)}
-        />
+    <div className="min-h-screen bg-canvas text-ink antialiased font-sans">
+      <Header
+        applications={jobApplications}
+        currentTab={currentTab}
+        setCurrentTab={setCurrentTab}
+        canUndo={canUndo}
+        onUndo={undoLastOperation}
+        onShowShortcuts={() => setShowShortcuts(true)}
+        showShortcuts={showShortcuts}
+        onCloseShortcuts={() => setShowShortcuts(false)}
+        onOpenCommandPalette={() => setShowCommandPalette(true)}
+        onAddApplication={() => runShortcutAction("new-application", "applications")}
+        onScheduleInterview={() => runShortcutAction("new-event", "calendar")}
+      />
 
+      <div className="max-w-[1600px] mx-auto px-4 pt-5 pb-8 sm:px-6 lg:px-8">
         {currentTab === "applications" && <Board
           jobApplications={jobApplications}
           setJobApplications={updateJobApplications}

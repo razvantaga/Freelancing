@@ -18,15 +18,15 @@ export default function Asidebar({ activeTab, setActiveTab }) {
 
     return (
         // Folosim <aside> semantic și flexbox pentru a împinge footer-ul în jos
-        <aside className="flex flex-col justify-between w-64 min-h-screen bg-white border-r border-slate-200 p-6 text-slate-600">
+        <aside className="flex flex-col justify-between w-64 shrink-0 min-h-screen bg-column border-r border-line p-4 text-ink-subdued">
 
             {/* Zona de sus: Brand / Logo */}
             <div>
                 <div className="flex items-center gap-3 pb-8 pt-2 px-2">
-                    <div className="bg-indigo-600 p-2 rounded-xl text-white shadow-sm shadow-indigo-600/20">
+                    <div className="bg-topbar p-2 rounded-lg text-white">
                         <Briefcase className="h-6 w-6" />
                     </div>
-                    <h1 className="text-lg font-semibold tracking-tight text-slate-900 font-sans">
+                    <h1 className="text-lg font-semibold tracking-tight text-ink font-sans">
                         Job Tracker
                     </h1>
                 </div>
@@ -40,15 +40,15 @@ export default function Asidebar({ activeTab, setActiveTab }) {
                                     href={item.href}
                                     aria-current={item.current ? "page" : undefined}
                                     onClick={(e) => changeTabHandle(e, item.page)}
-                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200 group no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40
+                                    className={`flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-semibold transition-colors duration-200 group no-underline focus-visible:outline-2 focus-visible:outline-focus
                     ${item.page === activeTab
-                                            ? "bg-indigo-50 text-indigo-700"
-                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                            ? "bg-surface text-ink shadow-card"
+                                            : "text-ink-subdued hover:bg-surface-hover hover:text-ink"
                                         }`}
                                 >
                                     <item.icon
                                         className={`h-5 w-5 shrink-0 transition-colors
-                      ${item.page === activeTab ? "text-indigo-600" : "text-slate-400 group-hover:text-slate-600"}`}
+                      ${item.page === activeTab ? "text-ink-subdued" : "text-ink-subdued group-hover:text-ink"}`}
                                         aria-hidden="true"
                                     />
                                     {item.name}
@@ -60,28 +60,28 @@ export default function Asidebar({ activeTab, setActiveTab }) {
             </div>
 
             {/* Zona de jos: Profilul și Setările */}
-            <div className="border-t border-slate-200 pt-4 space-y-2">
+            <div className="border-t border-line pt-4 space-y-2">
                 <a
                     href="#"
-                    className="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                    className="group flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-semibold text-ink-subdued hover:bg-surface-hover hover:text-ink transition-colors no-underline focus-visible:outline-2 focus-visible:outline-focus"
                 >
-                    <Settings className="h-5 w-5 text-slate-400 group-hover:text-slate-600" />
+                    <Settings className="h-5 w-5 text-ink-subdued group-hover:text-ink" />
                     Settings
                 </a>
 
                 <div className="flex items-center justify-between pt-2 px-3">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-topbar text-sm font-semibold text-white">
                             AP
                         </div>
                         <div className="flex flex-col min-w-0">
-                            <span className="text-sm font-semibold text-slate-900 truncate">Alex Popescu</span>
-                            <span className="text-xs text-slate-500 truncate">alex@example.com</span>
+                            <span className="text-sm font-semibold text-ink truncate">Alex Popescu</span>
+                            <span className="text-xs text-ink-subdued truncate">alex@example.com</span>
                         </div>
                     </div>
                     <button
                         title="Log out"
-                        className="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                        className="p-2 text-ink-subdued hover:text-critical rounded-lg hover:bg-critical-bg transition-colors focus-visible:outline-2 focus-visible:outline-focus"
                     >
                         <LogOut className="h-5 w-5" />
                     </button>

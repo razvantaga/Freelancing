@@ -13,7 +13,7 @@ export default function Dashboard() {
     console.log(jobsApplications);
 
     return (
-        <div className="flex min-h-screen bg-slate-100 text-slate-900 antialiased">
+        <div className="flex min-h-screen bg-canvas text-ink antialiased">
             <Asidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
             <main className="min-w-0 flex-1">

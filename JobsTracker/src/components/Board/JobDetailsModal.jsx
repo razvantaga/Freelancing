@@ -1,4 +1,12 @@
+import { FiX } from "react-icons/fi";
 import ActivityHistory from "./ActivityHistory";
+
+const statusBadgeClasses = {
+    applied: "badge-info",
+    interviewing: "badge-magic",
+    offer: "badge-success",
+    rejected: "badge-critical",
+};
 
 /**
  * JobDetailsModal Component - Detailed view of a single job application
@@ -28,39 +36,42 @@ export default function JobDetailsModal({ job, onClose }) {
     if (!job) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm" onClick={onClose} >
-            <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-900/5" onClick={event => event.stopPropagation()} >
-                <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <div className="overlay z-50 flex items-center justify-center p-4" onClick={onClose} >
+            <div className="modal max-w-2xl" onClick={event => event.stopPropagation()} >
+                <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
                     <div>
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-sm font-semibold text-indigo-700">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-active text-sm font-bold uppercase text-ink-subdued">
                                 {job.company?.name?.charAt(0)}
                             </div>
 
                             <div>
-                                <h2 className="text-lg font-semibold tracking-tight text-slate-900">{job.position}</h2>
-                                <p className="mt-0.5 text-sm text-slate-500">{job.company?.name}</p>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <h2 className="text-base font-semibold text-ink">{job.position}</h2>
+                                    <span className={`badge capitalize ${statusBadgeClasses[job.status] || ""}`}>{job.status}</span>
+                                </div>
+                                <p className="mt-0.5 text-[13px] text-ink-subdued">{job.company?.name}</p>
                             </div>
                         </div>
                     </div>
 
-                    <button type="button" onClick={onClose} className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40" aria-label="Close modal" > ✕</button>
+                    <button type="button" onClick={onClose} className="btn-plain" aria-label="Close modal" ><FiX size={16} /></button>
                 </div>
 
-                <div className="max-h-[70vh] overflow-y-auto px-6 py-5">
-                    <div className="mb-6 flex items-center justify-between">
-                        <div>
-                            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Current status</p>
-                            <span className="mt-2 inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium capitalize text-indigo-700 ring-1 ring-inset ring-indigo-600/20">{job.status}</span>
+                <div className="max-h-[70vh] overflow-y-auto px-5 py-4">
+                    <div className="mb-4 grid grid-cols-2 overflow-hidden rounded-lg border border-line">
+                        <div className="px-4 py-3">
+                            <p className="text-xs font-medium text-ink-subdued">Current status</p>
+                            <p className="mt-1 text-[13px] font-semibold capitalize text-ink">{job.status}</p>
                         </div>
 
-                        <div className="text-right">
-                            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Days in stage</p>
-                            <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">{job.daysInStage ?? 0} days</p>
+                        <div className="border-l border-line px-4 py-3">
+                            <p className="text-xs font-medium text-ink-subdued">Days in stage</p>
+                            <p className="mt-1 text-[13px] font-semibold text-ink">{job.daysInStage ?? 0} days</p>
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
                         <DetailItem label="Company" value={job.company?.name} />
                         <DetailItem label="Position" value={job.position} />
                         <DetailItem label="Location" value={formatLocation(job.location)} />
@@ -72,10 +83,10 @@ export default function JobDetailsModal({ job, onClose }) {
                     </div>
 
                     {/* Dates */}
-                    <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5">
-                        <h3 className="text-base font-semibold text-slate-900"> Timeline </h3>
+                    <div className="mt-5 rounded-lg bg-surface-subdued p-4">
+                        <h3 className="text-[13px] font-semibold text-ink"> Timeline </h3>
 
-                        <div className="mt-4 space-y-3">
+                        <div className="mt-3 space-y-2">
                             <TimelineItem label="Application created" value={job.createdAt} />
                             <TimelineItem label="Current stage started" value={job.stageStartedAt} />
                             <TimelineItem label="Last updated" value={job.updatedAt} />
@@ -83,16 +94,16 @@ export default function JobDetailsModal({ job, onClose }) {
                     </div>
 
                     {/* Notes */}
-                    <div className="mt-6">
-                        <h3 className="text-base font-semibold text-slate-900">Notes</h3>
-                        <div className="mt-2 rounded-2xl border border-slate-200/80 bg-white p-5 text-sm leading-6 text-slate-600 shadow-sm">{job.notes || "No notes added yet."}</div>
+                    <div className="mt-5">
+                        <h3 className="text-[13px] font-semibold text-ink">Notes</h3>
+                        <div className="mt-2 rounded-lg border border-line p-4 text-[13px] leading-5 text-ink-subdued">{job.notes || "No notes added yet."}</div>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 px-4 py-3">
+                    <div className="mt-5 flex items-center justify-end gap-2">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="inline-flex h-10 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                            className="btn"
                         >
                             Close
                         </button>
@@ -102,7 +113,7 @@ export default function JobDetailsModal({ job, onClose }) {
                                 href={job.jobUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex h-10 items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                                className="btn btn-primary"
                             >
                                 View job posting ↗
                             </a>
@@ -118,9 +129,9 @@ export default function JobDetailsModal({ job, onClose }) {
 
 function DetailItem({ label, value }) {
     return (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-            <p className="mt-1.5 text-sm font-medium text-slate-900">{value}</p>
+        <div className="bg-surface px-4 py-3">
+            <p className="text-xs font-medium text-ink-subdued">{label}</p>
+            <p className="mt-1 text-[13px] font-medium text-ink">{value}</p>
         </div>
     );
 }
@@ -145,8 +156,8 @@ function formatSalary(salary) {
 function TimelineItem({ label, value }) {
     return (
         <div className="flex items-center justify-between gap-4">
-            <span className="text-sm text-slate-500">{label}</span>
-            <span className="text-sm font-medium text-slate-900">{value ? new Date(value).toLocaleDateString() : "—"}</span>
+            <span className="text-[13px] text-ink-subdued">{label}</span>
+            <span className="text-[13px] font-medium text-ink">{value ? new Date(value).toLocaleDateString() : "—"}</span>
         </div>
     );
 }

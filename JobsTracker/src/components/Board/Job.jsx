@@ -1,4 +1,4 @@
-import { FiMoreVertical, FiEye, FiEdit2, FiTrash2 } from "react-icons/fi";
+import { FiMoreHorizontal, FiEye, FiEdit2, FiTrash2, FiClock, FiMapPin } from "react-icons/fi";
 import { useState } from "react";
 
 /**
@@ -32,9 +32,9 @@ export default function Job({ job, onDragStart, onDrop, onView, setJobApplicatio
     );
 
     const priorityClasses = {
-        high: "bg-rose-50 text-rose-700 ring-rose-600/20",
-        medium: "bg-amber-50 text-amber-700 ring-amber-600/20",
-        low: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+        high: "badge-critical",
+        medium: "badge-attention",
+        low: "badge-success",
     };
 
     const handleDelete = () => {
@@ -49,17 +49,23 @@ export default function Job({ job, onDragStart, onDrop, onView, setJobApplicatio
             onDrop={onDrop}
             tabIndex="0"
             aria-label={`Drag ${job.position} application`}
-            className={`group relative cursor-grab rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${isMenuOpen ? "z-20" : "z-0"}`}
+            className={`card card-interactive group relative cursor-grab p-3 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus ${isMenuOpen ? "z-20" : "z-0"}`}
         >
             <div className="flex items-start justify-between gap-3">
-                <div>
-                    <h3 className="text-sm font-semibold text-slate-900">
-                        {job.position}
-                    </h3>
+                <div className="flex min-w-0 items-start gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-active text-xs font-bold uppercase text-ink-subdued" aria-hidden="true">
+                        {job.company?.name?.charAt(0)}
+                    </span>
 
-                    <p className="mt-0.5 text-xs font-medium text-slate-500">
-                        {job.company.name}
-                    </p>
+                    <div className="min-w-0">
+                        <h3 className="truncate text-[13px] font-semibold text-ink">
+                            {job.position}
+                        </h3>
+
+                        <p className="mt-0.5 truncate text-xs text-ink-subdued">
+                            {job.company.name}
+                        </p>
+                    </div>
                 </div>
 
                 <div className="relative">
@@ -69,16 +75,16 @@ export default function Job({ job, onDragStart, onDrop, onView, setJobApplicatio
                             event.stopPropagation();
                             setIsMenuOpen(current => !current);
                         }}
-                        className="-mr-1 -mt-1 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                        className="btn-plain -mr-1 -mt-1 p-1"
                         aria-label="Application actions"
                     >
-                        <FiMoreVertical size={16} />
+                        <FiMoreHorizontal size={16} />
                     </button>
 
                     {isMenuOpen && (
-                        <div className="absolute right-0 top-8 z-20 w-40 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-lg ring-1 ring-slate-900/5">
+                        <div className="popover absolute right-0 top-7 z-20 w-40">
                             <button
-                                type="button" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+                                type="button" className="menu-item"
                                 onClick={() => {
                                     setJobApplication(job);
                                     onView(job);
@@ -90,7 +96,7 @@ export default function Job({ job, onDragStart, onDrop, onView, setJobApplicatio
                             </button>
 
                             <button
-                                type="button" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+                                type="button" className="menu-item"
                                 onClick={() => {
                                     setIsMenuOpen(false);
                                     setJobApplication(job);
@@ -102,7 +108,9 @@ export default function Job({ job, onDragStart, onDrop, onView, setJobApplicatio
                                 Edit
                             </button>
 
-                            <button type="button" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-rose-600 transition hover:bg-rose-50 hover:text-rose-700"
+                            <div className="my-1 h-px bg-line" aria-hidden="true" />
+
+                            <button type="button" className="menu-item menu-item-critical"
                                 onClick={handleDelete}
                             >
                                 <FiTrash2 size={14} />
@@ -115,36 +123,38 @@ export default function Job({ job, onDragStart, onDrop, onView, setJobApplicatio
 
             {job.priority && (
                 <div className="mt-3 flex items-center justify-between gap-2">
-                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${priorityClasses[job.priority] || "bg-slate-50 text-slate-700 ring-slate-600/20"}`}>
+                    <span className={`badge capitalize ${priorityClasses[job.priority] || ""}`}>
                         {job.priority}
                     </span>
                 </div>
             )}
 
             {job.tags?.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-2 flex flex-wrap gap-1">
                     {job.tags.slice(0, 3).map((tag) => (
-                        <span key={`${job.id}-${tag}`} className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                        <span key={`${job.id}-${tag}`} className="rounded-md border border-line px-1.5 py-px text-[11px] font-medium text-ink-subdued">
                             {tag}
                         </span>
                     ))}
                     {job.tags.length > 3 && (
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">
+                        <span className="rounded-md border border-line px-1.5 py-px text-[11px] font-medium text-ink-subdued">
                             +{job.tags.length - 3}
                         </span>
                     )}
                 </div>
             )}
 
-            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                <span className="text-xs text-slate-500">
+            <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5">
+                <span className="inline-flex items-center gap-1 text-xs text-ink-subdued">
+                    <FiClock size={12} aria-hidden="true" />
                     {daysInStage === 0
                         ? "Today"
                         : `${daysInStage} day${daysInStage !== 1 ? "s" : ""} in stage`
                     }
                 </span>
 
-                <span className="text-xs font-medium capitalize text-slate-500">
+                <span className="inline-flex items-center gap-1 text-xs font-medium capitalize text-ink-subdued">
+                    <FiMapPin size={12} aria-hidden="true" />
                     {job.location?.type || "remote"}
                 </span>
             </div>

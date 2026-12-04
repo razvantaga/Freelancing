@@ -93,30 +93,30 @@ export default function ActivityHistory({ activity = [] }) {
 
     if (!items.length) {
         return (
-            <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 p-5 text-center text-sm text-slate-500">
+            <div className="mt-5 rounded-lg border border-dashed border-line-strong/50 p-5 text-center text-[13px] text-ink-subdued">
                 No activity yet.
             </div>
         );
     }
 
     return (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+        <div className="mt-5 overflow-hidden rounded-lg border border-line">
 
-            <div className="border-b border-slate-100 px-5 py-4">
-                <h3 className="text-base font-semibold text-slate-900">
+            <div className="border-b border-line bg-surface-subdued px-4 py-2.5">
+                <h3 className="text-[13px] font-semibold text-ink">
                     Activity history
                 </h3>
             </div>
 
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-line">
                 {items
                     .slice()
                     .reverse()
                     .map((item) => (
-                        <li key={item.id} className="flex gap-3 px-5 py-4 transition hover:bg-slate-50/70">
+                        <li key={item.id} className="flex gap-3 px-4 py-3 transition hover:bg-surface-hover">
 
                             {/* Icon */}
-                            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-indigo-600 ring-1 ring-inset ring-indigo-600/20">
+                            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-active text-xs font-semibold text-ink-subdued">
                                 {getActivityLabel(item.type).slice(0, 1)}
                             </div>
 
@@ -124,17 +124,17 @@ export default function ActivityHistory({ activity = [] }) {
 
                                 {/* Header */}
                                 <div className="flex items-center justify-between gap-3">
-                                    <p className="text-sm font-semibold text-slate-900">
+                                    <p className="text-[13px] font-semibold text-ink">
                                         {getActivityLabel(item.type)}
                                     </p>
 
-                                    <span className="shrink-0 text-xs font-medium text-slate-400">
+                                    <span className="shrink-0 text-xs text-ink-subdued">
                                         {formatDate(item.createdAt)}
                                     </span>
                                 </div>
 
                                 {/* Description */}
-                                <p className="mt-1 text-sm text-slate-600">
+                                <p className="mt-0.5 text-[13px] text-ink-subdued">
                                     {getActivityText(item)}
                                 </p>
 
@@ -146,22 +146,22 @@ export default function ActivityHistory({ activity = [] }) {
                                             {item.changes.map((change, index) => (
                                                 <div
                                                     key={`${change.field}-${index}`}
-                                                    className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2"
+                                                    className="rounded-lg bg-surface-subdued px-3 py-2"
                                                 >
-                                                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                                                    <p className="text-xs font-medium text-ink-subdued">
                                                         {getFieldLabel(change.field)}
                                                     </p>
 
-                                                    <div className="mt-1 flex items-center gap-2 text-sm">
-                                                        <span className="text-slate-500 line-through decoration-slate-300">
+                                                    <div className="mt-1 flex items-center gap-2 text-[13px]">
+                                                        <span className="text-ink-subdued line-through decoration-line-strong">
                                                             {change.from || "—"}
                                                         </span>
 
-                                                        <span className="text-slate-300">
+                                                        <span className="text-ink-disabled">
                                                             →
                                                         </span>
 
-                                                        <span className="font-medium text-slate-900">
+                                                        <span className="font-medium text-ink">
                                                             {change.to || "—"}
                                                         </span>
                                                     </div>

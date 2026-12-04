@@ -1,23 +1,23 @@
-import { FiLayout, FiCalendar, FiRotateCcw, FiHelpCircle, FiX, FiSearch } from "react-icons/fi";
+import { FiLayout, FiCalendar, FiRotateCcw, FiHelpCircle, FiX, FiSearch, FiBriefcase, FiPlus } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
 
 /**
  * Header Component
- * 
+ *
  * Displays:
  * - Application title and description
  * - Key stats: Active apps, Interviewing, Offers, Response Rate
  * - Tab navigation buttons (Board/Calendar)
- * 
+ *
  * Props:
  * - applications: Array of job application objects
  * - currentTab: Current active tab ('applications' or 'calendar')
  * - setCurrentTab: Function to switch between tabs
- * 
+ *
  * SUGGESTION: Add a statistics card for total applications submitted and success rate.
  * SUGGESTION: Consider adding a progress indicator showing the application funnel flow.
  */
-export default function Header({ applications, currentTab, setCurrentTab, canUndo, onUndo, onShowShortcuts, showShortcuts, onCloseShortcuts, onOpenCommandPalette }) {
+export default function Header({ applications, currentTab, setCurrentTab, canUndo, onUndo, onShowShortcuts, showShortcuts, onCloseShortcuts, onOpenCommandPalette, onAddApplication, onScheduleInterview }) {
     const active = applications.filter(app => app.status !== "rejected").length;
     const interviewing = applications.filter(app => app.status === "interviewing").length;
     const offers = applications.filter(app => app.status === "offer").length;
@@ -25,162 +25,145 @@ export default function Header({ applications, currentTab, setCurrentTab, canUnd
     const responseRate = applications.length ? Math.round((responded / applications.length) * 100) : 0;
 
     return (
-        <header className="mb-8">
-            <div className="flex flex-col gap-6">
-                {/* Header */}
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                            Jobs Tracker Simulator
-                        </h1>
-
-                        <p className="mt-1 max-w-xl text-sm text-slate-500">
-                            Track every application from first click to final answer.
-                        </p>
+        <header>
+            {/* Top bar */}
+            <div className="sticky top-0 z-40 bg-topbar">
+                <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+                    <div className="flex shrink-0 items-center gap-2.5">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#1a1a1a]">
+                            <FiBriefcase size={16} aria-hidden="true" />
+                        </span>
+                        <span className="hidden text-sm font-semibold text-white sm:inline">Jobs Tracker</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                        <ThemeToggle />
+
+                    <div className="flex flex-1 justify-center">
                         <button
                             type="button"
                             onClick={onOpenCommandPalette}
                             title="Open command palette (Ctrl/Cmd+K)"
-                            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                            className="topbar-search"
                         >
-                            <FiSearch size={16} />
-                            Commands
-                            <kbd className="hidden rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 sm:inline">Ctrl/⌘ K</kbd>
+                            <FiSearch size={15} aria-hidden="true" />
+                            <span className="flex-1 truncate text-left">Search or run a command</span>
+                            <kbd className="hidden rounded-md bg-white/10 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#e3e3e3] sm:inline">Ctrl/⌘ K</kbd>
                         </button>
-                        <button
-                            type="button"
-                            onClick={onUndo}
-                            disabled={!canUndo}
-                            title="Undo last change (Ctrl+Z)"
-                            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            <FiRotateCcw size={16} />
-                            Undo
-                        </button>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1">
+                        <ThemeToggle className="topbar-btn" />
                         <button
                             type="button"
                             onClick={onShowShortcuts}
                             title="View keyboard shortcuts (?)"
-                            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                            aria-label="View keyboard shortcuts (?)"
+                            className="topbar-btn"
                         >
-                            <FiHelpCircle size={16} />
-                            Shortcuts
+                            <FiHelpCircle size={17} aria-hidden="true" />
                         </button>
                     </div>
                 </div>
+            </div>
 
-                {/* Stats + Tabs */}
-                <div className="flex flex-col gap-4 xl:flex-row xl:items-stretch">
+            <div className="mx-auto max-w-[1600px] px-4 pt-6 sm:px-6 lg:px-8">
+                <div className="flex flex-col gap-5">
+                    {/* Header */}
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <h1 className="text-xl font-bold tracking-tight text-ink">
+                                Jobs Tracker Simulator
+                            </h1>
 
-                    {/* Stats */}
-                    <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4">
-                        {/* Active */}
-                        <div className="rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
-                            <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium text-slate-500">
-                                    Active
-                                </span>
-                                <span className="h-2.5 w-2.5 rounded-full bg-sky-500 ring-4 ring-sky-100" />
-                            </div>
-
-                            <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-                                {active}
+                            <p className="mt-0.5 max-w-xl text-[13px] text-ink-subdued">
+                                Track every application from first click to final answer.
                             </p>
                         </div>
-
-                        {/* Interviewing */}
-                        <div className="rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
-                            <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium text-slate-500">
-                                    Interviewing
-                                </span>
-                                <span className="h-2.5 w-2.5 rounded-full bg-violet-500 ring-4 ring-violet-100" />
-                            </div>
-
-                            <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-                                {interviewing}
-                            </p>
-                        </div>
-
-                        {/* Offer */}
-                        <div className="rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
-                            <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium text-slate-500">
-                                    Offer
-                                </span>
-                                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100" />
-                            </div>
-
-                            <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-                                {offers}
-                            </p>
-                        </div>
-
-                        {/* Response rate */}
-                        <div className="rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
-                            <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium text-slate-500">
-                                    Response rate
-                                </span>
-                                <span className="h-2.5 w-2.5 rounded-full bg-indigo-500 ring-4 ring-indigo-100" />
-                            </div>
-
-                            <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-                                {responseRate}%
-                            </p>
+                        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                            <button
+                                type="button"
+                                onClick={onUndo}
+                                disabled={!canUndo}
+                                title="Undo last change (Ctrl+Z)"
+                                className="btn"
+                            >
+                                <FiRotateCcw size={14} aria-hidden="true" />
+                                Undo
+                            </button>
+                            {currentTab === "calendar" ? (
+                                <button type="button" onClick={onScheduleInterview} className="btn btn-primary">
+                                    <FiPlus size={15} aria-hidden="true" />
+                                    Schedule interview
+                                </button>
+                            ) : (
+                                <button type="button" onClick={onAddApplication} className="btn btn-primary">
+                                    <FiPlus size={15} aria-hidden="true" />
+                                    Add application
+                                </button>
+                            )}
                         </div>
                     </div>
 
-                    {/* Tabs */}
-                    <div className="flex shrink-0 items-center gap-1 self-start rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm xl:self-auto">
-                        <button
-                            type="button"
-                            onClick={() => setCurrentTab("applications")}
-                            className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${currentTab === "applications"
-                                ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/20"
-                                : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                                }`}
-                        >
-                            <FiLayout size={16} />
-                            Board
-                        </button>
+                    {/* Stats + Tabs */}
+                    <div className="flex flex-col gap-5">
 
-                        <button
-                            type="button"
-                            onClick={() => setCurrentTab("calendar")}
-                            className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${currentTab === "calendar"
-                                ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/20"
-                                : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                                }`}
-                        >
-                            <FiCalendar size={16} />
-                            Calendar
-                        </button>
+                        {/* Stats */}
+                        <dl className="card grid grid-cols-2 sm:grid-cols-4">
+                            {/* Active */}
+                            <StatCell label="Active" value={active} dotClass="bg-sky-500" className="" />
+
+                            {/* Interviewing */}
+                            <StatCell label="Interviewing" value={interviewing} dotClass="bg-violet-500" className="border-l border-line" />
+
+                            {/* Offer */}
+                            <StatCell label="Offer" value={offers} dotClass="bg-emerald-500" className="border-t border-line sm:border-t-0 sm:border-l" />
+
+                            {/* Response rate */}
+                            <StatCell label="Response rate" value={`${responseRate}%`} dotClass="bg-neutral-400" className="border-l border-t border-line sm:border-t-0" />
+                        </dl>
+
+                        {/* Tabs */}
+                        <nav aria-label="Views" className="flex items-center gap-1 border-b border-line">
+                            <button
+                                type="button"
+                                onClick={() => setCurrentTab("applications")}
+                                aria-current={currentTab === "applications" ? "page" : undefined}
+                                className={`tab ${currentTab === "applications" ? "tab-active" : ""}`}
+                            >
+                                <FiLayout size={15} aria-hidden="true" />
+                                Board
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => setCurrentTab("calendar")}
+                                aria-current={currentTab === "calendar" ? "page" : undefined}
+                                className={`tab ${currentTab === "calendar" ? "tab-active" : ""}`}
+                            >
+                                <FiCalendar size={15} aria-hidden="true" />
+                                Calendar
+                            </button>
+                        </nav>
                     </div>
                 </div>
             </div>
             {showShortcuts && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
+                    className="overlay z-50 flex items-center justify-center p-4"
                     onClick={onCloseShortcuts}
                 >
                     <section
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="keyboard-shortcuts-title"
-                        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl ring-1 ring-slate-900/5"
+                        className="w-full max-w-md overflow-hidden rounded-xl bg-surface shadow-popover"
                         onClick={event => event.stopPropagation()}
                     >
-                        <div className="mb-5 flex items-center justify-between">
-                            <h2 id="keyboard-shortcuts-title" className="text-lg font-semibold text-slate-900">Keyboard shortcuts</h2>
-                            <button type="button" onClick={onCloseShortcuts} aria-label="Close shortcuts" className="cursor-pointer rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
-                                <FiX size={18} />
+                        <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                            <h2 id="keyboard-shortcuts-title" className="text-sm font-semibold text-ink">Keyboard shortcuts</h2>
+                            <button type="button" onClick={onCloseShortcuts} aria-label="Close shortcuts" className="btn-plain">
+                                <FiX size={16} />
                             </button>
                         </div>
-                        <dl className="space-y-3 text-sm">
+                        <dl className="divide-y divide-line px-4 py-1 text-[13px]">
                             <ShortcutRow keys="N" description="Add an application" />
                             <ShortcutRow keys="E" description="Schedule an interview" />
                             <ShortcutRow keys="/" description="Focus application search" />
@@ -197,11 +180,25 @@ export default function Header({ applications, currentTab, setCurrentTab, canUnd
     );
 }
 
+function StatCell({ label, value, dotClass, className }) {
+    return (
+        <div className={`px-5 py-4 ${className}`}>
+            <dt className="flex items-center gap-2 text-[13px] font-medium text-ink-subdued">
+                <span className={`h-2 w-2 rounded-full ${dotClass}`} aria-hidden="true" />
+                {label}
+            </dt>
+            <dd className="mt-1.5 text-2xl font-bold tracking-tight text-ink">
+                {value}
+            </dd>
+        </div>
+    );
+}
+
 function ShortcutRow({ keys, description }) {
     return (
-        <div className="flex items-center justify-between gap-4">
-            <dt className="text-slate-600">{description}</dt>
-            <dd><kbd className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs font-semibold text-slate-700 shadow-sm">{keys}</kbd></dd>
+        <div className="flex items-center justify-between gap-4 py-2.5">
+            <dt className="text-ink-subdued">{description}</dt>
+            <dd><kbd className="kbd">{keys}</kbd></dd>
         </div>
     );
 }

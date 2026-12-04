@@ -1,3 +1,5 @@
+import { FiX } from "react-icons/fi";
+
 export default function PopupEvent({ event, setHoveredEvent, setJobApplications }) {
     console.log("event", event);
 
@@ -32,31 +34,31 @@ export default function PopupEvent({ event, setHoveredEvent, setJobApplications 
 
     return (
         <div
-            className="popup-event absolute left-1/2 top-1/2 z-10 w-[min(22rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-900/5"
+            className="popup-event absolute left-1/2 top-1/2 z-10 w-[min(22rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl bg-surface shadow-popover"
             role="status"
         >
-            <div className="border-b border-slate-100 px-5 py-4">
-                <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-sm font-semibold text-indigo-700">
+            <div className="relative border-b border-line px-4 py-3.5">
+                <div className="flex items-start gap-3 pr-6">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-active text-sm font-bold uppercase text-ink-subdued">
                         {app.company?.name?.charAt(0) || "C"}
                     </div>
                     <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Upcoming interview</p>
-                        <h3 className="mt-1 truncate text-base font-semibold text-slate-900">{app.position}</h3>
-                        <p className="truncate text-sm text-slate-500">{app.company?.name || "Company"}</p>
+                        <span className="badge badge-magic">Upcoming interview</span>
+                        <h3 className="mt-1.5 truncate text-sm font-semibold text-ink">{app.position}</h3>
+                        <p className="truncate text-[13px] text-ink-subdued">{app.company?.name || "Company"}</p>
                     </div>
                 </div>
                 <button
                     type="button"
-                    className="cursor-pointer absolute top-0 right-2 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                    className="btn-plain absolute top-2.5 right-2.5"
                     aria-label="Close modal"
                     onClick={() => setHoveredEvent(null)}
                 >
-                    ✕
+                    <FiX size={16} />
                 </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 px-5 py-4">
+            <div className="grid grid-cols-2 gap-px bg-line">
                 <Detail label="Type" value={interviewType} />
                 <Detail label="Duration" value={`${interview.durationMinutes || 0} minutes`} />
                 <Detail label="Date" value={interviewDate.toLocaleDateString()} />
@@ -64,23 +66,23 @@ export default function PopupEvent({ event, setHoveredEvent, setJobApplications 
             </div>
 
             {interview.notes && (
-                <div className="border-t border-slate-100 bg-slate-50/60 px-5 py-4">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Notes</p>
-                    <p className="mt-1.5 text-sm leading-5 text-slate-600">{interview.notes}</p>
+                <div className="border-t border-line px-4 py-3">
+                    <p className="text-xs font-medium text-ink-subdued">Notes</p>
+                    <p className="mt-1 text-[13px] leading-5 text-ink">{interview.notes}</p>
                 </div>
             )}
 
-            <div className="flex gap-3 border-t border-slate-100 bg-slate-50/60 px-5 py-4">
+            <div className="flex gap-2 border-t border-line px-4 py-3">
                 <button
                     type="button"
-                    className="h-10 flex-1 cursor-pointer rounded-xl bg-emerald-600 px-4 text-center text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+                    className="btn btn-primary flex-1"
                     onClick={handleAccepted}
                 >
                     Accepted
                 </button>
                 <button
                     type="button"
-                    className="h-10 flex-1 cursor-pointer rounded-xl border border-slate-200 bg-white px-4 text-center text-sm font-semibold text-rose-600 shadow-sm transition hover:bg-rose-50 hover:border-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
+                    className="btn flex-1 text-critical"
                     onClick={handleRejected}
                 >
                     Rejected
@@ -92,9 +94,9 @@ export default function PopupEvent({ event, setHoveredEvent, setJobApplications 
 
 function Detail({ label, value }) {
     return (
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">{value}</p>
+        <div className="bg-surface px-4 py-3">
+            <p className="text-xs font-medium text-ink-subdued">{label}</p>
+            <p className="mt-0.5 text-[13px] font-semibold text-ink">{value}</p>
         </div>
     );
 }

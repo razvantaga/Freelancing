@@ -230,9 +230,9 @@ export default function Board({ jobApplications, setJobApplications, shortcutAct
 
     return (
         <>
-            <Filters searchInputRef={searchInputRef} setFormModal={setFormModal} setJobApplication={setJobApplication} setIsEditing={setIsEditing} setSearchQuery={setSearchQuery} setPriorityFilter={setPriorityFilter} setLocationFilter={setLocationFilter} sortType={sortType} setSortType={setSortType} />
+            <Filters searchInputRef={searchInputRef} setSearchQuery={setSearchQuery} setPriorityFilter={setPriorityFilter} setLocationFilter={setLocationFilter} sortType={sortType} setSortType={setSortType} />
 
-            <main className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4 pb-6" aria-label="Job applications board">
+            <main className="-mx-4 grid snap-x auto-cols-[minmax(280px,1fr)] grid-flow-col items-start gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" aria-label="Job applications board">
                 <JobsList name="Applied" status="applied" statusClass="bg-sky-500" jobs={applied} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
                 <JobsList name="Interviewing" status="interviewing" statusClass="bg-violet-500" jobs={interviewing} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
                 <JobsList name="Offer" status="offer" statusClass="bg-emerald-500" jobs={offers} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
