@@ -1,0 +1,353 @@
+
+[
+  {
+    "id": "expense-001",
+    "date": "2026-11-02",
+    "service": "Adobe Creative Cloud",
+    "description": "Monthly subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 59.99,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-002",
+    "date": "2026-11-03",
+    "service": "MacBook accessories",
+    "description": "USB-C hub and cable",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 89.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-003",
+    "date": "2026-11-04",
+    "service": "Figma Professional",
+    "description": "Monthly subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 24.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-004",
+    "date": "2026-11-05",
+    "service": "Coworking Space",
+    "description": "Monthly workspace membership",
+    "category": "coworking",
+    "receipt": "missing",
+    "amount": 150.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-005",
+    "date": "2026-11-06",
+    "service": "Domain Registration",
+    "description": "Annual domain renewal",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 18.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-006",
+    "date": "2026-11-07",
+    "service": "Client Meeting",
+    "description": "Taxi and local transportation",
+    "category": "travel",
+    "receipt": "missing",
+    "amount": 32.50,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-007",
+    "date": "2026-11-08",
+    "service": "External SSD",
+    "description": "1TB portable storage",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 110.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-008",
+    "date": "2026-11-09",
+    "service": "Internet Subscription",
+    "description": "Monthly internet bill",
+    "category": "other",
+    "receipt": "attached",
+    "amount": 35.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-009",
+    "date": "2026-11-10",
+    "service": "Notion Plus",
+    "description": "Monthly productivity subscription",
+    "category": "software",
+    "receipt": "missing",
+    "amount": 10.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-010",
+    "date": "2026-11-11",
+    "service": "Office Supplies",
+    "description": "Notebook and stationery",
+    "category": "other",
+    "receipt": "attached",
+    "amount": 22.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-011",
+    "date": "2026-11-12",
+    "service": "Business Lunch",
+    "description": "Meeting with potential client",
+    "category": "travel",
+    "receipt": "missing",
+    "amount": 45.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-012",
+    "date": "2026-11-13",
+    "service": "GitHub Pro",
+    "description": "Monthly developer subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 4.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-013",
+    "date": "2026-10-02",
+    "service": "Adobe Creative Cloud",
+    "description": "Monthly subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 59.99,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-014",
+    "date": "2026-10-04",
+    "service": "MacBook Stand",
+    "description": "Aluminium laptop stand",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 65.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-015",
+    "date": "2026-10-06",
+    "service": "Figma Professional",
+    "description": "Monthly subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 24.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-016",
+    "date": "2026-10-08",
+    "service": "Coworking Space",
+    "description": "Monthly workspace membership",
+    "category": "coworking",
+    "receipt": "missing",
+    "amount": 150.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-017",
+    "date": "2026-10-10",
+    "service": "Train Ticket",
+    "description": "Business trip",
+    "category": "travel",
+    "receipt": "attached",
+    "amount": 75.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-018",
+    "date": "2026-10-12",
+    "service": "Mechanical Keyboard",
+    "description": "Developer equipment",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 120.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-019",
+    "date": "2026-10-14",
+    "service": "Google Workspace",
+    "description": "Monthly business email subscription",
+    "category": "software",
+    "receipt": "missing",
+    "amount": 12.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-020",
+    "date": "2026-10-16",
+    "service": "Client Accommodation",
+    "description": "One night during business trip",
+    "category": "travel",
+    "receipt": "attached",
+    "amount": 135.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-021",
+    "date": "2026-10-18",
+    "service": "Monitor",
+    "description": "27-inch external display",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 320.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-022",
+    "date": "2026-10-20",
+    "service": "Domain and Hosting",
+    "description": "Website hosting renewal",
+    "category": "software",
+    "receipt": "missing",
+    "amount": 48.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-023",
+    "date": "2026-09-03",
+    "service": "Adobe Creative Cloud",
+    "description": "Monthly subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 59.99,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-024",
+    "date": "2026-09-05",
+    "service": "Coworking Space",
+    "description": "Monthly workspace membership",
+    "category": "coworking",
+    "receipt": "attached",
+    "amount": 150.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-025",
+    "date": "2026-09-08",
+    "service": "Figma Professional",
+    "description": "Monthly subscription",
+    "category": "software",
+    "receipt": "attached",
+    "amount": 24.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-026",
+    "date": "2026-09-11",
+    "service": "Wireless Mouse",
+    "description": "Computer accessory",
+    "category": "equipment",
+    "receipt": "missing",
+    "amount": 55.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-027",
+    "date": "2026-09-15",
+    "service": "Business Taxi",
+    "description": "Transportation to client office",
+    "category": "travel",
+    "receipt": "attached",
+    "amount": 28.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-028",
+    "date": "2026-09-18",
+    "service": "Cloud Storage",
+    "description": "Monthly storage subscription",
+    "category": "software",
+    "receipt": "missing",
+    "amount": 9.99,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-029",
+    "date": "2026-09-22",
+    "service": "Office Supplies",
+    "description": "Desk accessories",
+    "category": "other",
+    "receipt": "attached",
+    "amount": 40.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-030",
+    "date": "2026-09-25",
+    "service": "External Hard Drive",
+    "description": "Backup storage",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 95.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-031",
+    "date": "2026-12-01",
+    "service": "Monitor Stand",
+    "description": "Adjustable monitor stand for the office",
+    "category": "equipment",
+    "receipt": "attached",
+    "amount": 180.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-032",
+    "date": "2026-12-01",
+    "service": "Design Software",
+    "description": "Monthly design software subscription",
+    "category": "software",
+    "receipt": "missing",
+    "amount": 95.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-033",
+    "date": "2026-12-02",
+    "service": "Client Travel",
+    "description": "Train fare for a client meeting",
+    "category": "travel",
+    "receipt": "attached",
+    "amount": 72.50,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-034",
+    "date": "2026-12-02",
+    "service": "Coworking Space",
+    "description": "Monthly workspace membership",
+    "category": "coworking",
+    "receipt": "missing",
+    "amount": 150.00,
+    "currency": "USD"
+  },
+  {
+    "id": "expense-035",
+    "date": "2026-12-02",
+    "service": "Office Supplies",
+    "description": "Paper, pens, and desk supplies",
+    "category": "other",
+    "receipt": "attached",
+    "amount": 38.00,
+    "currency": "USD"
+  }
+]

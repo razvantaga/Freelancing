@@ -1,0 +1,137 @@
+[
+  {
+    "id": "activity-001",
+    "user": "Alex Rivera",
+    "action": "paid",
+    "section": "Invoices",
+    "item": "INV-0150",
+    "changes": [{ "field": "status", "from": "sent", "to": "paid" }],
+    "timestamp": "2026-12-01T15:42:00Z"
+  },
+  {
+    "id": "activity-002",
+    "user": "Alex Rivera",
+    "action": "created",
+    "section": "Invoices",
+    "item": "INV-0151",
+    "changes": [],
+    "timestamp": "2026-12-01T09:18:00Z"
+  },
+  {
+    "id": "activity-003",
+    "user": "Bianca Stan",
+    "action": "updated",
+    "section": "Clients",
+    "item": "Circuit House",
+    "changes": [
+      { "field": "contact.phone", "from": "+40 000 000 011", "to": "+40 000 000 001" },
+      { "field": "address.street", "from": "Demo Street 4", "to": "Demo Avenue 1" }
+    ],
+    "timestamp": "2026-11-30T13:05:00Z"
+  },
+  {
+    "id": "activity-004",
+    "user": "Bianca Stan",
+    "action": "created",
+    "section": "Expenses",
+    "item": "Coworking Space",
+    "changes": [],
+    "timestamp": "2026-11-28T10:31:00Z"
+  },
+  {
+    "id": "activity-005",
+    "user": "Alex Rivera",
+    "action": "updated",
+    "section": "Invoices",
+    "item": "INV-0148",
+    "changes": [
+      { "field": "amount", "from": 1900, "to": 2100 },
+      { "field": "dueDate", "from": "2026-11-10", "to": "2026-11-15" }
+    ],
+    "timestamp": "2026-11-27T16:20:00Z"
+  },
+  {
+    "id": "activity-006",
+    "user": "Alex Rivera",
+    "action": "created",
+    "section": "Payments",
+    "item": "Payment from Ferro Systems",
+    "changes": [],
+    "timestamp": "2026-11-26T11:47:00Z"
+  },
+  {
+    "id": "activity-007",
+    "user": "Bianca Stan",
+    "action": "deleted",
+    "section": "Expenses",
+    "item": "Stock photo pack",
+    "changes": [],
+    "timestamp": "2026-11-25T08:55:00Z"
+  },
+  {
+    "id": "activity-008",
+    "user": "Alex Rivera",
+    "action": "issued",
+    "section": "Invoices",
+    "item": "INV-0147",
+    "changes": [{ "field": "status", "from": "draft", "to": "sent" }],
+    "timestamp": "2026-11-24T14:12:00Z"
+  },
+  {
+    "id": "activity-009",
+    "user": "Alex Rivera",
+    "action": "updated",
+    "section": "Payments",
+    "item": "Payment from Kestrel Labs",
+    "changes": [{ "field": "method", "from": "bank_transfer", "to": "card" }],
+    "timestamp": "2026-11-21T12:40:00Z"
+  },
+  {
+    "id": "activity-010",
+    "user": "Alex Rivera",
+    "action": "created",
+    "section": "Clients",
+    "item": "Studio Parallax",
+    "changes": [],
+    "timestamp": "2026-11-19T09:02:00Z"
+  },
+  {
+    "id": "activity-011",
+    "user": "Bianca Stan",
+    "action": "updated",
+    "section": "Expenses",
+    "item": "Figma Professional",
+    "changes": [
+      { "field": "amount", "from": 15, "to": 24 },
+      { "field": "description", "from": "", "to": "Monthly subscription" }
+    ],
+    "timestamp": "2026-11-17T15:33:00Z"
+  },
+  {
+    "id": "activity-012",
+    "user": "Alex Rivera",
+    "action": "cancelled",
+    "section": "Invoices",
+    "item": "INV-0142",
+    "changes": [{ "field": "status", "from": "sent", "to": "cancelled" }],
+    "timestamp": "2026-11-14T10:26:00Z"
+  },
+  {
+    "id": "activity-013",
+    "user": "Alex Rivera",
+    "action": "deleted",
+    "section": "Payments",
+    "item": "Payment from Northwind",
+    "changes": [],
+    "timestamp": "2026-11-12T17:08:00Z"
+  },
+  {
+    "id": "activity-014",
+    "user": "Bianca Stan",
+    "action": "updated",
+    "section": "Clients",
+    "item": "Northwind",
+    "changes": [{ "field": "website", "from": "", "to": "northwind.example" }],
+    "timestamp": "2026-11-10T13:50:00Z"
+  }
+]

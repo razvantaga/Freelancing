@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  /* Prestige-inspired palette: zinc is remapped to warm neutrals, orange to a muted bronze accent */
+  --color-zinc-50: #faf8f5;
+  --color-zinc-100: #f3f0eb;
+  --color-zinc-200: #e6e1d9;
+  --color-zinc-300: #d3ccc1;
+  --color-zinc-400: #a39b8f;
+  --color-zinc-500: #7a7268;
+  --color-zinc-600: #5c554d;
+  --color-zinc-700: #45403a;
+  --color-zinc-800: #2e2a26;
+  --color-zinc-900: #1f1c19;
+  --color-zinc-950: #141210;
+
+  --color-orange-50: #f7f3ed;
+  --color-orange-100: #ede4d6;
+  --color-orange-200: #dccab0;
+  --color-orange-300: #c8ae8a;
+  --color-orange-400: #b0926b;
+  --color-orange-500: #8c6e4b;
+  --color-orange-600: #7a5f41;
+  --color-orange-700: #614b34;
+  --color-orange-800: #4a3a29;
+  --color-orange-900: #362a1f;
+  --color-orange-950: #211a13;
+}
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen bg-zinc-100 font-sans text-zinc-900 antialiased scheme-light-dark dark:bg-zinc-950 dark:text-zinc-100;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  h1,
+  h2 {
+    @apply font-serif;
+  }
+}

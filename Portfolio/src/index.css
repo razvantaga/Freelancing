@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 6s ease-in-out 3s infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* Keep the page background dark on overscroll and native controls in dark mode */
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-slate-950);
+    scroll-behavior: smooth;
+  }
+}

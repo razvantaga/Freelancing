@@ -1,0 +1,213 @@
+
+[
+  {
+    "id": "invoice-0143",
+    "number": "INV-0143",
+    "clientId": "client-008",
+    "issueDate": "2026-10-20",
+    "dueDate": "2026-11-03",
+    "amount": 1250,
+    "currency": "USD",
+    "status": "draft"
+  },
+  {
+    "id": "invoice-0144",
+    "number": "INV-0144",
+    "clientId": "client-009",
+    "issueDate": "2026-10-22",
+    "dueDate": "2026-11-05",
+    "amount": 2800,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0145",
+    "number": "INV-0145",
+    "clientId": "client-010",
+    "issueDate": "2026-09-15",
+    "dueDate": "2026-09-29",
+    "amount": 1650,
+    "currency": "USD",
+    "status": "overdue"
+  },
+  {
+    "id": "invoice-0146",
+    "number": "INV-0146",
+    "clientId": "client-011",
+    "issueDate": "2026-10-25",
+    "dueDate": "2026-11-08",
+    "amount": 3200,
+    "currency": "USD",
+    "status": "paid"
+  },
+  {
+    "id": "invoice-0147",
+    "number": "INV-0147",
+    "clientId": "client-012",
+    "issueDate": "2026-10-28",
+    "dueDate": "2026-11-11",
+    "amount": 890,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0148",
+    "number": "INV-0148",
+    "clientId": "client-002",
+    "issueDate": "2026-11-01",
+    "dueDate": "2026-11-15",
+    "amount": 2100,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0149",
+    "number": "INV-0149",
+    "clientId": "client-004",
+    "issueDate": "2026-10-12",
+    "dueDate": "2026-10-26",
+    "amount": 1450,
+    "currency": "USD",
+    "status": "overdue"
+  },
+  {
+    "id": "invoice-0150",
+    "number": "INV-0150",
+    "clientId": "client-005",
+    "issueDate": "2026-11-02",
+    "dueDate": "2026-11-16",
+    "amount": 760,
+    "currency": "USD",
+    "status": "paid"
+  },
+  {
+    "id": "invoice-0151",
+    "number": "INV-0151",
+    "clientId": "client-001",
+    "issueDate": "2026-11-05",
+    "dueDate": "2026-11-19",
+    "amount": 1850,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0153",
+    "number": "INV-0143",
+    "clientId": "client-008",
+    "issueDate": "2026-10-20",
+    "dueDate": "2026-11-03",
+    "amount": 1250,
+    "currency": "USD",
+    "status": "paid"
+  },
+  {
+    "id": "invoice-0154",
+    "number": "INV-0144",
+    "clientId": "client-009",
+    "issueDate": "2026-10-22",
+    "dueDate": "2026-11-05",
+    "amount": 2800,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0155",
+    "number": "INV-0145",
+    "clientId": "client-010",
+    "issueDate": "2026-09-15",
+    "dueDate": "2026-09-29",
+    "amount": 1650,
+    "currency": "USD",
+    "status": "overdue"
+  },
+  {
+    "id": "invoice-0156",
+    "number": "INV-0146",
+    "clientId": "client-011",
+    "issueDate": "2026-10-25",
+    "dueDate": "2026-11-08",
+    "amount": 3200,
+    "currency": "USD",
+    "status": "paid"
+  },
+  {
+    "id": "invoice-0157",
+    "number": "INV-0147",
+    "clientId": "client-012",
+    "issueDate": "2026-10-28",
+    "dueDate": "2026-11-11",
+    "amount": 890,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0158",
+    "number": "INV-0148",
+    "clientId": "client-002",
+    "issueDate": "2026-11-01",
+    "dueDate": "2026-11-15",
+    "amount": 2100,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0159",
+    "number": "INV-0149",
+    "clientId": "client-004",
+    "issueDate": "2026-10-12",
+    "dueDate": "2026-10-26",
+    "amount": 1450,
+    "currency": "USD",
+    "status": "overdue"
+  },
+  {
+    "id": "invoice-0160",
+    "number": "INV-0150",
+    "clientId": "client-005",
+    "issueDate": "2026-11-02",
+    "dueDate": "2026-11-16",
+    "amount": 760,
+    "currency": "USD",
+    "status": "paid"
+  },
+  {
+    "id": "invoice-0161",
+    "number": "INV-0151",
+    "clientId": "client-001",
+    "issueDate": "2026-11-05",
+    "dueDate": "2026-11-19",
+    "amount": 1850,
+    "currency": "USD",
+    "status": "sent"
+  },
+  {
+    "id": "invoice-0162",
+    "number": "INV-0152",
+    "clientId": "client-004",
+    "issueDate": "2026-11-05",
+    "dueDate": "2026-11-27",
+    "amount": 950,
+    "currency": "USD",
+    "status": "overdue"
+  },
+  {
+    "id": "invoice-0163",
+    "number": "INV-0153",
+    "clientId": "client-005",
+    "issueDate": "2026-11-10",
+    "dueDate": "2026-11-29",
+    "amount": 500,
+    "currency": "USD",
+    "status": "overdue"
+  },
+  {
+    "id": "invoice-0164",
+    "number": "INV-0154",
+    "clientId": "client-001",
+    "issueDate": "2026-11-15",
+    "dueDate": "2026-12-01",
+    "amount": 2400,
+    "currency": "USD",
+    "status": "overdue"
+  }
+]

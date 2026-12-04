@@ -1,0 +1,303 @@
+
+[
+  {
+    "id": "payment-001",
+    "invoiceId": "invoice-0139",
+    "clientId": "client-001",
+    "date": "2026-10-21",
+    "amount": 1200,
+    "currency": "USD",
+    "method": "card",
+    "status": "received"
+  },
+  {
+    "id": "payment-002",
+    "invoiceId": "invoice-0131",
+    "clientId": "client-001",
+    "date": "2026-10-02",
+    "amount": 3400,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "received"
+  },
+  {
+    "id": "payment-003",
+    "invoiceId": "invoice-0141",
+    "clientId": "client-002",
+    "date": "2026-10-24",
+    "amount": 1850,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "received"
+  },
+  {
+    "id": "payment-004",
+    "invoiceId": "invoice-0136",
+    "clientId": "client-003",
+    "date": "2026-10-21",
+    "amount": 720,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "received"
+  },
+  {
+    "id": "payment-005",
+    "invoiceId": "invoice-0135",
+    "clientId": "client-006",
+    "date": "2026-10-19",
+    "amount": 1800,
+    "currency": "USD",
+    "method": "card",
+    "status": "received"
+  },
+  {
+    "id": "payment-006",
+    "invoiceId": "invoice-0130",
+    "clientId": "client-007",
+    "date": "2026-10-12",
+    "amount": 390,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "received"
+  },
+  {
+    "id": "payment-007",
+    "invoiceId": "invoice-0143",
+    "clientId": "client-008",
+    "date": "2026-11-03",
+    "amount": 1250,
+    "currency": "USD",
+    "method": "card",
+    "status": "received"
+  },
+  {
+    "id": "payment-008",
+    "invoiceId": "invoice-0146",
+    "clientId": "client-011",
+    "date": "2026-11-08",
+    "amount": 3200,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "received"
+  },
+  {
+    "id": "payment-009",
+    "invoiceId": "invoice-0144",
+    "clientId": "client-009",
+    "date": "2026-11-05",
+    "amount": 2800,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "pending"
+  },
+  {
+    "id": "payment-010",
+    "invoiceId": "invoice-0147",
+    "clientId": "client-012",
+    "date": "2026-11-11",
+    "amount": 890,
+    "currency": "USD",
+    "method": "card",
+    "status": "pending"
+  },
+  {
+    "id": "payment-011",
+    "invoiceId": "invoice-0148",
+    "clientId": "client-002",
+    "date": "2026-11-13",
+    "amount": 2100,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "pending"
+  },
+  {
+    "id": "payment-012",
+    "invoiceId": "invoice-0151",
+    "clientId": "client-001",
+    "date": "2026-11-13",
+    "amount": 1850,
+    "currency": "USD",
+    "method": "card",
+    "status": "pending"
+  },
+  {
+    "id": "payment-013",
+    "invoiceId": "invoice-0134",
+    "clientId": "client-004",
+    "date": "2026-10-10",
+    "amount": 950,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-014",
+    "invoiceId": "invoice-0145",
+    "clientId": "client-010",
+    "date": "2026-10-01",
+    "amount": 1650,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-015",
+    "invoiceId": "invoice-0149",
+    "clientId": "client-004",
+    "date": "2026-10-27",
+    "amount": 1450,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-016",
+    "invoiceId": "invoice-0142",
+    "clientId": "client-001",
+    "date": "2026-10-30",
+    "amount": 2400,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "pending"
+  },
+  {
+    "id": "payment-017",
+    "invoiceId": "invoice-0150",
+    "clientId": "client-005",
+    "date": "2026-11-16",
+    "amount": 760,
+    "currency": "USD",
+    "method": "card",
+    "status": "pending"
+  },
+  {
+    "id": "payment-018",
+    "invoiceId": "invoice-0133",
+    "clientId": "client-005",
+    "date": "2026-10-21",
+    "amount": 500,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-019",
+    "invoiceId": "invoice-0141",
+    "clientId": "client-002",
+    "date": "2026-10-25",
+    "amount": 1850,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-020",
+    "invoiceId": "invoice-0139",
+    "clientId": "client-001",
+    "date": "2026-10-22",
+    "amount": 1200,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-021",
+    "invoiceId": "invoice-0143",
+    "clientId": "client-008",
+    "date": "2026-11-04",
+    "amount": 1250,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-022",
+    "invoiceId": "invoice-0146",
+    "clientId": "client-011",
+    "date": "2026-11-09",
+    "amount": 3200,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-023",
+    "invoiceId": "invoice-0136",
+    "clientId": "client-003",
+    "date": "2026-10-22",
+    "amount": 720,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-024",
+    "invoiceId": "invoice-0135",
+    "clientId": "client-006",
+    "date": "2026-10-20",
+    "amount": 1800,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-025",
+    "invoiceId": "invoice-0130",
+    "clientId": "client-007",
+    "date": "2026-10-13",
+    "amount": 390,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-026",
+    "invoiceId": "invoice-0147",
+    "clientId": "client-012",
+    "date": "2026-11-12",
+    "amount": 890,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-027",
+    "invoiceId": "invoice-0144",
+    "clientId": "client-009",
+    "date": "2026-11-06",
+    "amount": 2800,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-028",
+    "invoiceId": "invoice-0148",
+    "clientId": "client-002",
+    "date": "2026-11-14",
+    "amount": 2100,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  },
+  {
+    "id": "payment-029",
+    "invoiceId": "invoice-0151",
+    "clientId": "client-001",
+    "date": "2026-11-14",
+    "amount": 1850,
+    "currency": "USD",
+    "method": "bank_transfer",
+    "status": "failed"
+  },
+  {
+    "id": "payment-030",
+    "invoiceId": "invoice-0142",
+    "clientId": "client-001",
+    "date": "2026-11-01",
+    "amount": 2400,
+    "currency": "USD",
+    "method": "card",
+    "status": "failed"
+  }
+]

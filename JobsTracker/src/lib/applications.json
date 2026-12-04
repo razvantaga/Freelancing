@@ -1,0 +1,314 @@
+[
+    {
+      "id": "app_001",
+      "status": "applied",
+      "position": "Frontend Engineer",
+      "company": {
+        "name": "Northwind Labs",
+        "website": "https://northwindlabs.example",
+        "logo": null
+      },
+      "location": {
+        "type": "remote",
+        "city": null,
+        "country": null
+      },
+      "salary": {
+        "min": 65000,
+        "max": 85000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "source": "LinkedIn",
+      "jobUrl": "https://example.com/jobs/frontend-engineer",
+      "appliedAt": "2026-08-24T10:30:00Z",
+      "stageStartedAt": "2026-08-24T10:30:00Z",
+      "daysInStage": 3,
+      "priority": "high",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Frontend"
+      ],
+      "nextAction": {
+        "type": "follow_up",
+        "date": "2026-08-31",
+        "completed": false
+      },
+      "notes": "Strong match for the role. Application submitted through company website.",
+      "contacts": [],
+      "interviews": [],
+      "activity": [],
+      "createdAt": "2026-08-24T10:30:00Z",
+      "updatedAt": "2026-08-24T10:30:00Z",
+      "order": 0
+    },
+
+    {
+      "id": "app_002",
+      "status": "applied",
+      "position": "React Developer",
+      "company": {
+        "name": "Ferro Systems",
+        "website": "https://ferrosystems.example",
+        "logo": null
+      },
+      "location": {
+        "type": "hybrid",
+        "city": "Bucharest",
+        "country": "Romania"
+      },
+      "salary": {
+        "min": 45000,
+        "max": 60000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "source": "LinkedIn",
+      "jobUrl": "https://example.com/jobs/react-developer",
+      "appliedAt": "2026-08-26T14:00:00Z",
+      "stageStartedAt": "2026-08-26T14:00:00Z",
+      "daysInStage": 1,
+      "priority": "medium",
+      "tags": [
+        "React",
+        "JavaScript",
+        "Next.js"
+      ],
+      "nextAction": {
+        "type": "follow_up",
+        "date": "2026-09-02",
+        "completed": false
+      },
+      "notes": "Hybrid role, 2-3 days per week in office.",
+      "contacts": [],
+      "interviews": [],
+      "activity": [],
+      "createdAt": "2026-08-26T14:00:00Z",
+      "updatedAt": "2026-08-26T14:00:00Z",
+      "order": 1
+    },
+
+    {
+      "id": "app_003",
+      "status": "interviewing",
+      "position": "Product Engineer",
+      "company": {
+        "name": "Basalt & Co.",
+        "website": "https://basalt.example",
+        "logo": null
+      },
+      "location": {
+        "type": "onsite",
+        "city": "London",
+        "country": "United Kingdom"
+      },
+      "salary": {
+        "min": 75000,
+        "max": 95000,
+        "currency": "GBP",
+        "period": "year"
+      },
+      "source": "Company Website",
+      "jobUrl": "https://example.com/jobs/product-engineer",
+      "appliedAt": "2026-08-21T09:00:00Z",
+      "stageStartedAt": "2026-08-21T09:00:00Z",
+      "daysInStage": 6,
+      "priority": "high",
+      "tags": [
+        "Product",
+        "React",
+        "Node.js"
+      ],
+      "nextAction": {
+        "type": "interview",
+        "date": "2026-08-28",
+        "completed": false
+      },
+      "notes": "First interview completed. Technical interview scheduled.",
+      "contacts": [
+        {
+          "name": "Sarah Mitchell",
+          "role": "Engineering Manager",
+          "email": "sarah@example.com",
+          "linkedin": null
+        }
+      ],
+      "interviews": [
+        {
+          "id": "int_001",
+          "type": "technical",
+          "scheduledAt": "2026-08-28T14:00:00Z",
+          "durationMinutes": 60,
+          "status": "scheduled",
+          "notes": "Focus on React architecture and system design."
+        }
+      ],
+      "activity": [],
+      "createdAt": "2026-08-15T12:00:00Z",
+      "updatedAt": "2026-08-27T09:00:00Z",
+      "order": 2
+    },
+
+    {
+      "id": "app_004",
+      "status": "interviewing",
+      "position": "UI Engineer",
+      "company": {
+        "name": "Circuit House",
+        "website": "https://circuithouse.example",
+        "logo": null
+      },
+      "location": {
+        "type": "remote",
+        "city": null,
+        "country": null
+      },
+      "salary": {
+        "min": 70000,
+        "max": 90000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "source": "Referral",
+      "jobUrl": "https://example.com/jobs/ui-engineer",
+      "appliedAt": "2026-08-25T11:00:00Z",
+      "stageStartedAt": "2026-08-25T11:00:00Z",
+      "daysInStage": 2,
+      "priority": "high",
+      "tags": [
+        "UI",
+        "React",
+        "Design Systems"
+      ],
+      "nextAction": {
+        "type": "interview",
+        "date": "2026-09-01",
+        "completed": false
+      },
+      "notes": "Referred by a former colleague.",
+      "contacts": [],
+      "interviews": [
+        {
+          "id": "int_002",
+          "type": "screening",
+          "scheduledAt": "2026-09-01T16:00:00Z",
+          "durationMinutes": 30,
+          "status": "scheduled",
+          "notes": ""
+        }
+      ],
+      "activity": [],
+      "createdAt": "2026-08-25T11:00:00Z",
+      "updatedAt": "2026-08-27T08:00:00Z",
+      "order": 3
+    },
+
+    {
+      "id": "app_005",
+      "status": "offer",
+      "position": "Software Engineer, Web",
+      "company": {
+        "name": "Amberline",
+        "website": "https://amberline.example",
+        "logo": null
+      },
+      "location": {
+        "type": "remote",
+        "city": null,
+        "country": null
+      },
+      "salary": {
+        "min": 90000,
+        "max": 105000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "source": "LinkedIn",
+      "jobUrl": "https://example.com/jobs/software-engineer-web",
+      "appliedAt": "2026-08-18T10:00:00Z",
+      "stageStartedAt": "2026-08-18T10:00:00Z",
+      "daysInStage": 9,
+      "priority": "high",
+      "tags": [
+        "Web",
+        "TypeScript",
+        "React",
+        "Node.js"
+      ],
+      "nextAction": {
+        "type": "decision",
+        "date": "2026-09-03",
+        "completed": false
+      },
+      "notes": "Offer received. Reviewing compensation and benefits.",
+      "contacts": [
+        {
+          "name": "Michael Adams",
+          "role": "Recruiter",
+          "email": "michael@example.com",
+          "linkedin": null
+        }
+      ],
+      "interviews": [],
+      "offer": {
+        "receivedAt": "2026-08-26T15:30:00Z",
+        "expiresAt": "2026-09-03T23:59:00Z",
+        "baseSalary": 98000,
+        "currency": "USD",
+        "bonus": 10000,
+        "equity": null,
+        "status": "pending"
+      },
+      "activity": [],
+      "createdAt": "2026-08-18T10:00:00Z",
+      "updatedAt": "2026-08-27T09:30:00Z",
+      "order": 4
+    },
+
+    {
+      "id": "app_006",
+      "status": "rejected",
+      "position": "Frontend Developer",
+      "company": {
+        "name": "Glasswing Retail",
+        "website": "https://glasswing.example",
+        "logo": null
+      },
+      "location": {
+        "type": "remote",
+        "city": null,
+        "country": null
+      },
+      "salary": {
+        "min": 60000,
+        "max": 80000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "source": "Indeed",
+      "jobUrl": "https://example.com/jobs/frontend-developer",
+      "appliedAt": "2026-08-13T09:00:00Z",
+      "stageStartedAt": "2026-08-13T09:00:00Z",
+      "daysInStage": 14,
+      "priority": "low",
+      "tags": [
+        "Frontend",
+        "React",
+        "CSS"
+      ],
+      "nextAction": null,
+      "notes": "Rejected after application review.",
+      "contacts": [],
+      "interviews": [],
+      "rejection": {
+        "rejectedAt": "2026-08-27T08:00:00Z",
+        "stage": "application",
+        "reason": "Not specified"
+      },
+      "activity": [],
+      "createdAt": "2026-08-13T09:00:00Z",
+      "updatedAt": "2026-08-27T08:00:00Z",
+      "order": 5
+    }
+  ]

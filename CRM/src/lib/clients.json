@@ -1,0 +1,266 @@
+[
+  {
+    "id": "client-001",
+    "initials": "CH",
+    "name": "Circuit House",
+    "contact": {
+      "name": "Mara Ionescu",
+      "role": "Head of Legal Operations",
+      "email": "mara.ionescu@circuithouse.example",
+      "phone": "+40 000 000 001"
+    },
+    "address": {
+      "street": "Demo Avenue 1",
+      "city": "Bucharest",
+      "county": "Bucharest",
+      "postalCode": "000001",
+      "country": "Romania"
+    },
+    "createdAt": "2024-03-01",
+    "status": "active",
+    "avatar": "from-blue-600 to-blue-900",
+    "notes": "Prefers invoices on the 1st of the month. Include a purchase order reference on each invoice."
+  },
+  {
+    "id": "client-002",
+    "initials": "FS",
+    "name": "Ferro Systems",
+    "contact": {
+      "name": "Joaquim Alves",
+      "role": "Finance Director",
+      "email": "joaquim.alves@ferrosystems.example",
+      "phone": "+40 000 000 002"
+    },
+    "address": {
+      "street": "Sample Street 2",
+      "city": "Cluj-Napoca",
+      "county": "Cluj",
+      "postalCode": "000002",
+      "country": "Romania"
+    },
+    "createdAt": "2024-05-15",
+    "status": "active",
+    "avatar": "from-green-600 to-green-800",
+    "notes": "Monthly retainer. Send invoices and payment confirmations to the finance contact."
+  },
+  {
+    "id": "client-003",
+    "initials": "VT",
+    "name": "Vantable Inc.",
+    "contact": {
+      "name": "Dan Popescu",
+      "role": "Operations Manager",
+      "email": "dan.popescu@vantable.example",
+      "phone": "+40 000 000 003"
+    },
+    "address": {
+      "street": "Example Boulevard 3",
+      "city": "Timișoara",
+      "county": "Timiș",
+      "postalCode": "000003",
+      "country": "Romania"
+    },
+    "createdAt": "2024-07-10",
+    "status": "active",
+    "avatar": "from-amber-500 to-amber-800",
+    "notes": "Project-based engagement. Confirm the delivery milestone before issuing each invoice."
+  },
+  {
+    "id": "client-004",
+    "initials": "BC",
+    "name": "Basalt & Co.",
+    "contact": {
+      "name": "Ioana Vasile",
+      "role": "Managing Partner",
+      "email": "ioana.vasile@basaltco.example",
+      "phone": "+40 000 000 004"
+    },
+    "address": {
+      "street": "Demo Lane 4",
+      "city": "Iași",
+      "county": "Iași",
+      "postalCode": "000004",
+      "country": "Romania"
+    },
+    "createdAt": "2025-01-20",
+    "status": "active",
+    "avatar": "from-red-500 to-red-800",
+    "notes": "Ask the contact to confirm receipt if an invoice remains unpaid."
+  },
+  {
+    "id": "client-005",
+    "initials": "NW",
+    "name": "Northwind",
+    "contact": {
+      "name": "Sam Torres",
+      "role": "Accounts Payable",
+      "email": "sam.torres@northwind.example",
+      "phone": "+40 000 000 005"
+    },
+    "address": {
+      "street": "Sample Square 5",
+      "city": "Brașov",
+      "county": "Brașov",
+      "postalCode": "000005",
+      "country": "Romania"
+    },
+    "createdAt": "2025-03-12",
+    "status": "active",
+    "avatar": "from-violet-500 to-violet-800",
+    "notes": "Send a friendly reminder a few days before the due date."
+  },
+  {
+    "id": "client-006",
+    "initials": "KL",
+    "name": "Kestrel Labs",
+    "contact": {
+      "name": "Elena Radu",
+      "role": "Product Lead",
+      "email": "elena.radu@kestrellabs.example",
+      "phone": "+40 000 000 006"
+    },
+    "address": {
+      "street": "Example Street 6",
+      "city": "Sibiu",
+      "county": "Sibiu",
+      "postalCode": "000006",
+      "country": "Romania"
+    },
+    "createdAt": "2025-06-05",
+    "status": "active",
+    "avatar": "from-cyan-600 to-cyan-900",
+    "notes": "Prefers project updates and invoices by email."
+  },
+  {
+    "id": "client-007",
+    "initials": "HP",
+    "name": "Harbor & Pine",
+    "contact": {
+      "name": "Marcus Dale",
+      "role": "Founder",
+      "email": "marcus.dale@harborpine.example",
+      "phone": "+40 000 000 007"
+    },
+    "address": {
+      "street": "Demo Road 7",
+      "city": "Constanța",
+      "county": "Constanța",
+      "postalCode": "000007",
+      "country": "Romania"
+    },
+    "createdAt": "2025-02-18",
+    "status": "active",
+    "avatar": "from-slate-500 to-slate-700",
+    "notes": "No recent projects. Check in before sending a new proposal."
+  },
+  {
+    "id": "client-008",
+    "initials": "MF",
+    "name": "Maple Finch Studio",
+    "contact": {
+      "name": "Andreea Marin",
+      "role": "Studio Director",
+      "email": "andreea.marin@maplefinch.example",
+      "phone": "+40 000 000 008"
+    },
+    "address": {
+      "street": "Sample Avenue 8",
+      "city": "Oradea",
+      "county": "Bihor",
+      "postalCode": "000008",
+      "country": "Romania"
+    },
+    "createdAt": "2025-08-14",
+    "status": "active",
+    "avatar": "from-pink-500 to-rose-700",
+    "notes": "Quarterly design support. Review upcoming work at the start of each quarter."
+  },
+  {
+    "id": "client-009",
+    "initials": "OR",
+    "name": "Oakridge Analytics",
+    "contact": {
+      "name": "Radu Enache",
+      "role": "Commercial Director",
+      "email": "radu.enache@oakridgeanalytics.example",
+      "phone": "+40 000 000 009"
+    },
+    "address": {
+      "street": "Example Boulevard 9",
+      "city": "Craiova",
+      "county": "Dolj",
+      "postalCode": "000009",
+      "country": "Romania"
+    },
+    "createdAt": "2025-09-22",
+    "status": "active",
+    "avatar": "from-emerald-600 to-teal-800",
+    "notes": "Requires a short work summary on invoices."
+  },
+  {
+    "id": "client-010",
+    "initials": "SL",
+    "name": "Silverline Logistics",
+    "contact": {
+      "name": "Cristina Pavel",
+      "role": "Finance Manager",
+      "email": "cristina.pavel@silverlinelogistics.example",
+      "phone": "+40 000 000 010"
+    },
+    "address": {
+      "street": "Demo Park 10",
+      "city": "Ploiești",
+      "county": "Prahova",
+      "postalCode": "000010",
+      "country": "Romania"
+    },
+    "createdAt": "2025-11-03",
+    "status": "active",
+    "avatar": "from-sky-600 to-blue-800",
+    "notes": "Route invoices to the finance contact and include the agreed service period."
+  },
+  {
+    "id": "client-011",
+    "initials": "GF",
+    "name": "Greenfield Works",
+    "contact": {
+      "name": "Vlad Dumitru",
+      "role": "Operations Lead",
+      "email": "vlad.dumitru@greenfieldworks.example",
+      "phone": "+40 000 000 011"
+    },
+    "address": {
+      "street": "Sample Lane 11",
+      "city": "Arad",
+      "county": "Arad",
+      "postalCode": "000011",
+      "country": "Romania"
+    },
+    "createdAt": "2026-01-12",
+    "status": "active",
+    "avatar": "from-lime-600 to-green-800",
+    "notes": "New client. Confirm the preferred billing contact after onboarding."
+  },
+  {
+    "id": "client-012",
+    "initials": "SP",
+    "name": "Studio Parallax",
+    "contact": {
+      "name": "Irina Matei",
+      "role": "Creative Director",
+      "email": "irina.matei@studioparallax.example",
+      "phone": "+40 000 000 012"
+    },
+    "address": {
+      "street": "Example Street 12",
+      "city": "Târgu Mureș",
+      "county": "Mureș",
+      "postalCode": "000012",
+      "country": "Romania"
+    },
+    "createdAt": "2026-02-26",
+    "status": "active",
+    "avatar": "from-fuchsia-600 to-purple-800",
+    "notes": "Prefers email for proposals and invoice notifications."
+  }
+]
