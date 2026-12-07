@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand: #34382e;
+    --color-brand-light: #e9e3d8;
+    --color-brand-background: #f6f3ec;
+    --color-brand-muted: #827d70;
+
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    color-scheme: light;
+    font-family: var(--font-body);
+    background: var(--color-brand-background);
+    color: var(--color-brand);
+}
+
+body {
+    margin: 0;
+    background: var(--color-brand-background);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: #34382e;
+    color: #ffffff;
+}
