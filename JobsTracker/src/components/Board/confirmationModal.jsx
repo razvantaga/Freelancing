@@ -1,4 +1,5 @@
-import { FiAlertTriangle, FiX } from "react-icons/fi";
+import { FiAlertTriangle } from "react-icons/fi";
+import Modal from "../ui/Modal";
 
 /**
  * ConfirmationModal Component - Reusable confirmation dialog
@@ -29,44 +30,17 @@ export default function ConfirmationModal({
     if (!isOpen) return null;
 
     return (
-        <div
-            className="overlay z-50 flex items-center justify-center p-4"
-            onClick={onClose}
-            role="presentation"
-        >
-            <div
-                className="modal max-w-md"
-                onClick={event => event.stopPropagation()}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="confirmation-modal-title"
-                aria-describedby="confirmation-modal-message"
-            >
-                <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
-                    <div className="flex items-center gap-2.5">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-critical-bg text-critical">
-                            <FiAlertTriangle size={15} />
-                        </span>
-                        <h2 id="confirmation-modal-title" className="text-sm font-semibold text-ink">
-                            {title}
-                        </h2>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className="btn-plain"
-                        aria-label="Close confirmation modal"
-                    >
-                        <FiX size={16} />
-                    </button>
-                </div>
-
-                <p id="confirmation-modal-message" className="px-4 py-4 text-[13px] leading-5 text-ink">
-                    {message}
-                </p>
-
-                <div className="flex justify-end gap-2 border-t border-line px-4 py-3">
+        <Modal
+            onClose={onClose}
+            title={title}
+            describedBy="confirmation-modal-message"
+            icon={
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-critical-bg text-critical">
+                    <FiAlertTriangle size={15} />
+                </span>
+            }
+            footer={
+                <>
                     <button
                         type="button"
                         onClick={onClose}
@@ -81,8 +55,12 @@ export default function ConfirmationModal({
                     >
                         Delete
                     </button>
-                </div>
-            </div>
-        </div>
+                </>
+            }
+        >
+            <p id="confirmation-modal-message" className="px-4 py-4 text-[13px] leading-5 text-ink">
+                {message}
+            </p>
+        </Modal>
     );
 }

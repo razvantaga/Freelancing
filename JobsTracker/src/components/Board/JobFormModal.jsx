@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { FiX } from "react-icons/fi";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { APPLICATION_STATUS } from "../../lib/applicationStatus";
+import { useApplications } from "../../lib/ApplicationsContext";
+import Modal from "../ui/Modal";
+import Field from "../ui/Field";
 
 /**
  * JobFormModal Component - Create/Edit job application form
@@ -91,7 +94,8 @@ const getInitialFormData = (jobApplication) => ({
     notes: jobApplication?.notes ?? ""
 });
 
-export default function JobFormModal({ setFormModal, isEditing, setJobs, jobApplication }) {
+export default function JobFormModal({ setFormModal, isEditing, jobApplication }) {
+    const { setJobApplications: setJobs } = useApplications();
     const [errors, setErrors] = useState({});
     const [formData, setFormData] = useState(() => getInitialFormData(jobApplication));
 
@@ -240,7 +244,7 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
             const newItem = {
                 id: crypto.randomUUID(),
                 position: formData.position.trim(),
-                status: "applied",
+                status: APPLICATION_STATUS.APPLIED,
                 company: {
                     name: formData.company.trim(),
                     website: null,
@@ -284,53 +288,36 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
     };
 
     return (
-        <div className="overlay z-50 flex items-center justify-center p-4" onClick={() => setFormModal(false)}>
-            <div className="modal max-w-2xl" onClick={event => event.stopPropagation()} >
-                <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
-                    <div>
-                        <h2 className="text-base font-semibold text-ink">
-                            {isEditing ? "Edit application" : "Add application"}
-                        </h2>
-
-                        <p className="mt-0.5 text-[13px] text-ink-subdued">
-                            {isEditing ? "Update the details of this application." : "Add a new job application to your board."}
-                        </p>
-                    </div>
-
-                    <button type="button" onClick={() => setFormModal(false)} className="btn-plain" aria-label="Close modal" ><FiX size={16} /></button>
-                </div>
-
+        <Modal
+            onClose={() => setFormModal(false)}
+            size="lg"
+            title={isEditing ? "Edit application" : "Add application"}
+            description={isEditing ? "Update the details of this application." : "Add a new job application to your board."}
+        >
                 <form onSubmit={(e) => handleSubmit(e)}>
                     <div className="max-h-[70vh] space-y-4 overflow-y-auto px-5 py-4">
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <div>
-                                <label htmlFor="position" className="field-label">Job position</label>
+                            <Field id="position" label="Job position" error={errors.position}>
                                 <input id="position" name="position" type="text" value={formData.position} onChange={handleChange} placeholder="Frontend Developer"
                                     className={`input ${errors.position ? "input-error" : ""}`}
                                 />
-                                {errors.position && (<div className="field-error">{errors.position}</div>)}
-                            </div>
+                            </Field>
 
-                            <div>
-                                <label htmlFor="company" className="field-label">Company</label>
+                            <Field id="company" label="Company" error={errors.company}>
                                 <input id="company" name="company" type="text" value={formData.company} onChange={handleChange} placeholder="Google"
                                     className={`input ${errors.company ? "input-error" : ""}`}
                                 />
-                                {errors.company && (<div className="field-error">{errors.company}</div>)}
-                            </div>
+                            </Field>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <div>
-                                <label htmlFor="location" className="field-label">Location</label>
+                            <Field id="location" label="Location" error={errors.location}>
                                 <input id="location" name="location" type="text" value={formData.location} onChange={handleChange} placeholder="Bucharest, Romania"
                                     className={`input ${errors.location ? "input-error" : ""}`}
                                 />
-                                {errors.location && (<div className="field-error">{errors.location}</div>)}
-                            </div>
+                            </Field>
 
-                            <div>
-                                <label htmlFor="workType" className="field-label">Work type</label>
+                            <Field id="workType" label="Work type" error={errors.workType}>
                                 <select id="workType" name="workType" value={formData.workType} onChange={handleChange}
                                     className={`input ${errors.workType ? "input-error" : ""}`}
                                 >
@@ -338,30 +325,26 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                                     <option value="Hybrid">Hybrid</option>
                                     <option value="On-site">On-site</option>
                                 </select>
-                                {errors.workType && (<div className="field-error">{errors.workType}</div>)}
-                            </div>
+                            </Field>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <div>
-                                <label htmlFor="salaryMin" className="field-label">Min salary</label>
+                            <Field id="salaryMin" label="Min salary">
                                 <input id="salaryMin" name="salaryMin" type="number" min="0" value={formData.salaryMin} onChange={handleChange} placeholder="65000"
                                     className="input"
                                 />
-                            </div>
+                            </Field>
 
-                            <div>
-                                <label htmlFor="salaryMax" className="field-label">Max salary</label>
+                            <Field id="salaryMax" label="Max salary">
                                 <input id="salaryMax" name="salaryMax" type="number" min="0" value={formData.salaryMax} onChange={handleChange} placeholder="85000"
                                     className="input"
                                 />
-                            </div>
+                            </Field>
 
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <div>
-                                <label htmlFor="priority" className="field-label">Priority</label>
+                            <Field id="priority" label="Priority" error={errors.priority}>
                                 <select id="priority" name="priority" value={formData.priority} onChange={handleChange}
                                     className={`input ${errors.priority ? "input-error" : ""}`}
                                 >
@@ -369,8 +352,7 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                                     <option value="medium">Medium</option>
                                     <option value="low">Low</option>
                                 </select>
-                                {errors.priority && (<div className="field-error">{errors.priority}</div>)}
-                            </div>
+                            </Field>
                             {/* <div>
                                 <label htmlFor="status" className="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
                                 <select id="status" name="status" value={formData.status} onChange={handleChange}
@@ -384,8 +366,7 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                                 {errors.status && (<div className="mt-1 text-xs font-medium text-red-500">{errors.status}</div>)}
                             </div> */}
 
-                            <div>
-                                <label htmlFor="salaryCurrency" className="field-label">Currency</label>
+                            <Field id="salaryCurrency" label="Currency">
                                 <select id="salaryCurrency" name="salaryCurrency" value={formData.salaryCurrency} onChange={handleChange}
                                     className="input"
                                 >
@@ -393,31 +374,26 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                                     <option value="EUR">EUR</option>
                                     <option value="GBP">GBP</option>
                                 </select>
-                            </div>
+                            </Field>
                         </div>
 
-                        <div>
-                            <label htmlFor="tags" className="field-label">Tags</label>
+                        <Field id="tags" label="Tags">
                             <input id="tags" name="tags" type="text" value={formData.tags} onChange={handleChange} placeholder="React, TypeScript, Design"
                                 className="input"
                             />
-                        </div>
+                        </Field>
 
-                        <div>
-                            <label htmlFor="jobUrl" className="field-label">Job posting URL</label>
+                        <Field id="jobUrl" label="Job posting URL" error={errors.jobUrl}>
                             <input id="jobUrl" name="jobUrl" type="url" value={formData.jobUrl} onChange={handleChange} placeholder="https://company.com/jobs/..."
                                 className={`input ${errors.jobUrl ? "input-error" : ""}`}
                             />
-                            {errors.jobUrl && (<div className="field-error">{errors.jobUrl}</div>)}
-                        </div>
+                        </Field>
 
-                        <div>
-                            <label htmlFor="notes" className="field-label">Notes</label>
+                        <Field id="notes" label="Notes" error={errors.notes}>
                             <textarea id="notes" name="notes" value={formData.notes} onChange={handleChange} rows="4" placeholder="Add notes about this application..."
                                 className={`input ${errors.notes ? "input-error" : ""}`}
                             />
-                            {errors.notes && (<div className="field-error">{errors.notes}</div>)}
-                        </div>
+                        </Field>
                     </div>
 
                     <div className="flex items-center justify-end gap-2 border-t border-line px-5 py-3">
@@ -430,8 +406,7 @@ export default function JobFormModal({ setFormModal, isEditing, setJobs, jobAppl
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
+        </Modal>
     );
 }
 

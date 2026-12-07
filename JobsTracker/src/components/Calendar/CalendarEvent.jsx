@@ -1,7 +1,20 @@
 import { useState } from "react";
-import { FiX } from "react-icons/fi";
+import { APPLICATION_STATUS } from "../../lib/applicationStatus";
+import { useApplications } from "../../lib/ApplicationsContext";
+import Modal from "../ui/Modal";
+import Field from "../ui/Field";
 
-export default function CalendarEvent({ setAddEventModalOpen, jobApplications, setJobApplications }) {
+/**
+ * CalendarEvent Component - "Schedule Interview" modal form
+ *
+ * Lets the user pick an "applied" or "interviewing" application and add an interview to it
+ * (type, date, duration, notes). On submit the application moves to "interviewing".
+ *
+ * Props:
+ * - setAddEventModalOpen: Opens/closes this modal
+ */
+export default function CalendarEvent({ setAddEventModalOpen }) {
+    const { jobApplications, setJobApplications } = useApplications();
     const [errors, setErrors] = useState({});
     const [formData, setFormData] = useState({
         selectedJob: "",
@@ -10,7 +23,7 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
         durationMinutes: 30,
         notes: "",
     });
-    const appliedJobs = jobApplications.filter((item) => item.status === "applied" || item.status === "interviewing");
+    const appliedJobs = jobApplications.filter((item) => item.status === APPLICATION_STATUS.APPLIED || item.status === APPLICATION_STATUS.INTERVIEWING);
 
     const validateField = (name, value) => {
         const val = String(value || "").trim();
@@ -82,41 +95,29 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
             if (job.id === formData.selectedJob) {
                 return {
                     ...job,
-                    status: "interviewing",
+                    status: APPLICATION_STATUS.INTERVIEWING,
                     interviews: [...(job.interviews || []), newSchedule]
                 };
             }
             return job;
         });
 
-        console.log("Form submitted successfully:", formData);
         setJobApplications(updatedApplications);
         setAddEventModalOpen(false);
     }
 
     return (
         <>
-            <div className="overlay z-50 flex items-center justify-center p-4" onClick={() => setAddEventModalOpen(false)}>
-                <div className="modal max-w-2xl" onClick={event => event.stopPropagation()} >
-                    <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-                        <div>
-                            <h2 className="text-base font-semibold text-ink">
-                                Schedule Interview
-                            </h2>
-
-                            <p className="mt-0.5 text-[13px] text-ink-subdued">
-                                Schedule an interview for a job application.
-                            </p>
-                        </div>
-
-                        <button type="button" onClick={() => setAddEventModalOpen(false)} className="btn-plain" aria-label="Close modal" ><FiX size={16} /></button>
-                    </div>
-
+            <Modal
+                onClose={() => setAddEventModalOpen(false)}
+                size="lg"
+                title="Schedule Interview"
+                description="Schedule an interview for a job application."
+            >
                     <form onSubmit={(e) => handleSubmit(e)}>
                         <div className="max-h-[70vh] space-y-4 overflow-y-auto px-5 py-4">
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <div>
-                                    <label htmlFor="selectedJob" className="field-label">Job application</label>
+                                <Field id="selectedJob" label="Job application" error={errors.selectedJob}>
                                     <select id="selectedJob" name="selectedJob" onChange={handleChange}
                                         className={`input ${errors.selectedJob ? "input-error" : ""}`}
                                     >
@@ -131,12 +132,10 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
                                             <option value="">No applied jobs available</option>
                                         )}
                                     </select>
-                                    {errors.selectedJob && (<div className="field-error">{errors.selectedJob}</div>)}
-                                </div>
+                                </Field>
 
 
-                                <div>
-                                    <label htmlFor="interviewType" className="field-label">Interview type</label>
+                                <Field id="interviewType" label="Interview type">
                                     <select id="interviewType" name="interviewType" onChange={handleChange}
                                         className="input"
                                     >
@@ -145,13 +144,12 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
                                         <option value="manager">With the manager</option>
                                         <option value="teamleader">With the team leader</option>
                                     </select>
-                                </div>
+                                </Field>
                             </div>
 
 
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1.6fr_0.8fr]">
-                                <div>
-                                    <label htmlFor="scheduledAt" className="field-label">Interview date</label>
+                                <Field id="scheduledAt" label="Interview date" error={errors.scheduledAt}>
                                     <div className="relative">
                                         <div className="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-3">
                                             <svg className="w-4 h-4 text-ink-subdued" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z" /></svg>
@@ -165,11 +163,9 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
                                             className={`input block ps-9 ${errors.scheduledAt ? "input-error" : ""}`}
                                         />
                                     </div>
-                                    {errors.scheduledAt && (<div className="field-error">{errors.scheduledAt}</div>)}
-                                </div>
+                                </Field>
 
-                                <div>
-                                    <label htmlFor="durationMinutes" className="field-label">Duration</label>
+                                <Field id="durationMinutes" label="Duration" hint="minutes" error={errors.durationMinutes}>
                                     <div className="relative">
                                         <input
                                             id="durationMinutes"
@@ -183,19 +179,15 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
                                             placeholder="30"
                                         />
                                     </div>
-                                    <div className="mt-1 text-xs text-ink-subdued">minutes</div>
-                                    {errors.durationMinutes && (<div className="field-error">{errors.durationMinutes}</div>)}
-                                </div>
+                                </Field>
                             </div>
 
 
-                            <div>
-                                <label htmlFor="notes" className="field-label">Notes</label>
+                            <Field id="notes" label="Notes" error={errors.notes}>
                                 <textarea id="notes" name="notes" value={formData.notes} onChange={handleChange} rows="4" placeholder="Add notes about this application..."
                                     className={`input ${errors.notes ? "input-error" : ""}`}
                                 />
-                                {errors.notes && (<div className="field-error">{errors.notes}</div>)}
-                            </div>
+                            </Field>
                         </div>
 
                         <div className="flex items-center justify-end gap-2 border-t border-line px-5 py-3">
@@ -208,8 +200,7 @@ export default function CalendarEvent({ setAddEventModalOpen, jobApplications, s
                             </button>
                         </div>
                     </form>
-                </div >
-            </div >
+            </Modal>
         </>
     );
 }

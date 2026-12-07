@@ -1,3 +1,11 @@
+/**
+ * CalendarSide Component - Sidebar next to the calendar grid
+ *
+ * Lists today's interviews and the upcoming ones, sorted by date.
+ *
+ * Props:
+ * - jobApplications: Applications whose interviews are listed
+ */
 export default function CalendarSide({ jobApplications = [] }) {
     const today = new Date();
     const formattedDate = today.toLocaleDateString("en-US", {
@@ -143,7 +151,7 @@ export default function CalendarSide({ jobApplications = [] }) {
             </div>
 
             <div className="mt-6 pt-4 border-t border-line">
-                <p className="text-xs text-ink-subdued text-center">Fus orar: EET (Bucharest)</p>
+                <p className="text-xs text-ink-subdued text-center">Time zone: EET (Bucharest)</p>
             </div>
         </div>
     )

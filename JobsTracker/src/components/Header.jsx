@@ -1,5 +1,8 @@
-import { FiLayout, FiCalendar, FiRotateCcw, FiHelpCircle, FiX, FiSearch, FiBriefcase, FiPlus } from "react-icons/fi";
+import { FiLayout, FiCalendar, FiRotateCcw, FiHelpCircle, FiSearch, FiBriefcase, FiPlus } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
+import Modal from "./ui/Modal";
+import { getStats } from "../lib/applicationStatus";
+import { useApplications } from "../lib/ApplicationsContext";
 
 /**
  * Header Component
@@ -17,12 +20,9 @@ import ThemeToggle from "./ThemeToggle";
  * SUGGESTION: Add a statistics card for total applications submitted and success rate.
  * SUGGESTION: Consider adding a progress indicator showing the application funnel flow.
  */
-export default function Header({ applications, currentTab, setCurrentTab, canUndo, onUndo, onShowShortcuts, showShortcuts, onCloseShortcuts, onOpenCommandPalette, onAddApplication, onScheduleInterview }) {
-    const active = applications.filter(app => app.status !== "rejected").length;
-    const interviewing = applications.filter(app => app.status === "interviewing").length;
-    const offers = applications.filter(app => app.status === "offer").length;
-    const responded = applications.filter(app => app.status !== "applied").length;
-    const responseRate = applications.length ? Math.round((responded / applications.length) * 100) : 0;
+export default function Header({ currentTab, setCurrentTab, canUndo, onUndo, onShowShortcuts, showShortcuts, onCloseShortcuts, onOpenCommandPalette, onAddApplication, onScheduleInterview }) {
+    const { jobApplications } = useApplications();
+    const { active, interviewing, offer: offers, responseRate } = getStats(jobApplications);
 
     return (
         <header>
@@ -146,23 +146,7 @@ export default function Header({ applications, currentTab, setCurrentTab, canUnd
                 </div>
             </div>
             {showShortcuts && (
-                <div
-                    className="overlay z-50 flex items-center justify-center p-4"
-                    onClick={onCloseShortcuts}
-                >
-                    <section
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="keyboard-shortcuts-title"
-                        className="w-full max-w-md overflow-hidden rounded-xl bg-surface shadow-popover"
-                        onClick={event => event.stopPropagation()}
-                    >
-                        <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                            <h2 id="keyboard-shortcuts-title" className="text-sm font-semibold text-ink">Keyboard shortcuts</h2>
-                            <button type="button" onClick={onCloseShortcuts} aria-label="Close shortcuts" className="btn-plain">
-                                <FiX size={16} />
-                            </button>
-                        </div>
+                <Modal onClose={onCloseShortcuts} title="Keyboard shortcuts">
                         <dl className="divide-y divide-line px-4 py-1 text-[13px]">
                             <ShortcutRow keys="N" description="Add an application" />
                             <ShortcutRow keys="E" description="Schedule an interview" />
@@ -173,8 +157,7 @@ export default function Header({ applications, currentTab, setCurrentTab, canUnd
                             <ShortcutRow keys="?" description="Show this shortcuts list" />
                             <ShortcutRow keys="Esc" description="Close this list" />
                         </dl>
-                    </section>
-                </div>
+                </Modal>
             )}
         </header>
     );

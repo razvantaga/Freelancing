@@ -5,12 +5,18 @@ import Main from "./components/Dashboard/Main";
 import Analytics from "./components/Dashboard/Analytics";
 import Applications from "./components/Dashboard/Applications";
 import Activity from "./components/Dashboard/Activity";
-import JobsApplications from "./lib/applications.json";
+import { useApplications } from "./lib/ApplicationsContext";
 
+/**
+ * Dashboard Component - Page at "/dashboard"
+ *
+ * Shows the sidebar, the page header and one of the tabs:
+ * "dashboard" (Main), "analytics", "applications" or "activity".
+ * Reads the applications from ApplicationsProvider and passes them to the active tab.
+ */
 export default function Dashboard() {
     const [activeTab, setActiveTab] = useState("dashboard");
-    const [jobsApplications, setJobApplications] = useState(JobsApplications);
-    console.log(jobsApplications);
+    const { jobApplications: jobsApplications } = useApplications();
 
     return (
         <div className="flex min-h-screen bg-canvas text-ink antialiased">

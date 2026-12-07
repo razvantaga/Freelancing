@@ -1,4 +1,4 @@
-import { LayoutDashboard, BarChart3, Briefcase, Bell, Calendar, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, BarChart3, Briefcase, Bell, Settings, LogOut } from "lucide-react";
 
 // 1. Structură de date pentru link-uri (ușor de întreținut)
 const navigation = [
@@ -8,11 +8,17 @@ const navigation = [
     { name: "Activity", page: "activity", href: "#", icon: Bell, current: false },
 ];
 
+/**
+ * Asidebar Component - Dashboard side navigation
+ *
+ * Props:
+ * - activeTab: Id of the selected tab
+ * - setActiveTab: Changes the selected tab
+ */
 export default function Asidebar({ activeTab, setActiveTab }) {
 
     const changeTabHandle = (e, tabName) => {
         e.preventDefault();
-        console.log(tabName);
         setActiveTab(tabName);
     }
 

@@ -96,6 +96,15 @@ function buildActivity(application) {
     }));
 }
 
+/**
+ * Activity Component - Dashboard "Activity" tab
+ *
+ * Builds a timeline of events from every application (see buildActivity),
+ * newest first, with search and filtering by event type.
+ *
+ * Props:
+ * - jobsApplications: Applications used to build the timeline
+ */
 export default function Activity({ jobsApplications = [] }) {
     const [search, setSearch] = useState("");
     const [selectedType, setSelectedType] = useState("all");

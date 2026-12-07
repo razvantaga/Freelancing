@@ -11,6 +11,14 @@ const commands = [
     { id: "shortcuts", label: "Show keyboard shortcuts", description: "View all keyboard shortcuts", shortcut: "?", keywords: "help keys" },
 ];
 
+/**
+ * CommandPalette Component - Searchable list of app commands (opened with Ctrl/Cmd + K)
+ *
+ * Props:
+ * - canUndo: Whether the "Undo last change" command is shown
+ * - onClose: Callback when the palette should close
+ * - onRunCommand: Callback with the id of the chosen command (see the commands list above)
+ */
 export default function CommandPalette({ canUndo, onClose, onRunCommand }) {
     const [query, setQuery] = useState("");
     const [activeIndex, setActiveIndex] = useState(0);

@@ -5,6 +5,8 @@ import ConfirmationModal from "../Board/confirmationModal";
 import JobsList from "../Board/JobsList";
 import Filters from "../Board/Filters";
 import { toast } from 'react-toastify';
+import { APPLICATION_STATUS } from "../../lib/applicationStatus";
+import { useApplications } from "../../lib/ApplicationsContext";
 
 /**
  * Board Component - Main application management view
@@ -17,7 +19,8 @@ import { toast } from 'react-toastify';
  * - Sorting (newest, oldest, priority, A-Z)
  * - Auto-save to localStorage
  */
-export default function Board({ jobApplications, setJobApplications, shortcutAction, onShortcutHandled }) {
+export default function Board({ shortcutAction, onShortcutHandled }) {
+    const { jobApplications, setJobApplications } = useApplications();
     const [jobToDelete, setJobToDelete] = useState(null);
     const [jobApplication, setJobApplication] = useState(null);
     const [formModal, setFormModal] = useState(false);
@@ -200,7 +203,7 @@ export default function Board({ jobApplications, setJobApplications, shortcutAct
     function confirmDelete() {
         setJobApplications(currentApplications => currentApplications.filter(application => application.id !== jobToDelete.id));
         setJobToDelete(null);
-        toast.success("Taskul a fost sters cu succes.");
+        toast.success("Application deleted successfully.");
     }
 
     const filteredJobs = jobApplications.filter((task) => {
@@ -223,23 +226,23 @@ export default function Board({ jobApplications, setJobApplications, shortcutAct
 
     const sortedContracts = useMemo(() => sortJobs(filteredJobsSearch, sortType), [filteredJobsSearch, sortType]);
 
-    const applied = sortedContracts.filter(app => app.status === "applied");
-    const interviewing = sortedContracts.filter(app => app.status === "interviewing");
-    const offers = sortedContracts.filter(app => app.status === "offer");
-    const rejected = sortedContracts.filter(app => app.status === "rejected");
+    const applied = sortedContracts.filter(app => app.status === APPLICATION_STATUS.APPLIED);
+    const interviewing = sortedContracts.filter(app => app.status === APPLICATION_STATUS.INTERVIEWING);
+    const offers = sortedContracts.filter(app => app.status === APPLICATION_STATUS.OFFER);
+    const rejected = sortedContracts.filter(app => app.status === APPLICATION_STATUS.REJECTED);
 
     return (
         <>
             <Filters searchInputRef={searchInputRef} setSearchQuery={setSearchQuery} setPriorityFilter={setPriorityFilter} setLocationFilter={setLocationFilter} sortType={sortType} setSortType={setSortType} />
 
             <main className="-mx-4 grid snap-x auto-cols-[minmax(280px,1fr)] grid-flow-col items-start gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" aria-label="Job applications board">
-                <JobsList name="Applied" status="applied" statusClass="bg-sky-500" jobs={applied} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
-                <JobsList name="Interviewing" status="interviewing" statusClass="bg-violet-500" jobs={interviewing} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
-                <JobsList name="Offer" status="offer" statusClass="bg-emerald-500" jobs={offers} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
-                <JobsList name="Rejected" status="rejected" statusClass="bg-rose-500" jobs={rejected} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setJobApplications={setJobApplications} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
+                <JobsList name="Applied" status={APPLICATION_STATUS.APPLIED} statusClass="bg-sky-500" jobs={applied} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
+                <JobsList name="Interviewing" status={APPLICATION_STATUS.INTERVIEWING} statusClass="bg-violet-500" jobs={interviewing} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
+                <JobsList name="Offer" status={APPLICATION_STATUS.OFFER} statusClass="bg-emerald-500" jobs={offers} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
+                <JobsList name="Rejected" status={APPLICATION_STATUS.REJECTED} statusClass="bg-rose-500" jobs={rejected} onMove={moveApplication} onOrder={reorderApplication} setJobApplication={setJobApplication} setIsEditing={setIsEditing} setFormModal={setFormModal} onDelete={setJobToDelete} />
             </main>
 
-            {formModal && <JobFormModal setFormModal={setFormModal} isEditing={isEditing} setJobs={setJobApplications} jobApplication={jobApplication} />}
+            {formModal && <JobFormModal setFormModal={setFormModal} isEditing={isEditing} jobApplication={jobApplication} />}
             <ConfirmationModal
                 isOpen={Boolean(jobToDelete)}
                 onClose={() => setJobToDelete(null)}

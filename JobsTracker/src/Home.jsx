@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Header from "./components/Header"
 
-import applications from "./lib/applications.json";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { getApplications, saveApplications } from "./lib/storage";
+import { useApplications } from "./lib/ApplicationsContext";
 import Board from "./components/Board/Board";
 import Calendar from "./components/Calendar/Calendar";
 import CommandPalette from "./components/CommandPalette";
@@ -21,44 +20,12 @@ import CommandPalette from "./components/CommandPalette";
  * SUGGESTION: Consider adding a settings panel or preferences view as a third tab.
  */
 function Home() {
-  const [jobApplications, setJobApplications] = useState(() => {
-    const storedApplications = getApplications();
-    return storedApplications || applications;
-  });
-  const applicationsRef = useRef(jobApplications);
-  const previousApplicationsRef = useRef(null);
+  const { canUndo, undoLastOperation } = useApplications();
   const shortcutRequestIdRef = useRef(0);
-  const [canUndo, setCanUndo] = useState(false);
   const [currentTab, setCurrentTab] = useState("applications");
   const [shortcutAction, setShortcutAction] = useState(null);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
-
-  const updateJobApplications = useCallback((update) => {
-    const currentApplications = applicationsRef.current;
-    const nextApplications = typeof update === "function"
-      ? update(currentApplications)
-      : update;
-
-    if (nextApplications === currentApplications) {
-      return;
-    }
-
-    previousApplicationsRef.current = currentApplications;
-    applicationsRef.current = nextApplications;
-    setJobApplications(nextApplications);
-    setCanUndo(true);
-  }, []);
-
-  const undoLastOperation = useCallback(() => {
-    const previousApplications = previousApplicationsRef.current;
-    if (!previousApplications) return;
-
-    applicationsRef.current = previousApplications;
-    previousApplicationsRef.current = null;
-    setJobApplications(previousApplications);
-    setCanUndo(false);
-  }, []);
 
   const runShortcutAction = useCallback((type, tab) => {
     if (tab) setCurrentTab(tab);
@@ -98,10 +65,6 @@ function Home() {
         break;
     }
   }, [runShortcutAction, undoLastOperation]);
-
-  useEffect(() => {
-    saveApplications(jobApplications);
-  }, [jobApplications]);
 
   useEffect(() => {
     function handleKeyboardShortcut(event) {
@@ -179,7 +142,6 @@ function Home() {
   return (
     <div className="min-h-screen bg-canvas text-ink antialiased font-sans">
       <Header
-        applications={jobApplications}
         currentTab={currentTab}
         setCurrentTab={setCurrentTab}
         canUndo={canUndo}
@@ -194,14 +156,10 @@ function Home() {
 
       <div className="max-w-[1600px] mx-auto px-4 pt-5 pb-8 sm:px-6 lg:px-8">
         {currentTab === "applications" && <Board
-          jobApplications={jobApplications}
-          setJobApplications={updateJobApplications}
           shortcutAction={shortcutAction}
           onShortcutHandled={clearShortcutAction}
         />}
         {currentTab === "calendar" && <Calendar
-          jobApplications={jobApplications}
-          setJobApplications={updateJobApplications}
           shortcutAction={shortcutAction}
           onShortcutHandled={clearShortcutAction}
         />}

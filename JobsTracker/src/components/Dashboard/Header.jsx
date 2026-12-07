@@ -1,4 +1,4 @@
-import { Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
 import ThemeToggle from "../ThemeToggle";
 
 const pageDetails = {
@@ -24,6 +24,14 @@ const pageDetails = {
     },
 };
 
+/**
+ * Header Component - Dashboard page header
+ *
+ * Shows the title and description of the active tab (see pageDetails) and the theme toggle.
+ *
+ * Props:
+ * - activeTab: Id of the selected tab
+ */
 export default function Header({ activeTab }) {
     const currentPage = pageDetails[activeTab] || pageDetails.dashboard;
 
@@ -44,15 +52,15 @@ export default function Header({ activeTab }) {
             <div className="flex items-center gap-2 sm:gap-4">
                 <ThemeToggle />
                 {activeTab === "analytics" && <div className="relative">
-                    <select className="select w-auto">
-                        <option selected>Select period</option>
+                    <select className="select w-auto" defaultValue="">
+                        <option value="">Select period</option>
                         <option value="week">Last 7 days</option>
                         <option value="days">Last 30 days</option>
                         <option value="months">Last 3 months</option>
                         <option value="year">Last year</option>
                         <option value="all">All time</option>
                     </select>
-                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-subdued" height="14" width="14" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-subdued" height="14" width="14" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>}
 
 

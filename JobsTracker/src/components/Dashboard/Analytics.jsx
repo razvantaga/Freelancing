@@ -1,13 +1,20 @@
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell, BarChart, Bar } from "recharts";
+import { getStats } from "../../lib/applicationStatus";
 
-const months = ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Nov", "Dec",];
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",];
 const COLORS = ["#0ea5e9", "#8b5cf6", "#10b981", "#f43f5e"];
 
+/**
+ * Analytics Component - Dashboard "Analytics" tab
+ *
+ * Shows the main metrics (from getStats), the applications growth over time,
+ * the applications by status (pie and bar charts) and short insights.
+ *
+ * Props:
+ * - jobsApplications: Applications used for the metrics and charts
+ */
 export default function Analytics({ jobsApplications }) {
-    const active = jobsApplications.filter(app => app.status !== "applied").length;
-    const interviewing = jobsApplications.filter(app => app.status === "interviewing").length;
-    const offers = jobsApplications.filter(app => app.status === "offer").length;
-    const rejected = jobsApplications.filter(app => app.status === "rejected").length;
+    const { active, interviewing, offer: offers, rejected, responseRate } = getStats(jobsApplications);
 
     const currentYear = new Date().getFullYear();
 
@@ -31,7 +38,7 @@ export default function Analytics({ jobsApplications }) {
     const statusData = Object.values(
         jobsApplications.reduce((acc, application) => {
             const statusKey = application.status || "unknown";
-            const statusLabel = application.status || "Necunoscut";
+            const statusLabel = application.status || "Unknown";
 
             if (!acc[statusKey]) {
                 acc[statusKey] = {
@@ -47,8 +54,6 @@ export default function Analytics({ jobsApplications }) {
     );
 
     const total = statusData.reduce((sum, item) => sum + item.value, 0);
-    const responded = jobsApplications.filter((application) => application.status !== "applied").length;
-    const responseRate = total ? Math.round((responded / total) * 100) : 0;
     const interviewRate = total ? Math.round((interviewing / total) * 100) : 0;
     const offerRate = total ? Math.round((offers / total) * 100) : 0;
     const applicationsWithStageDuration = jobsApplications.filter((application) => typeof application.daysInStage === "number",);
@@ -60,7 +65,7 @@ export default function Analytics({ jobsApplications }) {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     <div className="card card-interactive p-5">
                         <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium text-ink-subdued">Total apllications</span>
+                            <span className="text-sm font-medium text-ink-subdued">Total applications</span>
                         </div>
                         <p className="mt-2 text-2xl font-bold tracking-tight text-ink"> {jobsApplications.length}</p>
                     </div>

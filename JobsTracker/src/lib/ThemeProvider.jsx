@@ -10,6 +10,11 @@ function getInitialTheme() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+/**
+ * Provides the light/dark theme to the whole app.
+ * Starts from the saved theme (or the system preference), toggles the "dark" class
+ * on <html> and saves every change in localStorage.
+ */
 export function ThemeProvider({ children }) {
     const [theme, setTheme] = useState(getInitialTheme);
 

@@ -1,5 +1,6 @@
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
+import { getStats } from "../../lib/applicationStatus";
 
 const statusStyles = {
     applied: "badge-info",
@@ -23,9 +24,17 @@ function formatSalary(salary) {
     return `${salary.currency} ${salary.min?.toLocaleString()} - ${salary.max.toLocaleString()}`;
 }
 
+/**
+ * Applications Component - Dashboard "Applications" tab
+ *
+ * Table of all applications with a search field.
+ *
+ * Props:
+ * - jobsApplications: Applications shown in the table
+ */
 export default function Applications({ jobsApplications }) {
     const [jobsApplicationsState, setJobApplications] = useState(jobsApplications);
-    const activeApplications = jobsApplications.filter((application) => application.status !== "rejected").length;
+    const { active: activeApplications } = getStats(jobsApplications);
     const pendingActions = jobsApplications.filter((application) => application.nextAction?.date && !application.nextAction.completed,).length;
 
     return (

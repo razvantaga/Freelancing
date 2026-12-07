@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import CalendarSide from "./CalendarSide";
 import CalendarEvent from "./CalendarEvent";
 import PopupEvent from "./PopupEvent";
+import { APPLICATION_STATUS } from "../../lib/applicationStatus";
+import { useApplications } from "../../lib/ApplicationsContext";
 
 /**
  * Calendar Component - Timeline view of job applications
@@ -24,7 +26,8 @@ import PopupEvent from "./PopupEvent";
  * SUGGESTION: Display upcoming interviews and key deadlines in a sidebar -- bifat
  * SUGGESTION: Add reminder notifications for upcoming interviews
  */
-export default function Calendar({ jobApplications, setJobApplications, shortcutAction, onShortcutHandled }) {
+export default function Calendar({ shortcutAction, onShortcutHandled }) {
+    const { jobApplications } = useApplications();
     const [addEventModalOpen, setAddEventModalOpen] = useState(false);
     const [hoveredEvent, setHoveredEvent] = useState(null);
 
@@ -110,13 +113,13 @@ export default function Calendar({ jobApplications, setJobApplications, shortcut
                     </div>
 
                     <div className="grid grid-cols-7 gap-px text-center text-xs font-semibold text-ink-subdued my-3">
-                        <div>Lun</div>
-                        <div>Mar</div>
-                        <div>Mie</div>
-                        <div>Joi</div>
-                        <div>Vin</div>
-                        <div>Sâm</div>
-                        <div>Dum</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
                     </div>
 
                     <div className="grid grid-cols-7 gap-px bg-line border border-line rounded-lg overflow-hidden text-[13px]">
@@ -171,12 +174,9 @@ export default function Calendar({ jobApplications, setJobApplications, shortcut
 
                                     <div className="space-y-1 mt-2">
                                         {eventsToday.map(({ app, interview }, index) => {
-                                            console.log("app", app);
-                                            console.log("interview", interview);
-
                                             return (<div
                                                 key={`${app.id}-${interview.scheduledAt}-${index}`}
-                                                className={`badge block w-full truncate rounded-md px-1.5 py-0.5 text-[11px] transition hover:brightness-95 ${app.status === 'offer' ? "badge-success" : app.status === 'rejected' ? "badge-critical" : "badge-magic"}`}
+                                                className={`badge block w-full truncate rounded-md px-1.5 py-0.5 text-[11px] transition hover:brightness-95 ${app.status === APPLICATION_STATUS.OFFER ? "badge-success" : app.status === APPLICATION_STATUS.REJECTED ? "badge-critical" : "badge-magic"}`}
                                                 title={app.company?.name || app.position}
                                                 onClick={() => setHoveredEvent({ app, interview })}
                                             >
@@ -192,9 +192,9 @@ export default function Calendar({ jobApplications, setJobApplications, shortcut
                 </div>
 
                 <CalendarSide jobApplications={jobApplications} />
-                {hoveredEvent && <PopupEvent event={hoveredEvent} setHoveredEvent={setHoveredEvent} setJobApplications={setJobApplications} />}
+                {hoveredEvent && <PopupEvent event={hoveredEvent} setHoveredEvent={setHoveredEvent} />}
 
-                {addEventModalOpen && <CalendarEvent setAddEventModalOpen={setAddEventModalOpen} jobApplications={jobApplications} setJobApplications={setJobApplications} />}
+                {addEventModalOpen && <CalendarEvent setAddEventModalOpen={setAddEventModalOpen} />}
 
             </div>
         </div >

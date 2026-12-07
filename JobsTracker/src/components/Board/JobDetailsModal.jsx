@@ -1,5 +1,5 @@
-import { FiX } from "react-icons/fi";
 import ActivityHistory from "./ActivityHistory";
+import Modal from "../ui/Modal";
 
 const statusBadgeClasses = {
     applied: "badge-info",
@@ -36,28 +36,18 @@ export default function JobDetailsModal({ job, onClose }) {
     if (!job) return null;
 
     return (
-        <div className="overlay z-50 flex items-center justify-center p-4" onClick={onClose} >
-            <div className="modal max-w-2xl" onClick={event => event.stopPropagation()} >
-                <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
-                    <div>
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-active text-sm font-bold uppercase text-ink-subdued">
-                                {job.company?.name?.charAt(0)}
-                            </div>
-
-                            <div>
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <h2 className="text-base font-semibold text-ink">{job.position}</h2>
-                                    <span className={`badge capitalize ${statusBadgeClasses[job.status] || ""}`}>{job.status}</span>
-                                </div>
-                                <p className="mt-0.5 text-[13px] text-ink-subdued">{job.company?.name}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="button" onClick={onClose} className="btn-plain" aria-label="Close modal" ><FiX size={16} /></button>
+        <Modal
+            onClose={onClose}
+            size="lg"
+            title={job.position}
+            description={job.company?.name}
+            icon={
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-active text-sm font-bold uppercase text-ink-subdued">
+                    {job.company?.name?.charAt(0)}
                 </div>
-
+            }
+            badge={<span className={`badge capitalize ${statusBadgeClasses[job.status] || ""}`}>{job.status}</span>}
+        >
                 <div className="max-h-[70vh] overflow-y-auto px-5 py-4">
                     <div className="mb-4 grid grid-cols-2 overflow-hidden rounded-lg border border-line">
                         <div className="px-4 py-3">
@@ -121,8 +111,7 @@ export default function JobDetailsModal({ job, onClose }) {
                     </div>
                     <ActivityHistory activity={job.activity || []} />
                 </div>
-            </div>
-        </div>
+        </Modal>
     );
 }
 

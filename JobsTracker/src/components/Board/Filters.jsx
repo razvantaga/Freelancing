@@ -1,4 +1,4 @@
-import { FiSearch, FiSliders, FiChevronDown } from "react-icons/fi";
+import { FiSearch, FiChevronDown } from "react-icons/fi";
 
 /**
  * Filters Component - Search and filtering toolbar

@@ -1,8 +1,19 @@
 import { FiX } from "react-icons/fi";
+import { APPLICATION_STATUS } from "../../lib/applicationStatus";
+import { useApplications } from "../../lib/ApplicationsContext";
 
-export default function PopupEvent({ event, setHoveredEvent, setJobApplications }) {
-    console.log("event", event);
-
+/**
+ * PopupEvent Component - Details card for an interview selected in the calendar
+ *
+ * Shows the interview details and lets the user mark the application
+ * as "offer" (accepted) or "rejected".
+ *
+ * Props:
+ * - event: { app, interview } - the application and the selected interview
+ * - setHoveredEvent: Sets the selected event (null closes the card)
+ */
+export default function PopupEvent({ event, setHoveredEvent }) {
+    const { setJobApplications } = useApplications();
     const { app, interview } = event;
     const interviewDate = new Date(interview.scheduledAt);
     const interviewTypeValue = interview.interviewType || interview.type;
@@ -16,7 +27,7 @@ export default function PopupEvent({ event, setHoveredEvent, setJobApplications 
             prevItems.map(item =>
                 item.id === app.id ? {
                     ...item,
-                    status: "offer"
+                    status: APPLICATION_STATUS.OFFER
                 } : item
             ));
     }
@@ -27,7 +38,7 @@ export default function PopupEvent({ event, setHoveredEvent, setJobApplications 
             prevItems.map(item =>
                 item.id === app.id ? {
                     ...item,
-                    status: "rejected"
+                    status: APPLICATION_STATUS.REJECTED
                 } : item
             ));
     }

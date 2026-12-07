@@ -1,10 +1,17 @@
 import { TriangleAlert } from "lucide-react";
+import { APPLICATION_STATUS, getStats } from "../../lib/applicationStatus";
 
+/**
+ * Main Component - Dashboard "Dashboard" tab (overview)
+ *
+ * Shows the summary metrics, the applications that need attention
+ * and the upcoming interviews.
+ *
+ * Props:
+ * - jobsApplications: Applications used for the overview
+ */
 export default function Main({ jobsApplications }) {
-    const active = jobsApplications.filter(app => app.status !== "applied").length;
-    const interviewing = jobsApplications.filter(app => app.status === "interviewing").length;
-    const offers = jobsApplications.filter(app => app.status === "offer").length;
-    const rejected = jobsApplications.filter(app => app.status === "rejected").length;
+    const { active, interviewing, offer: offers, rejected } = getStats(jobsApplications);
     const progressItems = [
         { label: "Active", count: active, color: "bg-sky-500" },
         { label: "Interviewing", count: interviewing, color: "bg-violet-500" },
@@ -12,8 +19,8 @@ export default function Main({ jobsApplications }) {
         { label: "Rejected", count: rejected, color: "bg-rose-500" },
     ];
 
-    const nextInterviews = jobsApplications.filter(app => app.status === "interviewing" && new Date(app.interviewDate) > new Date()).sort((a, b) => new Date(a.interviewDate) - new Date(b.interviewDate)).slice(0, 4);
-    const needAttention = jobsApplications.filter(app => app.status === "applied" && new Date(app.applicationDate) < new Date(new Date().setDate(new Date().getDate() - 7)));
+    const nextInterviews = jobsApplications.filter(app => app.status === APPLICATION_STATUS.INTERVIEWING && new Date(app.interviewDate) > new Date()).sort((a, b) => new Date(a.interviewDate) - new Date(b.interviewDate)).slice(0, 4);
+    const needAttention = jobsApplications.filter(app => app.status === APPLICATION_STATUS.APPLIED && new Date(app.applicationDate) < new Date(new Date().setDate(new Date().getDate() - 7)));
 
     return (
         <>
@@ -22,7 +29,7 @@ export default function Main({ jobsApplications }) {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     <div className="card card-interactive p-5">
                         <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium text-ink-subdued">Total apllications</span>
+                            <span className="text-sm font-medium text-ink-subdued">Total applications</span>
                         </div>
                         <p className="mt-2 text-2xl font-bold tracking-tight text-ink">{jobsApplications.length}</p>
                     </div>
@@ -99,7 +106,7 @@ export default function Main({ jobsApplications }) {
                 {/*  Upcoming interviews */}
                 <div className="w-full card p-5  sm:p-6">
                     <h2 className="text-sm font-semibold text-ink">See next interviews</h2>
-                    <p className="mt-1 text-sm text-ink-subdued">Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, provident!</p>
+                    <p className="mt-1 text-sm text-ink-subdued">Your upcoming interviews, sorted by date.</p>
 
                     {nextInterviews.length === 0 ? (
                         <p className="mt-4 text-sm text-ink-subdued">No upcoming interviews.</p>
@@ -136,10 +143,10 @@ export default function Main({ jobsApplications }) {
 
                     <div className="divide-y divide-line rounded-xl border border-line">
                         {needAttention.map((item) => (
-                            <div key={item} className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-surface-hover">
+                            <div key={item.id} className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-surface-hover">
                                 <div className="flex min-w-0 items-center gap-3">
                                     <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" />
-                                    <p className="truncate text-sm font-semibold text-ink">{item}</p>
+                                    <p className="truncate text-sm font-semibold text-ink">{item.position} at {item.company?.name || "Unknown company"}</p>
                                 </div>
                                 <span className="shrink-0 text-xs font-medium text-ink-subdued">Review</span>
                             </div>
