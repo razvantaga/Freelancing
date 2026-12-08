@@ -1,0 +1,62 @@
+[
+  {
+    "id": "salary",
+    "name": "Salariu",
+    "type": "income",
+    "color": "#10b981"
+  },
+  {
+    "id": "freelance",
+    "name": "Freelance",
+    "type": "income",
+    "color": "#06b6d4"
+  },
+  {
+    "id": "rent",
+    "name": "Chirie",
+    "type": "expense",
+    "color": "#6366f1"
+  },
+  {
+    "id": "groceries",
+    "name": "Mâncare",
+    "type": "expense",
+    "color": "#f97316"
+  },
+  {
+    "id": "restaurants",
+    "name": "Restaurante",
+    "type": "expense",
+    "color": "#ec4899"
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "type": "expense",
+    "color": "#0ea5e9"
+  },
+  {
+    "id": "utilities",
+    "name": "Utilități",
+    "type": "expense",
+    "color": "#14b8a6"
+  },
+  {
+    "id": "subscriptions",
+    "name": "Abonamente",
+    "type": "expense",
+    "color": "#a855f7"
+  },
+  {
+    "id": "shopping",
+    "name": "Shopping",
+    "type": "expense",
+    "color": "#eab308"
+  },
+  {
+    "id": "health",
+    "name": "Sănătate",
+    "type": "expense",
+    "color": "#22c55e"
+  }
+]

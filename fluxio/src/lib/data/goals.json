@@ -1,0 +1,32 @@
+[
+  {
+    "id": "emergency",
+    "name": "Fond de urgență",
+    "target": 10000,
+    "saved": 6200,
+    "currency": "RON",
+    "deadline": "2027-09-30",
+    "monthlyContribution": 500,
+    "color": "#10b981"
+  },
+  {
+    "id": "greece",
+    "name": "Vacanță Grecia",
+    "target": 4000,
+    "saved": 1850,
+    "currency": "RON",
+    "deadline": "2027-06-30",
+    "monthlyContribution": 350,
+    "color": "#0ea5e9"
+  },
+  {
+    "id": "laptop",
+    "name": "Laptop nou",
+    "target": 7000,
+    "saved": 2100,
+    "currency": "RON",
+    "deadline": "2027-03-31",
+    "monthlyContribution": 600,
+    "color": "#a855f7"
+  }
+]

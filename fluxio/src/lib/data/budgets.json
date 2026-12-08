@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b-groceries",
+    "categoryId": "groceries",
+    "limit": 1900,
+    "currency": "RON",
+    "period": "monthly"
+  },
+  {
+    "id": "b-restaurants",
+    "categoryId": "restaurants",
+    "limit": 900,
+    "currency": "RON",
+    "period": "monthly"
+  },
+  {
+    "id": "b-transport",
+    "categoryId": "transport",
+    "limit": 650,
+    "currency": "RON",
+    "period": "monthly"
+  },
+  {
+    "id": "b-shopping",
+    "categoryId": "shopping",
+    "limit": 1000,
+    "currency": "RON",
+    "period": "monthly"
+  },
+  {
+    "id": "b-utilities",
+    "categoryId": "utilities",
+    "limit": 600,
+    "currency": "RON",
+    "period": "monthly"
+  },
+  {
+    "id": "b-subscriptions",
+    "categoryId": "subscriptions",
+    "limit": 100,
+    "currency": "RON",
+    "period": "monthly"
+  }
+]

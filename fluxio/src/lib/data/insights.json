@@ -1,0 +1,2034 @@
+{
+  "illustrative": true,
+  "generatedAt": "2026-12-08",
+  "currency": "RON",
+  "forecast": {
+    "referenceMonth": "2026-12",
+    "confidence": 80,
+    "dataPoints": 23,
+    "expense": {
+      "expected": 7501,
+      "low": 6120,
+      "high": 8882
+    },
+    "income": {
+      "expected": 10281
+    },
+    "balance": {
+      "start": 70756,
+      "expectedEnd": 73536,
+      "lowEnd": 72155,
+      "highEnd": 74917
+    },
+    "model": {
+      "slopePerMonth": 22.2,
+      "intercept": 6989,
+      "r2": 0.03,
+      "standardError": 959
+    },
+    "series": [
+      {
+        "key": "2025-12",
+        "label": "Dec 25",
+        "actual": 7809
+      },
+      {
+        "key": "2026-01",
+        "label": "Ian 26",
+        "actual": 7178
+      },
+      {
+        "key": "2026-02",
+        "label": "Feb 26",
+        "actual": 7510
+      },
+      {
+        "key": "2026-03",
+        "label": "Mar 26",
+        "actual": 6737
+      },
+      {
+        "key": "2026-04",
+        "label": "Apr 26",
+        "actual": 6566
+      },
+      {
+        "key": "2026-05",
+        "label": "Mai 26",
+        "actual": 6086
+      },
+      {
+        "key": "2026-06",
+        "label": "Iun 26",
+        "actual": 6776
+      },
+      {
+        "key": "2026-07",
+        "label": "Iul 26",
+        "actual": 7780
+      },
+      {
+        "key": "2026-08",
+        "label": "Aug 26",
+        "actual": 9425
+      },
+      {
+        "key": "2026-09",
+        "label": "Sep 26",
+        "actual": 7538
+      },
+      {
+        "key": "2026-10",
+        "label": "Oct 26",
+        "actual": 7738
+      },
+      {
+        "key": "2026-11",
+        "label": "Noi 26",
+        "actual": 7475,
+        "forecast": 7475,
+        "low": 7475,
+        "high": 7475
+      },
+      {
+        "key": "2026-12",
+        "label": "Dec 26",
+        "forecast": 7501,
+        "low": 6120,
+        "high": 8882
+      },
+      {
+        "key": "2027-01",
+        "label": "Ian 27",
+        "forecast": 7523,
+        "low": 6128,
+        "high": 8918
+      },
+      {
+        "key": "2027-02",
+        "label": "Feb 27",
+        "forecast": 7545,
+        "low": 6135,
+        "high": 8956
+      },
+      {
+        "key": "2027-03",
+        "label": "Mar 27",
+        "forecast": 7568,
+        "low": 6141,
+        "high": 8995
+      }
+    ],
+    "byCategory": [
+      {
+        "categoryId": "rent",
+        "expected": 2389,
+        "low": 2333,
+        "high": 2446,
+        "slopePerMonth": 9.8,
+        "slopePercent": 0.43,
+        "r2": 0.75
+      },
+      {
+        "categoryId": "groceries",
+        "expected": 2091,
+        "low": 1722,
+        "high": 2461,
+        "slopePerMonth": 19.6,
+        "slopePercent": 1.06,
+        "r2": 0.22
+      },
+      {
+        "categoryId": "restaurants",
+        "expected": 875,
+        "low": 153,
+        "high": 1597,
+        "slopePerMonth": 7.4,
+        "slopePercent": 0.94,
+        "r2": 0.01
+      },
+      {
+        "categoryId": "transport",
+        "expected": 792,
+        "low": 565,
+        "high": 1018,
+        "slopePerMonth": 9.2,
+        "slopePercent": 1.36,
+        "r2": 0.14
+      },
+      {
+        "categoryId": "shopping",
+        "expected": 620,
+        "low": 0,
+        "high": 1628,
+        "slopePerMonth": -24.7,
+        "slopePercent": -2.7,
+        "r2": 0.06
+      },
+      {
+        "categoryId": "utilities",
+        "expected": 405,
+        "low": 282,
+        "high": 527,
+        "slopePerMonth": -2.3,
+        "slopePercent": -0.54,
+        "r2": 0.03
+      },
+      {
+        "categoryId": "health",
+        "expected": 248,
+        "low": 0,
+        "high": 696,
+        "slopePerMonth": 3.2,
+        "slopePercent": 1.54,
+        "r2": 0.01
+      },
+      {
+        "categoryId": "subscriptions",
+        "expected": 80,
+        "low": 80,
+        "high": 80,
+        "slopePerMonth": 0,
+        "slopePercent": 0,
+        "r2": null
+      }
+    ]
+  },
+  "budgetRisk": {
+    "referenceMonth": "2026-12",
+    "daysElapsed": 8,
+    "daysInMonth": 31,
+    "simulations": 10000,
+    "items": [
+      {
+        "budgetId": "b-transport",
+        "categoryId": "transport",
+        "limit": 650,
+        "spent": 1382,
+        "p10": 1577,
+        "p50": 1868,
+        "p90": 2262,
+        "probabilityOver": 100,
+        "safeDailySpend": 0,
+        "distribution": [
+          {
+            "from": 1382,
+            "to": 1479,
+            "count": 335,
+            "share": 3.4,
+            "highlight": true
+          },
+          {
+            "from": 1479,
+            "to": 1576,
+            "count": 661,
+            "share": 6.6,
+            "highlight": true
+          },
+          {
+            "from": 1576,
+            "to": 1673,
+            "count": 1117,
+            "share": 11.2,
+            "highlight": true
+          },
+          {
+            "from": 1673,
+            "to": 1770,
+            "count": 1398,
+            "share": 14,
+            "highlight": true
+          },
+          {
+            "from": 1770,
+            "to": 1867,
+            "count": 1486,
+            "share": 14.9,
+            "highlight": true
+          },
+          {
+            "from": 1867,
+            "to": 1964,
+            "count": 1394,
+            "share": 13.9,
+            "highlight": true
+          },
+          {
+            "from": 1964,
+            "to": 2061,
+            "count": 1118,
+            "share": 11.2,
+            "highlight": true
+          },
+          {
+            "from": 2061,
+            "to": 2158,
+            "count": 842,
+            "share": 8.4,
+            "highlight": true
+          },
+          {
+            "from": 2158,
+            "to": 2255,
+            "count": 617,
+            "share": 6.2,
+            "highlight": true
+          },
+          {
+            "from": 2255,
+            "to": 2352,
+            "count": 430,
+            "share": 4.3,
+            "highlight": true
+          },
+          {
+            "from": 2352,
+            "to": 2449,
+            "count": 273,
+            "share": 2.7,
+            "highlight": true
+          },
+          {
+            "from": 2449,
+            "to": 2546,
+            "count": 146,
+            "share": 1.5,
+            "highlight": true
+          },
+          {
+            "from": 2546,
+            "to": 2643,
+            "count": 85,
+            "share": 0.9,
+            "highlight": true
+          },
+          {
+            "from": 2643,
+            "to": 2740,
+            "count": 98,
+            "share": 1,
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "budgetId": "b-restaurants",
+        "categoryId": "restaurants",
+        "limit": 900,
+        "spent": 870,
+        "p10": 1000,
+        "p50": 1394,
+        "p90": 1982,
+        "probabilityOver": 94.5,
+        "safeDailySpend": 1,
+        "distribution": [
+          {
+            "from": 870,
+            "to": 1037,
+            "count": 1258,
+            "share": 12.6,
+            "highlight": true
+          },
+          {
+            "from": 1037,
+            "to": 1204,
+            "count": 1753,
+            "share": 17.5,
+            "highlight": true
+          },
+          {
+            "from": 1204,
+            "to": 1371,
+            "count": 1718,
+            "share": 17.2,
+            "highlight": true
+          },
+          {
+            "from": 1371,
+            "to": 1538,
+            "count": 1753,
+            "share": 17.5,
+            "highlight": true
+          },
+          {
+            "from": 1538,
+            "to": 1705,
+            "count": 1284,
+            "share": 12.8,
+            "highlight": true
+          },
+          {
+            "from": 1705,
+            "to": 1872,
+            "count": 867,
+            "share": 8.7,
+            "highlight": true
+          },
+          {
+            "from": 1872,
+            "to": 2038,
+            "count": 517,
+            "share": 5.2,
+            "highlight": true
+          },
+          {
+            "from": 2038,
+            "to": 2205,
+            "count": 275,
+            "share": 2.8,
+            "highlight": true
+          },
+          {
+            "from": 2205,
+            "to": 2372,
+            "count": 156,
+            "share": 1.6,
+            "highlight": true
+          },
+          {
+            "from": 2372,
+            "to": 2539,
+            "count": 97,
+            "share": 1,
+            "highlight": true
+          },
+          {
+            "from": 2539,
+            "to": 2706,
+            "count": 102,
+            "share": 1,
+            "highlight": true
+          },
+          {
+            "from": 2706,
+            "to": 2873,
+            "count": 82,
+            "share": 0.8,
+            "highlight": true
+          },
+          {
+            "from": 2873,
+            "to": 3040,
+            "count": 57,
+            "share": 0.6,
+            "highlight": true
+          },
+          {
+            "from": 3040,
+            "to": 3207,
+            "count": 81,
+            "share": 0.8,
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "budgetId": "b-shopping",
+        "categoryId": "shopping",
+        "limit": 1000,
+        "spent": 122,
+        "p10": 122,
+        "p50": 679,
+        "p90": 1597,
+        "probabilityOver": 29.5,
+        "safeDailySpend": 38,
+        "distribution": [
+          {
+            "from": 122,
+            "to": 422,
+            "count": 3213,
+            "share": 32.1,
+            "highlight": false
+          },
+          {
+            "from": 422,
+            "to": 722,
+            "count": 2074,
+            "share": 20.7,
+            "highlight": false
+          },
+          {
+            "from": 722,
+            "to": 1022,
+            "count": 1878,
+            "share": 18.8,
+            "highlight": false
+          },
+          {
+            "from": 1022,
+            "to": 1322,
+            "count": 1223,
+            "share": 12.2,
+            "highlight": true
+          },
+          {
+            "from": 1322,
+            "to": 1622,
+            "count": 645,
+            "share": 6.5,
+            "highlight": true
+          },
+          {
+            "from": 1622,
+            "to": 1922,
+            "count": 337,
+            "share": 3.4,
+            "highlight": true
+          },
+          {
+            "from": 1922,
+            "to": 2222,
+            "count": 155,
+            "share": 1.6,
+            "highlight": true
+          },
+          {
+            "from": 2222,
+            "to": 2522,
+            "count": 78,
+            "share": 0.8,
+            "highlight": true
+          },
+          {
+            "from": 2522,
+            "to": 2822,
+            "count": 20,
+            "share": 0.2,
+            "highlight": true
+          },
+          {
+            "from": 2822,
+            "to": 3122,
+            "count": 86,
+            "share": 0.9,
+            "highlight": true
+          },
+          {
+            "from": 3122,
+            "to": 3422,
+            "count": 58,
+            "share": 0.6,
+            "highlight": true
+          },
+          {
+            "from": 3422,
+            "to": 3722,
+            "count": 88,
+            "share": 0.9,
+            "highlight": true
+          },
+          {
+            "from": 3722,
+            "to": 4022,
+            "count": 50,
+            "share": 0.5,
+            "highlight": true
+          },
+          {
+            "from": 4022,
+            "to": 4322,
+            "count": 95,
+            "share": 1,
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "budgetId": "b-groceries",
+        "categoryId": "groceries",
+        "limit": 1900,
+        "spent": 107,
+        "p10": 801,
+        "p50": 1467,
+        "p90": 2306,
+        "probabilityOver": 24.7,
+        "safeDailySpend": 78,
+        "distribution": [
+          {
+            "from": 325,
+            "to": 537,
+            "count": 262,
+            "share": 2.6,
+            "highlight": false
+          },
+          {
+            "from": 537,
+            "to": 749,
+            "count": 560,
+            "share": 5.6,
+            "highlight": false
+          },
+          {
+            "from": 749,
+            "to": 961,
+            "count": 915,
+            "share": 9.2,
+            "highlight": false
+          },
+          {
+            "from": 961,
+            "to": 1173,
+            "count": 1272,
+            "share": 12.7,
+            "highlight": false
+          },
+          {
+            "from": 1173,
+            "to": 1385,
+            "count": 1430,
+            "share": 14.3,
+            "highlight": false
+          },
+          {
+            "from": 1385,
+            "to": 1597,
+            "count": 1408,
+            "share": 14.1,
+            "highlight": false
+          },
+          {
+            "from": 1597,
+            "to": 1809,
+            "count": 1241,
+            "share": 12.4,
+            "highlight": false
+          },
+          {
+            "from": 1809,
+            "to": 2021,
+            "count": 1012,
+            "share": 10.1,
+            "highlight": true
+          },
+          {
+            "from": 2021,
+            "to": 2233,
+            "count": 700,
+            "share": 7,
+            "highlight": true
+          },
+          {
+            "from": 2233,
+            "to": 2445,
+            "count": 505,
+            "share": 5.1,
+            "highlight": true
+          },
+          {
+            "from": 2445,
+            "to": 2657,
+            "count": 303,
+            "share": 3,
+            "highlight": true
+          },
+          {
+            "from": 2657,
+            "to": 2869,
+            "count": 174,
+            "share": 1.7,
+            "highlight": true
+          },
+          {
+            "from": 2869,
+            "to": 3081,
+            "count": 92,
+            "share": 0.9,
+            "highlight": true
+          },
+          {
+            "from": 3081,
+            "to": 3293,
+            "count": 126,
+            "share": 1.3,
+            "highlight": true
+          }
+        ]
+      }
+    ],
+    "excluded": [
+      "utilities",
+      "subscriptions"
+    ]
+  },
+  "anomalies": {
+    "method": "z-score",
+    "threshold": 2.5,
+    "transactionsAnalyzed": 525,
+    "items": [
+      {
+        "transactionId": "t0690",
+        "date": "2026-12-06",
+        "categoryId": "transport",
+        "note": "Service auto",
+        "amount": 1180,
+        "categoryMean": 122,
+        "categoryStd": 106,
+        "zScore": 10.01,
+        "severity": "high"
+      },
+      {
+        "transactionId": "t0569",
+        "date": "2026-08-12",
+        "categoryId": "restaurants",
+        "note": "Restaurant Corfu",
+        "amount": 1320,
+        "categoryMean": 211,
+        "categoryStd": 141,
+        "zScore": 7.86,
+        "severity": "high"
+      },
+      {
+        "transactionId": "t0141",
+        "date": "2025-05-17",
+        "categoryId": "shopping",
+        "note": "Televizor",
+        "amount": 2890,
+        "categoryMean": 433,
+        "categoryStd": 397,
+        "zScore": 6.19,
+        "severity": "high"
+      },
+      {
+        "transactionId": "t0273",
+        "date": "2025-10-03",
+        "categoryId": "health",
+        "note": "Stomatolog",
+        "amount": 1450,
+        "categoryMean": 322,
+        "categoryStd": 327,
+        "zScore": 3.45,
+        "severity": "medium"
+      },
+      {
+        "transactionId": "t0351",
+        "date": "2025-12-30",
+        "categoryId": "groceries",
+        "note": "Mega Image",
+        "amount": 403.06,
+        "categoryMean": 185,
+        "categoryStd": 86,
+        "zScore": 2.53,
+        "severity": "medium"
+      }
+    ],
+    "categoryStats": {
+      "groceries": {
+        "mean": 185,
+        "std": 86,
+        "count": 231
+      },
+      "restaurants": {
+        "mean": 211,
+        "std": 141,
+        "count": 90
+      },
+      "transport": {
+        "mean": 122,
+        "std": 106,
+        "count": 140
+      },
+      "shopping": {
+        "mean": 433,
+        "std": 397,
+        "count": 49
+      },
+      "health": {
+        "mean": 322,
+        "std": 327,
+        "count": 15
+      }
+    },
+    "scatter": {
+      "categoryId": "shopping",
+      "points": [
+        {
+          "x": 1796428800000,
+          "y": 122.15,
+          "label": "Cadouri",
+          "highlight": false
+        },
+        {
+          "x": 1793577600000,
+          "y": 623.96,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1791849600000,
+          "y": 405.84,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1791676800000,
+          "y": 267.89,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1791417600000,
+          "y": 356.26,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1790121600000,
+          "y": 418.41,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1788307200000,
+          "y": 618.51,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1787011200000,
+          "y": 540.94,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1786924800000,
+          "y": 422.76,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1786147200000,
+          "y": 369.81,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1785110400000,
+          "y": 202.69,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1784246400000,
+          "y": 459.63,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1783468800000,
+          "y": 120.32,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1780358400000,
+          "y": 292.94,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1780012800000,
+          "y": 458.8,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1776124800000,
+          "y": 201.37,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1775865600000,
+          "y": 523.05,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1775606400000,
+          "y": 108.1,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1774915200000,
+          "y": 445.09,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1772064000000,
+          "y": 643.79,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1769385600000,
+          "y": 100.03,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1768435200000,
+          "y": 227.58,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1768003200000,
+          "y": 294.82,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1765324800000,
+          "y": 175.08,
+          "label": "Cadouri",
+          "highlight": false
+        },
+        {
+          "x": 1764979200000,
+          "y": 452.17,
+          "label": "Cadouri",
+          "highlight": false
+        },
+        {
+          "x": 1764806400000,
+          "y": 636.14,
+          "label": "Cadouri",
+          "highlight": false
+        },
+        {
+          "x": 1764720000000,
+          "y": 350.49,
+          "label": "Cadouri",
+          "highlight": false
+        },
+        {
+          "x": 1763596800000,
+          "y": 229.43,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1763424000000,
+          "y": 164.62,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1763337600000,
+          "y": 239.71,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1761609600000,
+          "y": 628.36,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1756944000000,
+          "y": 281.81,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1754092800000,
+          "y": 597.9,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1753833600000,
+          "y": 510.94,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1753315200000,
+          "y": 287.51,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1749254400000,
+          "y": 303.55,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1749254400000,
+          "y": 174.77,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1748736000000,
+          "y": 436.78,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1747440000000,
+          "y": 2890,
+          "label": "Televizor",
+          "highlight": true
+        },
+        {
+          "x": 1746489600000,
+          "y": 630.33,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1744156800000,
+          "y": 106.97,
+          "label": "Decathlon",
+          "highlight": false
+        },
+        {
+          "x": 1742601600000,
+          "y": 507.93,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1741478400000,
+          "y": 628.3,
+          "label": "eMAG",
+          "highlight": false
+        },
+        {
+          "x": 1741132800000,
+          "y": 308.16,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1740700800000,
+          "y": 542.55,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1740009600000,
+          "y": 605.64,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1738800000000,
+          "y": 586.7,
+          "label": "IKEA",
+          "highlight": false
+        },
+        {
+          "x": 1738281600000,
+          "y": 259.61,
+          "label": "Haine",
+          "highlight": false
+        },
+        {
+          "x": 1738108800000,
+          "y": 451.52,
+          "label": "IKEA",
+          "highlight": false
+        }
+      ],
+      "lines": [
+        {
+          "from": {
+            "x": 1735689600000,
+            "y": 433
+          },
+          "to": {
+            "x": 1796688000000,
+            "y": 433
+          },
+          "label": "Medie",
+          "tone": "muted"
+        },
+        {
+          "from": {
+            "x": 1735689600000,
+            "y": 1426
+          },
+          "to": {
+            "x": 1796688000000,
+            "y": 1426
+          },
+          "label": "Prag 2.5Ïƒ",
+          "tone": "expense"
+        }
+      ]
+    }
+  },
+  "goalSimulator": {
+    "simulations": 10000,
+    "netMean": 2858,
+    "netStd": 1830,
+    "goals": [
+      {
+        "goalId": "emergency",
+        "probabilityByDeadline": 92,
+        "medianCompletion": "Aug 27",
+        "p10Completion": "Iun 27",
+        "p90Completion": "Oct 27",
+        "monthsToDeadline": 10,
+        "requiredMonthly": 380,
+        "fan": [
+          {
+            "key": "2026-12",
+            "label": "Dec 26",
+            "actual": 6200,
+            "forecast": 6200,
+            "low": 6200,
+            "high": 6200
+          },
+          {
+            "key": "2027-01",
+            "label": "Ian 27",
+            "forecast": 6658,
+            "low": 6395,
+            "high": 7066
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb 27",
+            "forecast": 7221,
+            "low": 6692,
+            "high": 7802
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar 27",
+            "forecast": 7710,
+            "low": 7063,
+            "high": 8392
+          },
+          {
+            "key": "2027-04",
+            "label": "Apr 27",
+            "forecast": 8233,
+            "low": 7486,
+            "high": 9004
+          },
+          {
+            "key": "2027-05",
+            "label": "Mai 27",
+            "forecast": 8737,
+            "low": 7902,
+            "high": 9605
+          },
+          {
+            "key": "2027-06",
+            "label": "Iun 27",
+            "forecast": 9242,
+            "low": 8344,
+            "high": 10197
+          },
+          {
+            "key": "2027-07",
+            "label": "Iul 27",
+            "forecast": 9750,
+            "low": 8778,
+            "high": 10786
+          },
+          {
+            "key": "2027-08",
+            "label": "Aug 27",
+            "forecast": 10261,
+            "low": 9204,
+            "high": 11357
+          },
+          {
+            "key": "2027-09",
+            "label": "Sep 27",
+            "forecast": 10775,
+            "low": 9660,
+            "high": 11937
+          },
+          {
+            "key": "2027-10",
+            "label": "Oct 27",
+            "forecast": 11282,
+            "low": 10101,
+            "high": 12479
+          },
+          {
+            "key": "2027-11",
+            "label": "Noi 27",
+            "forecast": 11802,
+            "low": 10561,
+            "high": 13058
+          },
+          {
+            "key": "2027-12",
+            "label": "Dec 27",
+            "forecast": 12301,
+            "low": 11017,
+            "high": 13641
+          },
+          {
+            "key": "2028-01",
+            "label": "Ian 28",
+            "forecast": 12825,
+            "low": 11468,
+            "high": 14183
+          }
+        ],
+        "distribution": [
+          {
+            "label": "Apr 27",
+            "count": 15,
+            "share": 0.2,
+            "highlight": false
+          },
+          {
+            "label": "Mai 27",
+            "count": 298,
+            "share": 3,
+            "highlight": false
+          },
+          {
+            "label": "Iun 27",
+            "count": 1242,
+            "share": 12.4,
+            "highlight": false
+          },
+          {
+            "label": "Iul 27",
+            "count": 2231,
+            "share": 22.3,
+            "highlight": false
+          },
+          {
+            "label": "Aug 27",
+            "count": 2413,
+            "share": 24.1,
+            "highlight": false
+          },
+          {
+            "label": "Sep 27",
+            "count": 1899,
+            "share": 19,
+            "highlight": false
+          },
+          {
+            "label": "Oct 27",
+            "count": 1099,
+            "share": 11,
+            "highlight": false
+          },
+          {
+            "label": "Noi 27",
+            "count": 509,
+            "share": 5.1,
+            "highlight": true
+          },
+          {
+            "label": "Dec 27",
+            "count": 185,
+            "share": 1.9,
+            "highlight": true
+          },
+          {
+            "label": "Ian 28",
+            "count": 78,
+            "share": 0.8,
+            "highlight": true
+          },
+          {
+            "label": "Feb 28",
+            "count": 22,
+            "share": 0.2,
+            "highlight": true
+          },
+          {
+            "label": "Mar 28",
+            "count": 7,
+            "share": 0.1,
+            "highlight": true
+          },
+          {
+            "label": "Apr 28",
+            "count": 2,
+            "share": 0,
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "goalId": "greece",
+        "probabilityByDeadline": 72.2,
+        "medianCompletion": "Iul 27",
+        "p10Completion": "Mai 27",
+        "p90Completion": "Sep 27",
+        "monthsToDeadline": 7,
+        "requiredMonthly": 307,
+        "fan": [
+          {
+            "key": "2026-12",
+            "label": "Dec 26",
+            "actual": 1850,
+            "forecast": 1850,
+            "low": 1850,
+            "high": 1850
+          },
+          {
+            "key": "2027-01",
+            "label": "Ian 27",
+            "forecast": 2171,
+            "low": 1986,
+            "high": 2456
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb 27",
+            "forecast": 2556,
+            "low": 2190,
+            "high": 2978
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar 27",
+            "forecast": 2904,
+            "low": 2444,
+            "high": 3401
+          },
+          {
+            "key": "2027-04",
+            "label": "Apr 27",
+            "forecast": 3264,
+            "low": 2739,
+            "high": 3827
+          },
+          {
+            "key": "2027-05",
+            "label": "Mai 27",
+            "forecast": 3618,
+            "low": 3036,
+            "high": 4250
+          },
+          {
+            "key": "2027-06",
+            "label": "Iun 27",
+            "forecast": 3974,
+            "low": 3341,
+            "high": 4660
+          },
+          {
+            "key": "2027-07",
+            "label": "Iul 27",
+            "forecast": 4328,
+            "low": 3641,
+            "high": 5068
+          },
+          {
+            "key": "2027-08",
+            "label": "Aug 27",
+            "forecast": 4679,
+            "low": 3936,
+            "high": 5477
+          },
+          {
+            "key": "2027-09",
+            "label": "Sep 27",
+            "forecast": 5045,
+            "low": 4258,
+            "high": 5882
+          },
+          {
+            "key": "2027-10",
+            "label": "Oct 27",
+            "forecast": 5399,
+            "low": 4586,
+            "high": 6268
+          }
+        ],
+        "distribution": [
+          {
+            "label": "Mar 27",
+            "count": 21,
+            "share": 0.2,
+            "highlight": false
+          },
+          {
+            "label": "Apr 27",
+            "count": 460,
+            "share": 4.6,
+            "highlight": false
+          },
+          {
+            "label": "Mai 27",
+            "count": 1662,
+            "share": 16.6,
+            "highlight": false
+          },
+          {
+            "label": "Iun 27",
+            "count": 2643,
+            "share": 26.4,
+            "highlight": false
+          },
+          {
+            "label": "Iul 27",
+            "count": 2433,
+            "share": 24.3,
+            "highlight": false
+          },
+          {
+            "label": "Aug 27",
+            "count": 1565,
+            "share": 15.7,
+            "highlight": true
+          },
+          {
+            "label": "Sep 27",
+            "count": 810,
+            "share": 8.1,
+            "highlight": true
+          },
+          {
+            "label": "Oct 27",
+            "count": 284,
+            "share": 2.8,
+            "highlight": true
+          },
+          {
+            "label": "Noi 27",
+            "count": 86,
+            "share": 0.9,
+            "highlight": true
+          },
+          {
+            "label": "Dec 27",
+            "count": 30,
+            "share": 0.3,
+            "highlight": true
+          },
+          {
+            "label": "Ian 28",
+            "count": 4,
+            "share": 0,
+            "highlight": true
+          },
+          {
+            "label": "Feb 28",
+            "count": 2,
+            "share": 0,
+            "highlight": true
+          }
+        ]
+      },
+      {
+        "goalId": "laptop",
+        "probabilityByDeadline": 0,
+        "medianCompletion": "Sep 27",
+        "p10Completion": "Iul 27",
+        "p90Completion": "Noi 27",
+        "monthsToDeadline": 4,
+        "requiredMonthly": 1225,
+        "fan": [
+          {
+            "key": "2026-12",
+            "label": "Dec 26",
+            "actual": 2100,
+            "forecast": 2100,
+            "low": 2100,
+            "high": 2100
+          },
+          {
+            "key": "2027-01",
+            "label": "Ian 27",
+            "forecast": 2649,
+            "low": 2334,
+            "high": 3139
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb 27",
+            "forecast": 3325,
+            "low": 2690,
+            "high": 4032
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar 27",
+            "forecast": 3909,
+            "low": 3138,
+            "high": 4769
+          },
+          {
+            "key": "2027-04",
+            "label": "Apr 27",
+            "forecast": 4534,
+            "low": 3649,
+            "high": 5504
+          },
+          {
+            "key": "2027-05",
+            "label": "Mai 27",
+            "forecast": 5130,
+            "low": 4152,
+            "high": 6217
+          },
+          {
+            "key": "2027-06",
+            "label": "Iun 27",
+            "forecast": 5747,
+            "low": 4669,
+            "high": 6934
+          },
+          {
+            "key": "2027-07",
+            "label": "Iul 27",
+            "forecast": 6373,
+            "low": 5181,
+            "high": 7634
+          }
+        ],
+        "distribution": [
+          {
+            "label": "Apr 27",
+            "count": 3,
+            "share": 0,
+            "highlight": false
+          },
+          {
+            "label": "Mai 27",
+            "count": 118,
+            "share": 1.2,
+            "highlight": true
+          },
+          {
+            "label": "Iun 27",
+            "count": 781,
+            "share": 7.8,
+            "highlight": true
+          },
+          {
+            "label": "Iul 27",
+            "count": 1689,
+            "share": 16.9,
+            "highlight": true
+          },
+          {
+            "label": "Aug 27",
+            "count": 2348,
+            "share": 23.5,
+            "highlight": true
+          },
+          {
+            "label": "Sep 27",
+            "count": 2113,
+            "share": 21.1,
+            "highlight": true
+          },
+          {
+            "label": "Oct 27",
+            "count": 1542,
+            "share": 15.4,
+            "highlight": true
+          },
+          {
+            "label": "Noi 27",
+            "count": 825,
+            "share": 8.3,
+            "highlight": true
+          },
+          {
+            "label": "Dec 27",
+            "count": 372,
+            "share": 3.7,
+            "highlight": true
+          },
+          {
+            "label": "Ian 28",
+            "count": 150,
+            "share": 1.5,
+            "highlight": true
+          },
+          {
+            "label": "Feb 28",
+            "count": 44,
+            "share": 0.4,
+            "highlight": true
+          },
+          {
+            "label": "Mar 28",
+            "count": 12,
+            "share": 0.1,
+            "highlight": true
+          },
+          {
+            "label": "Apr 28",
+            "count": 2,
+            "share": 0,
+            "highlight": true
+          },
+          {
+            "label": ">16",
+            "count": 1,
+            "share": 0,
+            "highlight": true
+          }
+        ]
+      }
+    ]
+  },
+  "affordability": {
+    "simulations": 10000,
+    "startingBalance": 70756,
+    "scenario": {
+      "name": "Avans apartament",
+      "amount": 58000,
+      "month": "2027-02",
+      "threshold": 23366,
+      "horizonMonths": 12
+    },
+    "probabilityBelowThreshold": {
+      "without": 0,
+      "with": 74.4
+    },
+    "minBalance": {
+      "p10": 17315,
+      "p50": 21224,
+      "p90": 25309
+    },
+    "recoveryMonths": 3.7,
+    "fan": [
+      {
+        "key": "2026-11",
+        "label": "Noi 26",
+        "actual": 70756,
+        "forecast": 70756,
+        "low": 70756,
+        "high": 70756
+      },
+      {
+        "key": "2026-12",
+        "label": "Dec 26",
+        "forecast": 73373,
+        "low": 71870,
+        "high": 75705
+      },
+      {
+        "key": "2027-01",
+        "label": "Ian 27",
+        "forecast": 76550,
+        "low": 73454,
+        "high": 79866
+      },
+      {
+        "key": "2027-02",
+        "label": "Feb 27",
+        "forecast": 21270,
+        "low": 17388,
+        "high": 25357
+      },
+      {
+        "key": "2027-03",
+        "label": "Mar 27",
+        "forecast": 24134,
+        "low": 19594,
+        "high": 28834
+      },
+      {
+        "key": "2027-04",
+        "label": "Apr 27",
+        "forecast": 26966,
+        "low": 21889,
+        "high": 32208
+      },
+      {
+        "key": "2027-05",
+        "label": "Mai 27",
+        "forecast": 29788,
+        "low": 24357,
+        "high": 35541
+      },
+      {
+        "key": "2027-06",
+        "label": "Iun 27",
+        "forecast": 32596,
+        "low": 26694,
+        "high": 38750
+      },
+      {
+        "key": "2027-07",
+        "label": "Iul 27",
+        "forecast": 35621,
+        "low": 29056,
+        "high": 42023
+      },
+      {
+        "key": "2027-08",
+        "label": "Aug 27",
+        "forecast": 38446,
+        "low": 31565,
+        "high": 45311
+      },
+      {
+        "key": "2027-09",
+        "label": "Sep 27",
+        "forecast": 41283,
+        "low": 34088,
+        "high": 48455
+      },
+      {
+        "key": "2027-10",
+        "label": "Oct 27",
+        "forecast": 44136,
+        "low": 36612,
+        "high": 51797
+      },
+      {
+        "key": "2027-11",
+        "label": "Noi 27",
+        "forecast": 47043,
+        "low": 39054,
+        "high": 55079
+      }
+    ],
+    "distribution": [
+      {
+        "from": 13504,
+        "to": 14598,
+        "count": 139,
+        "share": 1.4,
+        "highlight": true
+      },
+      {
+        "from": 14598,
+        "to": 15693,
+        "count": 219,
+        "share": 2.2,
+        "highlight": true
+      },
+      {
+        "from": 15693,
+        "to": 16788,
+        "count": 356,
+        "share": 3.6,
+        "highlight": true
+      },
+      {
+        "from": 16788,
+        "to": 17882,
+        "count": 736,
+        "share": 7.4,
+        "highlight": true
+      },
+      {
+        "from": 17882,
+        "to": 18977,
+        "count": 888,
+        "share": 8.9,
+        "highlight": true
+      },
+      {
+        "from": 18977,
+        "to": 20072,
+        "count": 1141,
+        "share": 11.4,
+        "highlight": true
+      },
+      {
+        "from": 20072,
+        "to": 21167,
+        "count": 1447,
+        "share": 14.5,
+        "highlight": true
+      },
+      {
+        "from": 21167,
+        "to": 22261,
+        "count": 1294,
+        "share": 12.9,
+        "highlight": true
+      },
+      {
+        "from": 22261,
+        "to": 23356,
+        "count": 1216,
+        "share": 12.2,
+        "highlight": true
+      },
+      {
+        "from": 23356,
+        "to": 24451,
+        "count": 990,
+        "share": 9.9,
+        "highlight": false
+      },
+      {
+        "from": 24451,
+        "to": 25545,
+        "count": 738,
+        "share": 7.4,
+        "highlight": false
+      },
+      {
+        "from": 25545,
+        "to": 26640,
+        "count": 439,
+        "share": 4.4,
+        "highlight": false
+      },
+      {
+        "from": 26640,
+        "to": 27735,
+        "count": 255,
+        "share": 2.6,
+        "highlight": false
+      },
+      {
+        "from": 27735,
+        "to": 28830,
+        "count": 142,
+        "share": 1.4,
+        "highlight": false
+      }
+    ]
+  },
+  "correlations": {
+    "method": "Pearson",
+    "months": 23,
+    "pairs": [
+      {
+        "id": "winter-utilities",
+        "x": "winter",
+        "xLabel": "LunÄƒ de iarnÄƒ",
+        "y": "utilities",
+        "yLabel": "UtilitÄƒÈ›i",
+        "r": 0.73,
+        "r2": 0.54,
+        "pValue": 0,
+        "n": 23,
+        "significant": true
+      },
+      {
+        "id": "time-groceries",
+        "x": "time",
+        "xLabel": "Timp (luni)",
+        "y": "groceries",
+        "yLabel": "MÃ¢ncare",
+        "r": 0.47,
+        "r2": 0.22,
+        "pValue": 0.015,
+        "n": 23,
+        "significant": true
+      },
+      {
+        "id": "restaurants-shopping",
+        "x": "restaurants",
+        "xLabel": "Restaurante",
+        "y": "shopping",
+        "yLabel": "Shopping",
+        "r": 0.12,
+        "r2": 0.01,
+        "pValue": 0.591,
+        "n": 23,
+        "significant": false
+      },
+      {
+        "id": "freelance-restaurants",
+        "x": "freelance",
+        "xLabel": "Venit freelance",
+        "y": "restaurants",
+        "yLabel": "Restaurante",
+        "r": 0.11,
+        "r2": 0.01,
+        "pValue": 0.623,
+        "n": 23,
+        "significant": false
+      },
+      {
+        "id": "freelance-shopping",
+        "x": "freelance",
+        "xLabel": "Venit freelance",
+        "y": "shopping",
+        "yLabel": "Shopping",
+        "r": -0.05,
+        "r2": 0,
+        "pValue": 0.81,
+        "n": 23,
+        "significant": false
+      }
+    ],
+    "featured": {
+      "pairId": "time-groceries",
+      "xLabel": "Luna (index)",
+      "yLabel": "Cheltuieli MÃ¢ncare",
+      "points": [
+        {
+          "x": 0,
+          "y": 1524,
+          "label": "Ian 25",
+          "highlight": false
+        },
+        {
+          "x": 1,
+          "y": 1820,
+          "label": "Feb 25",
+          "highlight": false
+        },
+        {
+          "x": 2,
+          "y": 1695,
+          "label": "Mar 25",
+          "highlight": false
+        },
+        {
+          "x": 3,
+          "y": 1564,
+          "label": "Apr 25",
+          "highlight": false
+        },
+        {
+          "x": 4,
+          "y": 2076,
+          "label": "Mai 25",
+          "highlight": false
+        },
+        {
+          "x": 5,
+          "y": 1159,
+          "label": "Iun 25",
+          "highlight": false
+        },
+        {
+          "x": 6,
+          "y": 1919,
+          "label": "Iul 25",
+          "highlight": false
+        },
+        {
+          "x": 7,
+          "y": 1935,
+          "label": "Aug 25",
+          "highlight": false
+        },
+        {
+          "x": 8,
+          "y": 1963,
+          "label": "Sep 25",
+          "highlight": false
+        },
+        {
+          "x": 9,
+          "y": 1896,
+          "label": "Oct 25",
+          "highlight": false
+        },
+        {
+          "x": 10,
+          "y": 1737,
+          "label": "Noi 25",
+          "highlight": false
+        },
+        {
+          "x": 11,
+          "y": 2041,
+          "label": "Dec 25",
+          "highlight": false
+        },
+        {
+          "x": 12,
+          "y": 1595,
+          "label": "Ian 26",
+          "highlight": false
+        },
+        {
+          "x": 13,
+          "y": 1820,
+          "label": "Feb 26",
+          "highlight": false
+        },
+        {
+          "x": 14,
+          "y": 2314,
+          "label": "Mar 26",
+          "highlight": false
+        },
+        {
+          "x": 15,
+          "y": 1541,
+          "label": "Apr 26",
+          "highlight": false
+        },
+        {
+          "x": 16,
+          "y": 1517,
+          "label": "Mai 26",
+          "highlight": false
+        },
+        {
+          "x": 17,
+          "y": 2196,
+          "label": "Iun 26",
+          "highlight": false
+        },
+        {
+          "x": 18,
+          "y": 2158,
+          "label": "Iul 26",
+          "highlight": false
+        },
+        {
+          "x": 19,
+          "y": 1816,
+          "label": "Aug 26",
+          "highlight": false
+        },
+        {
+          "x": 20,
+          "y": 2146,
+          "label": "Sep 26",
+          "highlight": false
+        },
+        {
+          "x": 21,
+          "y": 2065,
+          "label": "Oct 26",
+          "highlight": false
+        },
+        {
+          "x": 22,
+          "y": 2192,
+          "label": "Noi 26",
+          "highlight": false
+        }
+      ],
+      "lines": [
+        {
+          "from": {
+            "x": 0,
+            "y": 1640
+          },
+          "to": {
+            "x": 22,
+            "y": 2072
+          },
+          "label": "Regresie",
+          "tone": "primary"
+        }
+      ],
+      "slope": 19.6,
+      "intercept": 1640,
+      "r2": 0.22
+    },
+    "multiple": {
+      "target": "Cheltuieli totale",
+      "predictors": [
+        {
+          "name": "Trend (luni)",
+          "coefficient": 22.2
+        }
+      ],
+      "note": "Regresia multiplÄƒ devine relevantÄƒ dupÄƒ cel puÈ›in 36 de luni de istoric."
+    }
+  }
+}

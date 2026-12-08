@@ -1,0 +1,317 @@
+[
+  {
+    "id": "tr035",
+    "date": "2026-11-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.54,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr034",
+    "date": "2026-11-11",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 500,
+    "toAmount": 500,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr033",
+    "date": "2026-10-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.47,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr032",
+    "date": "2026-09-20",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 450,
+    "toAmount": 450,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr031",
+    "date": "2026-09-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.96,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr030",
+    "date": "2026-08-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 199.12,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr029",
+    "date": "2026-07-14",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 350,
+    "toAmount": 350,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr028",
+    "date": "2026-07-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 201.2,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr027",
+    "date": "2026-06-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 199.55,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr026",
+    "date": "2026-05-18",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 300,
+    "toAmount": 300,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr025",
+    "date": "2026-05-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 199.58,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr024",
+    "date": "2026-04-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.34,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr023",
+    "date": "2026-03-15",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 200,
+    "toAmount": 200,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr022",
+    "date": "2026-03-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.12,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr021",
+    "date": "2026-02-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.84,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr020",
+    "date": "2026-01-22",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 450,
+    "toAmount": 450,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr019",
+    "date": "2026-01-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.76,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr018",
+    "date": "2025-12-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 201.06,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr017",
+    "date": "2025-11-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 199.76,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr016",
+    "date": "2025-11-08",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 450,
+    "toAmount": 450,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr015",
+    "date": "2025-10-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.52,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr014",
+    "date": "2025-09-20",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 450,
+    "toAmount": 450,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr013",
+    "date": "2025-09-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.87,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr012",
+    "date": "2025-08-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.38,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr011",
+    "date": "2025-07-16",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 300,
+    "toAmount": 300,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr010",
+    "date": "2025-07-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.93,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr009",
+    "date": "2025-06-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.03,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr008",
+    "date": "2025-05-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 201.05,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr007",
+    "date": "2025-05-07",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 300,
+    "toAmount": 300,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr006",
+    "date": "2025-04-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 200.72,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr005",
+    "date": "2025-03-16",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 350,
+    "toAmount": 350,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr004",
+    "date": "2025-03-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.8,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr003",
+    "date": "2025-02-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 198.97,
+    "note": "Economii lunare"
+  },
+  {
+    "id": "tr002",
+    "date": "2025-01-13",
+    "fromAccountId": "card",
+    "toAccountId": "cash",
+    "amount": 450,
+    "toAmount": 450,
+    "note": "Retragere ATM"
+  },
+  {
+    "id": "tr001",
+    "date": "2025-01-12",
+    "fromAccountId": "card",
+    "toAccountId": "savings",
+    "amount": 1000,
+    "toAmount": 199.34,
+    "note": "Economii lunare"
+  }
+]

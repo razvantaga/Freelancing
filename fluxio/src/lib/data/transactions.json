@@ -1,0 +1,6986 @@
+[
+  {
+    "id": "t0691",
+    "date": "2026-12-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0690",
+    "date": "2026-12-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 1180,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Service auto"
+  },
+  {
+    "id": "t0689",
+    "date": "2026-12-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 276,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0688",
+    "date": "2026-12-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 122.15,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Cadouri"
+  },
+  {
+    "id": "t0687",
+    "date": "2026-12-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0686",
+    "date": "2026-12-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 202.31,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Uber"
+  },
+  {
+    "id": "t0685",
+    "date": "2026-12-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 107.42,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0684",
+    "date": "2026-12-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 283.37,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0683",
+    "date": "2026-12-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0682",
+    "date": "2026-12-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 310.68,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0681",
+    "date": "2026-12-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0680",
+    "date": "2026-11-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 340.48,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0679",
+    "date": "2026-11-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 308.01,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0678",
+    "date": "2026-11-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 184.93,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0677",
+    "date": "2026-11-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 120.63,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0676",
+    "date": "2026-11-27",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1628.1,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0675",
+    "date": "2026-11-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 338.89,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0674",
+    "date": "2026-11-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 177.56,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0673",
+    "date": "2026-11-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 63.32,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0672",
+    "date": "2026-11-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 314.18,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0671",
+    "date": "2026-11-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 182.5,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0670",
+    "date": "2026-11-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 73.21,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Uber"
+  },
+  {
+    "id": "t0669",
+    "date": "2026-11-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 293.41,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0668",
+    "date": "2026-11-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 56.15,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0667",
+    "date": "2026-11-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 235.56,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0666",
+    "date": "2026-11-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 268.86,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0665",
+    "date": "2026-11-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 159.43,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0664",
+    "date": "2026-11-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 354.58,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0663",
+    "date": "2026-11-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 51.18,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0662",
+    "date": "2026-11-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 255.1,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0661",
+    "date": "2026-11-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 131.09,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0660",
+    "date": "2026-11-10",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 850.45,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0659",
+    "date": "2026-11-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0658",
+    "date": "2026-11-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 66.24,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0657",
+    "date": "2026-11-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0656",
+    "date": "2026-11-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0655",
+    "date": "2026-11-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 278.28,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0654",
+    "date": "2026-11-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 167.69,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0653",
+    "date": "2026-11-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 623.96,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0652",
+    "date": "2026-11-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0651",
+    "date": "2026-11-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0650",
+    "date": "2026-10-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 233.46,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0649",
+    "date": "2026-10-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 172.5,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0648",
+    "date": "2026-10-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 284.76,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0647",
+    "date": "2026-10-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 74.96,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0646",
+    "date": "2026-10-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.23,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0645",
+    "date": "2026-10-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 110.41,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0644",
+    "date": "2026-10-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 213.76,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0643",
+    "date": "2026-10-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 78.93,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0642",
+    "date": "2026-10-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 274.88,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0641",
+    "date": "2026-10-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 368.85,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0640",
+    "date": "2026-10-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 267.39,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0639",
+    "date": "2026-10-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 50.06,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Uber"
+  },
+  {
+    "id": "t0638",
+    "date": "2026-10-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 196.05,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0637",
+    "date": "2026-10-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 109.77,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0636",
+    "date": "2026-10-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 81.96,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0635",
+    "date": "2026-10-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 405.84,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0634",
+    "date": "2026-10-12",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2102.11,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0633",
+    "date": "2026-10-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 267.89,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0632",
+    "date": "2026-10-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 79.16,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0631",
+    "date": "2026-10-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0630",
+    "date": "2026-10-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 356.26,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0629",
+    "date": "2026-10-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 266.09,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0628",
+    "date": "2026-10-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 304.68,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0627",
+    "date": "2026-10-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 327.7,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0626",
+    "date": "2026-10-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0625",
+    "date": "2026-10-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 143.58,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0624",
+    "date": "2026-10-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0623",
+    "date": "2026-10-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 294.14,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0622",
+    "date": "2026-10-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 89.77,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0621",
+    "date": "2026-10-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 130.44,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0620",
+    "date": "2026-10-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0619",
+    "date": "2026-10-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0618",
+    "date": "2026-09-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 201.35,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0617",
+    "date": "2026-09-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 179.37,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0616",
+    "date": "2026-09-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 186.06,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0615",
+    "date": "2026-09-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.78,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0614",
+    "date": "2026-09-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 206.27,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0613",
+    "date": "2026-09-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 418.41,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0612",
+    "date": "2026-09-22",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1573.67,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0611",
+    "date": "2026-09-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 141.55,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0610",
+    "date": "2026-09-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 305.94,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0609",
+    "date": "2026-09-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 268.3,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0608",
+    "date": "2026-09-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 156.14,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0607",
+    "date": "2026-09-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 82.28,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0606",
+    "date": "2026-09-17",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2019.28,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0605",
+    "date": "2026-09-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 332.79,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0604",
+    "date": "2026-09-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 251.16,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0603",
+    "date": "2026-09-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 214.04,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0602",
+    "date": "2026-09-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 319.58,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0601",
+    "date": "2026-09-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 253.65,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0600",
+    "date": "2026-09-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0599",
+    "date": "2026-09-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 103.36,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0598",
+    "date": "2026-09-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 110.83,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0597",
+    "date": "2026-09-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0596",
+    "date": "2026-09-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0595",
+    "date": "2026-09-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 324.02,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0594",
+    "date": "2026-09-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 164.33,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0593",
+    "date": "2026-09-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 618.51,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0592",
+    "date": "2026-09-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 161.44,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0591",
+    "date": "2026-09-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0590",
+    "date": "2026-09-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0589",
+    "date": "2026-08-30",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 134.53,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0588",
+    "date": "2026-08-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 116.1,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0587",
+    "date": "2026-08-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 183.25,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0586",
+    "date": "2026-08-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 265.44,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0585",
+    "date": "2026-08-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 326.75,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0584",
+    "date": "2026-08-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 308.02,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0583",
+    "date": "2026-08-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 118.48,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0582",
+    "date": "2026-08-25",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 251.06,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0581",
+    "date": "2026-08-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 193.3,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0580",
+    "date": "2026-08-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 257.29,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0579",
+    "date": "2026-08-21",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1544.47,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0578",
+    "date": "2026-08-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 55.56,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0577",
+    "date": "2026-08-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 540.94,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0576",
+    "date": "2026-08-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 422.76,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0575",
+    "date": "2026-08-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 227.38,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0574",
+    "date": "2026-08-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 111.26,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0573",
+    "date": "2026-08-15",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 164.47,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0572",
+    "date": "2026-08-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 475.17,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0571",
+    "date": "2026-08-14",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 965.58,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0570",
+    "date": "2026-08-12",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 134.69,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0569",
+    "date": "2026-08-12",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 1320,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Restaurant Corfu"
+  },
+  {
+    "id": "t0568",
+    "date": "2026-08-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 189.68,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0567",
+    "date": "2026-08-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0566",
+    "date": "2026-08-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 369.81,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0565",
+    "date": "2026-08-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 43.37,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0564",
+    "date": "2026-08-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 302.83,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0563",
+    "date": "2026-08-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0562",
+    "date": "2026-08-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 194.76,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0561",
+    "date": "2026-08-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 36.32,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0560",
+    "date": "2026-08-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0559",
+    "date": "2026-08-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 110.76,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0558",
+    "date": "2026-08-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 56.54,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0557",
+    "date": "2026-08-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 84.75,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0556",
+    "date": "2026-08-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0555",
+    "date": "2026-08-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0554",
+    "date": "2026-07-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 147.32,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0553",
+    "date": "2026-07-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 197.2,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0552",
+    "date": "2026-07-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 141.68,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0551",
+    "date": "2026-07-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 202.69,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0550",
+    "date": "2026-07-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 195.19,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0549",
+    "date": "2026-07-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 295,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0548",
+    "date": "2026-07-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.44,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0547",
+    "date": "2026-07-24",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 314.3,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0546",
+    "date": "2026-07-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 69.48,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0545",
+    "date": "2026-07-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 65.83,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0544",
+    "date": "2026-07-20",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 136.52,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0543",
+    "date": "2026-07-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 230.66,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0542",
+    "date": "2026-07-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 150.87,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0541",
+    "date": "2026-07-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 459.63,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0540",
+    "date": "2026-07-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 412.37,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0539",
+    "date": "2026-07-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 313.94,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0538",
+    "date": "2026-07-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 116.7,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0537",
+    "date": "2026-07-13",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 99.1,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0536",
+    "date": "2026-07-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0535",
+    "date": "2026-07-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 317.89,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0534",
+    "date": "2026-07-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 120.32,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0533",
+    "date": "2026-07-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 27.76,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0532",
+    "date": "2026-07-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 89.15,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0531",
+    "date": "2026-07-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0530",
+    "date": "2026-07-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 94.81,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0529",
+    "date": "2026-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0528",
+    "date": "2026-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 100.91,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0527",
+    "date": "2026-07-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 334.95,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0526",
+    "date": "2026-07-02",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 304.9,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0525",
+    "date": "2026-07-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 285.94,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0524",
+    "date": "2026-07-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0523",
+    "date": "2026-07-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0522",
+    "date": "2026-06-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.23,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0521",
+    "date": "2026-06-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 210.33,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0520",
+    "date": "2026-06-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 231.14,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0519",
+    "date": "2026-06-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 243.55,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0518",
+    "date": "2026-06-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 204.46,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0517",
+    "date": "2026-06-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 170.85,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0516",
+    "date": "2026-06-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 192.42,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0515",
+    "date": "2026-06-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 22.02,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0514",
+    "date": "2026-06-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 82.25,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0513",
+    "date": "2026-06-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 321.65,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0512",
+    "date": "2026-06-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 67.08,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0511",
+    "date": "2026-06-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 156.45,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0510",
+    "date": "2026-06-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 335.46,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0509",
+    "date": "2026-06-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.77,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0508",
+    "date": "2026-06-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 326.29,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0507",
+    "date": "2026-06-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 374.61,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0506",
+    "date": "2026-06-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 313.01,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0505",
+    "date": "2026-06-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0504",
+    "date": "2026-06-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0503",
+    "date": "2026-06-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 268.77,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0502",
+    "date": "2026-06-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0501",
+    "date": "2026-06-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 292.94,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0500",
+    "date": "2026-06-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 134.34,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0499",
+    "date": "2026-06-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0498",
+    "date": "2026-06-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0497",
+    "date": "2026-06-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 165.64,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0496",
+    "date": "2026-05-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 458.8,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0495",
+    "date": "2026-05-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 65.42,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0494",
+    "date": "2026-05-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 43.86,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0493",
+    "date": "2026-05-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 90.44,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0492",
+    "date": "2026-05-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 208.92,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0491",
+    "date": "2026-05-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 57.46,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0490",
+    "date": "2026-05-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 257.82,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0489",
+    "date": "2026-05-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 452.37,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0488",
+    "date": "2026-05-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 222.71,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0487",
+    "date": "2026-05-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 53.25,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0486",
+    "date": "2026-05-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 90.05,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0485",
+    "date": "2026-05-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 148.4,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0484",
+    "date": "2026-05-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 190.98,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0483",
+    "date": "2026-05-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 263.96,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0482",
+    "date": "2026-05-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0481",
+    "date": "2026-05-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 205.35,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0480",
+    "date": "2026-05-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 136.39,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0479",
+    "date": "2026-05-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 128.07,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0478",
+    "date": "2026-05-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0477",
+    "date": "2026-05-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0476",
+    "date": "2026-05-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 197.69,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0475",
+    "date": "2026-05-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 321.74,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0474",
+    "date": "2026-05-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 62.41,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0473",
+    "date": "2026-05-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0472",
+    "date": "2026-05-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0471",
+    "date": "2026-04-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 104.51,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0470",
+    "date": "2026-04-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 65.28,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0469",
+    "date": "2026-04-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.86,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0468",
+    "date": "2026-04-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 104.18,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0467",
+    "date": "2026-04-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 289.65,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0466",
+    "date": "2026-04-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 208.59,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0465",
+    "date": "2026-04-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.63,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0464",
+    "date": "2026-04-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 92.86,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0463",
+    "date": "2026-04-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 282.32,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0462",
+    "date": "2026-04-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 232.29,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0461",
+    "date": "2026-04-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 215.81,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0460",
+    "date": "2026-04-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 74.92,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0459",
+    "date": "2026-04-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 198.64,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0458",
+    "date": "2026-04-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 397.73,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0457",
+    "date": "2026-04-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 201.37,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0456",
+    "date": "2026-04-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 81.63,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0455",
+    "date": "2026-04-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 523.05,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0454",
+    "date": "2026-04-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0453",
+    "date": "2026-04-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 185.85,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0452",
+    "date": "2026-04-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 65.89,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0451",
+    "date": "2026-04-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.1,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0450",
+    "date": "2026-04-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0449",
+    "date": "2026-04-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 56.64,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0448",
+    "date": "2026-04-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 92.4,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0447",
+    "date": "2026-04-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0446",
+    "date": "2026-04-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 86.09,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0445",
+    "date": "2026-04-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 234.9,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0444",
+    "date": "2026-04-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0443",
+    "date": "2026-04-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0442",
+    "date": "2026-03-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 445.09,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0441",
+    "date": "2026-03-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 327.81,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0440",
+    "date": "2026-03-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 266.52,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0439",
+    "date": "2026-03-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 241.46,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0438",
+    "date": "2026-03-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 220.8,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0437",
+    "date": "2026-03-22",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2386.43,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0436",
+    "date": "2026-03-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 64.36,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0435",
+    "date": "2026-03-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 237.67,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0434",
+    "date": "2026-03-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 203.08,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0433",
+    "date": "2026-03-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 170.46,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0432",
+    "date": "2026-03-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 456.82,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0431",
+    "date": "2026-03-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 153.36,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0430",
+    "date": "2026-03-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 73.74,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0429",
+    "date": "2026-03-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 92.02,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0428",
+    "date": "2026-03-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 275.38,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0427",
+    "date": "2026-03-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 93.91,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0426",
+    "date": "2026-03-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0425",
+    "date": "2026-03-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 274.44,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0424",
+    "date": "2026-03-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0423",
+    "date": "2026-03-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 288.98,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0422",
+    "date": "2026-03-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 201.18,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0421",
+    "date": "2026-03-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0420",
+    "date": "2026-03-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 70.47,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0419",
+    "date": "2026-03-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0418",
+    "date": "2026-03-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0417",
+    "date": "2026-03-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 149.69,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0416",
+    "date": "2026-02-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 299.54,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0415",
+    "date": "2026-02-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 643.79,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0414",
+    "date": "2026-02-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 82.06,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0413",
+    "date": "2026-02-24",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1633.74,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0412",
+    "date": "2026-02-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 247.88,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0411",
+    "date": "2026-02-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 170.12,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0410",
+    "date": "2026-02-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 236.74,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0409",
+    "date": "2026-02-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 188.89,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0408",
+    "date": "2026-02-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 142.6,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0407",
+    "date": "2026-02-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 62.41,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0406",
+    "date": "2026-02-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.4,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0405",
+    "date": "2026-02-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 167.87,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0404",
+    "date": "2026-02-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 625.01,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0403",
+    "date": "2026-02-12",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2491.27,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0402",
+    "date": "2026-02-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 317.43,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0401",
+    "date": "2026-02-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 156.27,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0400",
+    "date": "2026-02-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0399",
+    "date": "2026-02-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 232.04,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0398",
+    "date": "2026-02-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 61.24,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0397",
+    "date": "2026-02-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 329.51,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0396",
+    "date": "2026-02-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 251.67,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0395",
+    "date": "2026-02-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0394",
+    "date": "2026-02-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 75.55,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0393",
+    "date": "2026-02-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 212.06,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0392",
+    "date": "2026-02-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 143.61,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0391",
+    "date": "2026-02-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 209.21,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0390",
+    "date": "2026-02-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0389",
+    "date": "2026-02-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 116.23,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0388",
+    "date": "2026-02-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0387",
+    "date": "2026-02-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0386",
+    "date": "2026-01-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 184.34,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0385",
+    "date": "2026-01-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 81.63,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0384",
+    "date": "2026-01-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 261.57,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0383",
+    "date": "2026-01-26",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1366.77,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0382",
+    "date": "2026-01-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 100.03,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0381",
+    "date": "2026-01-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 143.55,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0380",
+    "date": "2026-01-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 250.39,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0379",
+    "date": "2026-01-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 317.73,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0378",
+    "date": "2026-01-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 225.1,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0377",
+    "date": "2026-01-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 117.72,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0376",
+    "date": "2026-01-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 59.98,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0375",
+    "date": "2026-01-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 127.38,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0374",
+    "date": "2026-01-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 273.93,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0373",
+    "date": "2026-01-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 74.77,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0372",
+    "date": "2026-01-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 149.52,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0371",
+    "date": "2026-01-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 227.58,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0370",
+    "date": "2026-01-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 473.72,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0369",
+    "date": "2026-01-10",
+    "tags": [],
+    "type": "income",
+    "amount": 8100,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0368",
+    "date": "2026-01-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 294.82,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0367",
+    "date": "2026-01-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 102.36,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0366",
+    "date": "2026-01-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0365",
+    "date": "2026-01-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0364",
+    "date": "2026-01-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 154.72,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0363",
+    "date": "2026-01-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 148.33,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0362",
+    "date": "2026-01-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 104.81,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0361",
+    "date": "2026-01-02",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1911.85,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0360",
+    "date": "2026-01-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 238.99,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0359",
+    "date": "2026-01-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 76.81,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0358",
+    "date": "2026-01-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 362.49,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0357",
+    "date": "2026-01-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2350,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0356",
+    "date": "2026-01-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0355",
+    "date": "2026-01-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 196.23,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0354",
+    "date": "2025-12-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 94.07,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0353",
+    "date": "2025-12-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 314.28,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0352",
+    "date": "2025-12-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 162.36,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0351",
+    "date": "2025-12-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 403.06,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0350",
+    "date": "2025-12-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 166.47,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0349",
+    "date": "2025-12-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 223.71,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0348",
+    "date": "2025-12-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 69.1,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0347",
+    "date": "2025-12-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 109.07,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0346",
+    "date": "2025-12-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 241.18,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0345",
+    "date": "2025-12-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 86.16,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0344",
+    "date": "2025-12-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 226.43,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0343",
+    "date": "2025-12-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 51.29,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0342",
+    "date": "2025-12-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 255.23,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0341",
+    "date": "2025-12-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 569.59,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0340",
+    "date": "2025-12-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 198.23,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0339",
+    "date": "2025-12-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 259.4,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0338",
+    "date": "2025-12-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0337",
+    "date": "2025-12-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 175.08,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Cadouri"
+  },
+  {
+    "id": "t0336",
+    "date": "2025-12-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 160.23,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0335",
+    "date": "2025-12-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 179.08,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0334",
+    "date": "2025-12-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0333",
+    "date": "2025-12-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 452.17,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Cadouri"
+  },
+  {
+    "id": "t0332",
+    "date": "2025-12-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0331",
+    "date": "2025-12-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 29.29,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0330",
+    "date": "2025-12-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 636.14,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Cadouri"
+  },
+  {
+    "id": "t0329",
+    "date": "2025-12-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 116.41,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0328",
+    "date": "2025-12-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 350.49,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Cadouri"
+  },
+  {
+    "id": "t0327",
+    "date": "2025-12-01",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2525.33,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0326",
+    "date": "2025-12-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0325",
+    "date": "2025-12-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0324",
+    "date": "2025-11-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 227.73,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0323",
+    "date": "2025-11-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 305.27,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0322",
+    "date": "2025-11-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.66,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0321",
+    "date": "2025-11-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 179.25,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0320",
+    "date": "2025-11-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 35.85,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0319",
+    "date": "2025-11-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 104.89,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0318",
+    "date": "2025-11-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 229.43,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0317",
+    "date": "2025-11-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 164.62,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0316",
+    "date": "2025-11-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 239.71,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0315",
+    "date": "2025-11-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 111.25,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0314",
+    "date": "2025-11-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 73.34,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0313",
+    "date": "2025-11-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 477.6,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0312",
+    "date": "2025-11-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 143.59,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0311",
+    "date": "2025-11-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 228.36,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0310",
+    "date": "2025-11-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 88.51,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0309",
+    "date": "2025-11-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 147.23,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0308",
+    "date": "2025-11-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0307",
+    "date": "2025-11-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 190.07,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0306",
+    "date": "2025-11-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 210.93,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0305",
+    "date": "2025-11-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0304",
+    "date": "2025-11-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 48.79,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0303",
+    "date": "2025-11-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 26.77,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0302",
+    "date": "2025-11-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0301",
+    "date": "2025-11-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 129.78,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0300",
+    "date": "2025-11-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 307.03,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0299",
+    "date": "2025-11-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 206.63,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0298",
+    "date": "2025-11-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0297",
+    "date": "2025-11-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0296",
+    "date": "2025-10-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 233.63,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0295",
+    "date": "2025-10-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 76.64,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0294",
+    "date": "2025-10-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 78.1,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0293",
+    "date": "2025-10-28",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2306.99,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0292",
+    "date": "2025-10-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 129.77,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0291",
+    "date": "2025-10-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 628.36,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0290",
+    "date": "2025-10-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 269.04,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0289",
+    "date": "2025-10-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 212.35,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0288",
+    "date": "2025-10-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 199.58,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0287",
+    "date": "2025-10-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 171.34,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0286",
+    "date": "2025-10-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 111.58,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0285",
+    "date": "2025-10-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 44.98,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0284",
+    "date": "2025-10-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 85.77,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0283",
+    "date": "2025-10-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 449.82,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0282",
+    "date": "2025-10-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 272.89,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0281",
+    "date": "2025-10-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 234.65,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0280",
+    "date": "2025-10-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0279",
+    "date": "2025-10-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 82.7,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Uber"
+  },
+  {
+    "id": "t0278",
+    "date": "2025-10-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 111.85,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0277",
+    "date": "2025-10-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0276",
+    "date": "2025-10-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 193.22,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0275",
+    "date": "2025-10-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0274",
+    "date": "2025-10-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 135.68,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0273",
+    "date": "2025-10-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 1450,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Stomatolog"
+  },
+  {
+    "id": "t0272",
+    "date": "2025-10-01",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2268.27,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0271",
+    "date": "2025-10-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0270",
+    "date": "2025-10-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 74.44,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0269",
+    "date": "2025-10-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0268",
+    "date": "2025-09-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 307.11,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0267",
+    "date": "2025-09-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 258.24,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0266",
+    "date": "2025-09-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 274.45,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0265",
+    "date": "2025-09-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 238.74,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0264",
+    "date": "2025-09-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 182.55,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0263",
+    "date": "2025-09-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 190.18,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0262",
+    "date": "2025-09-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 182.93,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0261",
+    "date": "2025-09-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 93.11,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0260",
+    "date": "2025-09-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 242.03,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0259",
+    "date": "2025-09-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 318.67,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0258",
+    "date": "2025-09-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 163.33,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0257",
+    "date": "2025-09-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 143.76,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0256",
+    "date": "2025-09-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 96.19,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0255",
+    "date": "2025-09-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 193.66,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0254",
+    "date": "2025-09-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 468.49,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0253",
+    "date": "2025-09-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 55.79,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0252",
+    "date": "2025-09-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 210.6,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0251",
+    "date": "2025-09-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0250",
+    "date": "2025-09-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 247.59,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0249",
+    "date": "2025-09-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 50.16,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0248",
+    "date": "2025-09-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 155.72,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0247",
+    "date": "2025-09-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0246",
+    "date": "2025-09-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0245",
+    "date": "2025-09-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 281.81,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0244",
+    "date": "2025-09-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0243",
+    "date": "2025-09-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0242",
+    "date": "2025-08-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 110.45,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0241",
+    "date": "2025-08-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 228.78,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0240",
+    "date": "2025-08-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.09,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0239",
+    "date": "2025-08-28",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1705.27,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0238",
+    "date": "2025-08-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 86.34,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0237",
+    "date": "2025-08-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 217.51,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0236",
+    "date": "2025-08-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 22.12,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0235",
+    "date": "2025-08-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 177.15,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0234",
+    "date": "2025-08-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 120.31,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0233",
+    "date": "2025-08-21",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 240.8,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0232",
+    "date": "2025-08-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 207.41,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0231",
+    "date": "2025-08-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 67.46,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0230",
+    "date": "2025-08-18",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1561.61,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0229",
+    "date": "2025-08-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 186.02,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0228",
+    "date": "2025-08-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 63.58,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0227",
+    "date": "2025-08-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 342.73,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0226",
+    "date": "2025-08-12",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 224.57,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0225",
+    "date": "2025-08-10",
+    "tags": [],
+    "type": "expense",
+    "amount": 304.44,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0224",
+    "date": "2025-08-10",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 269.79,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0223",
+    "date": "2025-08-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0222",
+    "date": "2025-08-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 250.28,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0221",
+    "date": "2025-08-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 78.41,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0220",
+    "date": "2025-08-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0219",
+    "date": "2025-08-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 88.38,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0218",
+    "date": "2025-08-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 99.15,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0217",
+    "date": "2025-08-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 285.3,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0216",
+    "date": "2025-08-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0215",
+    "date": "2025-08-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 597.9,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0214",
+    "date": "2025-08-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 145.99,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0213",
+    "date": "2025-08-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0212",
+    "date": "2025-08-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0211",
+    "date": "2025-08-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 36.61,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0210",
+    "date": "2025-07-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 510.94,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0209",
+    "date": "2025-07-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 218.72,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0208",
+    "date": "2025-07-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 113.14,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0207",
+    "date": "2025-07-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 80.11,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0206",
+    "date": "2025-07-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 273.8,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0205",
+    "date": "2025-07-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 287.51,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0204",
+    "date": "2025-07-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 188.51,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0203",
+    "date": "2025-07-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 84.54,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0202",
+    "date": "2025-07-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 101.22,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0201",
+    "date": "2025-07-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 346.18,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0200",
+    "date": "2025-07-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 311.98,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0199",
+    "date": "2025-07-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 160.92,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0198",
+    "date": "2025-07-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 232.75,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0197",
+    "date": "2025-07-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 207.27,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0196",
+    "date": "2025-07-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0195",
+    "date": "2025-07-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 84.15,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0194",
+    "date": "2025-07-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 146.05,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Uber"
+  },
+  {
+    "id": "t0193",
+    "date": "2025-07-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0192",
+    "date": "2025-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 134.11,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0191",
+    "date": "2025-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 62.71,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0190",
+    "date": "2025-07-05",
+    "tags": [
+      "#vacanță"
+    ],
+    "type": "expense",
+    "amount": 157.81,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0189",
+    "date": "2025-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 303.93,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0188",
+    "date": "2025-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0187",
+    "date": "2025-07-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 72.09,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0186",
+    "date": "2025-07-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 204.66,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0185",
+    "date": "2025-07-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0184",
+    "date": "2025-07-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 223.29,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0183",
+    "date": "2025-07-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0182",
+    "date": "2025-06-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 206.57,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0181",
+    "date": "2025-06-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 89.04,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0180",
+    "date": "2025-06-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 188.92,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0179",
+    "date": "2025-06-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 145.68,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0178",
+    "date": "2025-06-25",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1661.81,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0177",
+    "date": "2025-06-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 118.58,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0176",
+    "date": "2025-06-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 79.5,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0175",
+    "date": "2025-06-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 50.32,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0174",
+    "date": "2025-06-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 119.56,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0173",
+    "date": "2025-06-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 149.28,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0172",
+    "date": "2025-06-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 302.42,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0171",
+    "date": "2025-06-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 51.52,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0170",
+    "date": "2025-06-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 132.66,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0169",
+    "date": "2025-06-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 56.08,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0168",
+    "date": "2025-06-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 449.09,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0167",
+    "date": "2025-06-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 133.04,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0166",
+    "date": "2025-06-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 102.73,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0165",
+    "date": "2025-06-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 199.42,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0164",
+    "date": "2025-06-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0163",
+    "date": "2025-06-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 251.61,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0162",
+    "date": "2025-06-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 303.55,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0161",
+    "date": "2025-06-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 174.77,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0160",
+    "date": "2025-06-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0159",
+    "date": "2025-06-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 133.04,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0158",
+    "date": "2025-06-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 55.39,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0157",
+    "date": "2025-06-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 93.29,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0156",
+    "date": "2025-06-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0155",
+    "date": "2025-06-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 160.01,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0154",
+    "date": "2025-06-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0153",
+    "date": "2025-06-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0152",
+    "date": "2025-06-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 436.78,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0151",
+    "date": "2025-05-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 204.03,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0150",
+    "date": "2025-05-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 92.15,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0149",
+    "date": "2025-05-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 98.86,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0148",
+    "date": "2025-05-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 167.28,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0147",
+    "date": "2025-05-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 183.22,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0146",
+    "date": "2025-05-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 243.95,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0145",
+    "date": "2025-05-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 118.42,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0144",
+    "date": "2025-05-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 221.62,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0143",
+    "date": "2025-05-18",
+    "tags": [],
+    "type": "expense",
+    "amount": 58.84,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0142",
+    "date": "2025-05-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 260.52,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0141",
+    "date": "2025-05-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 2890,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Televizor"
+  },
+  {
+    "id": "t0140",
+    "date": "2025-05-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 187.04,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0139",
+    "date": "2025-05-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 134.74,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0138",
+    "date": "2025-05-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 369.89,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0137",
+    "date": "2025-05-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 200.31,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0136",
+    "date": "2025-05-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 111.49,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0135",
+    "date": "2025-05-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0134",
+    "date": "2025-05-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0133",
+    "date": "2025-05-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 246.79,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0132",
+    "date": "2025-05-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 210.18,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0131",
+    "date": "2025-05-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 630.33,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0130",
+    "date": "2025-05-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0129",
+    "date": "2025-05-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 116.09,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0128",
+    "date": "2025-05-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 77.4,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0127",
+    "date": "2025-05-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0126",
+    "date": "2025-05-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0125",
+    "date": "2025-05-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 34.52,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0124",
+    "date": "2025-04-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 119.56,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0123",
+    "date": "2025-04-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 176.89,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0122",
+    "date": "2025-04-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 71.26,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0121",
+    "date": "2025-04-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 90.13,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0120",
+    "date": "2025-04-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 43.53,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0119",
+    "date": "2025-04-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 154.58,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0118",
+    "date": "2025-04-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 73.9,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0117",
+    "date": "2025-04-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 72.4,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0116",
+    "date": "2025-04-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 260.94,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0115",
+    "date": "2025-04-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.39,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0114",
+    "date": "2025-04-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 124.02,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0113",
+    "date": "2025-04-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 167.66,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0112",
+    "date": "2025-04-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 359.72,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0111",
+    "date": "2025-04-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 290.06,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0110",
+    "date": "2025-04-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 44.74,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0109",
+    "date": "2025-04-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 249.18,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0108",
+    "date": "2025-04-11",
+    "tags": [],
+    "type": "expense",
+    "amount": 76.6,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0107",
+    "date": "2025-04-10",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1510.28,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0106",
+    "date": "2025-04-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0105",
+    "date": "2025-04-09",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2434.67,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0104",
+    "date": "2025-04-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 106.97,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Decathlon"
+  },
+  {
+    "id": "t0103",
+    "date": "2025-04-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 107.43,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0102",
+    "date": "2025-04-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 61.2,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0101",
+    "date": "2025-04-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 112.53,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0100",
+    "date": "2025-04-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0099",
+    "date": "2025-04-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 46.92,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0098",
+    "date": "2025-04-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0097",
+    "date": "2025-04-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0096",
+    "date": "2025-04-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0095",
+    "date": "2025-04-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 56.9,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0094",
+    "date": "2025-03-31",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2242.81,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0093",
+    "date": "2025-03-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 254.85,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0092",
+    "date": "2025-03-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 32.4,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0091",
+    "date": "2025-03-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 59.22,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0090",
+    "date": "2025-03-30",
+    "tags": [],
+    "type": "expense",
+    "amount": 287.32,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0089",
+    "date": "2025-03-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 218.01,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0088",
+    "date": "2025-03-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 131.69,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0087",
+    "date": "2025-03-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 123.21,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0086",
+    "date": "2025-03-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 263.81,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0085",
+    "date": "2025-03-25",
+    "tags": [],
+    "type": "expense",
+    "amount": 291.31,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0084",
+    "date": "2025-03-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 507.93,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0083",
+    "date": "2025-03-22",
+    "tags": [],
+    "type": "expense",
+    "amount": 41.66,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Uber"
+  },
+  {
+    "id": "t0082",
+    "date": "2025-03-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 178.71,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Sushi"
+  },
+  {
+    "id": "t0081",
+    "date": "2025-03-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 48.82,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0080",
+    "date": "2025-03-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 191.7,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0079",
+    "date": "2025-03-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 366.13,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0078",
+    "date": "2025-03-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 170.02,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0077",
+    "date": "2025-03-13",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 2524.05,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0076",
+    "date": "2025-03-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 52.71,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0075",
+    "date": "2025-03-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0074",
+    "date": "2025-03-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 628.3,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "eMAG"
+  },
+  {
+    "id": "t0073",
+    "date": "2025-03-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 260.16,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0072",
+    "date": "2025-03-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 43.65,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0071",
+    "date": "2025-03-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 157.78,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0070",
+    "date": "2025-03-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0069",
+    "date": "2025-03-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 98.47,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Abonament STB"
+  },
+  {
+    "id": "t0068",
+    "date": "2025-03-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 141.92,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0067",
+    "date": "2025-03-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 308.16,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0066",
+    "date": "2025-03-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0065",
+    "date": "2025-03-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 316.59,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0064",
+    "date": "2025-03-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 282.98,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0063",
+    "date": "2025-03-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0062",
+    "date": "2025-03-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0061",
+    "date": "2025-02-28",
+    "tags": [],
+    "type": "expense",
+    "amount": 542.55,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0060",
+    "date": "2025-02-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 256.91,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0059",
+    "date": "2025-02-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 52.44,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0058",
+    "date": "2025-02-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 154.96,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0057",
+    "date": "2025-02-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 141.7,
+    "categoryId": "transport",
+    "accountId": "cash",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0056",
+    "date": "2025-02-20",
+    "tags": [],
+    "type": "expense",
+    "amount": 605.64,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0055",
+    "date": "2025-02-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 276.86,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0054",
+    "date": "2025-02-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 193.29,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0053",
+    "date": "2025-02-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 86.85,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0052",
+    "date": "2025-02-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 288.08,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0051",
+    "date": "2025-02-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 607.84,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0050",
+    "date": "2025-02-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 48.34,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0049",
+    "date": "2025-02-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 258.91,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0048",
+    "date": "2025-02-14",
+    "tags": [],
+    "type": "expense",
+    "amount": 342.02,
+    "categoryId": "health",
+    "accountId": "card",
+    "note": "Farmacie"
+  },
+  {
+    "id": "t0047",
+    "date": "2025-02-12",
+    "tags": [],
+    "type": "expense",
+    "amount": 212.77,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0046",
+    "date": "2025-02-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0045",
+    "date": "2025-02-09",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 919.94,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0044",
+    "date": "2025-02-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 185.75,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0043",
+    "date": "2025-02-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 107,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0042",
+    "date": "2025-02-08",
+    "tags": [],
+    "type": "expense",
+    "amount": 196.97,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0041",
+    "date": "2025-02-07",
+    "tags": [
+      "#pfa"
+    ],
+    "type": "income",
+    "amount": 1672.26,
+    "categoryId": "freelance",
+    "accountId": "card",
+    "note": "Proiect client"
+  },
+  {
+    "id": "t0040",
+    "date": "2025-02-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0039",
+    "date": "2025-02-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 102.97,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0038",
+    "date": "2025-02-06",
+    "tags": [],
+    "type": "expense",
+    "amount": 586.7,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0037",
+    "date": "2025-02-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 247.08,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0036",
+    "date": "2025-02-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0035",
+    "date": "2025-02-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 292.4,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Burger"
+  },
+  {
+    "id": "t0034",
+    "date": "2025-02-04",
+    "tags": [],
+    "type": "expense",
+    "amount": 108.1,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0033",
+    "date": "2025-02-02",
+    "tags": [],
+    "type": "expense",
+    "amount": 56.73,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Mega Image"
+  },
+  {
+    "id": "t0032",
+    "date": "2025-02-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 144.65,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0031",
+    "date": "2025-02-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0030",
+    "date": "2025-02-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  },
+  {
+    "id": "t0029",
+    "date": "2025-01-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 141.01,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0028",
+    "date": "2025-01-31",
+    "tags": [],
+    "type": "expense",
+    "amount": 259.61,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "Haine"
+  },
+  {
+    "id": "t0027",
+    "date": "2025-01-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 204.47,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0026",
+    "date": "2025-01-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 451.52,
+    "categoryId": "shopping",
+    "accountId": "card",
+    "note": "IKEA"
+  },
+  {
+    "id": "t0025",
+    "date": "2025-01-29",
+    "tags": [],
+    "type": "expense",
+    "amount": 41.43,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Benzină"
+  },
+  {
+    "id": "t0024",
+    "date": "2025-01-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 220.29,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0023",
+    "date": "2025-01-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 299.39,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0022",
+    "date": "2025-01-27",
+    "tags": [],
+    "type": "expense",
+    "amount": 57.59,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0021",
+    "date": "2025-01-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 264.9,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0020",
+    "date": "2025-01-26",
+    "tags": [],
+    "type": "expense",
+    "amount": 252.39,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Pizzerie"
+  },
+  {
+    "id": "t0019",
+    "date": "2025-01-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 96.95,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Lidl"
+  },
+  {
+    "id": "t0018",
+    "date": "2025-01-24",
+    "tags": [],
+    "type": "expense",
+    "amount": 107.99,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Bistro"
+  },
+  {
+    "id": "t0017",
+    "date": "2025-01-23",
+    "tags": [],
+    "type": "expense",
+    "amount": 229.62,
+    "categoryId": "groceries",
+    "accountId": "meal",
+    "note": "Piața"
+  },
+  {
+    "id": "t0016",
+    "date": "2025-01-21",
+    "tags": [],
+    "type": "expense",
+    "amount": 139.36,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0015",
+    "date": "2025-01-19",
+    "tags": [],
+    "type": "expense",
+    "amount": 162.27,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0014",
+    "date": "2025-01-17",
+    "tags": [],
+    "type": "expense",
+    "amount": 51.87,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Piața"
+  },
+  {
+    "id": "t0013",
+    "date": "2025-01-16",
+    "tags": [],
+    "type": "expense",
+    "amount": 164.15,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0012",
+    "date": "2025-01-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 304.44,
+    "categoryId": "restaurants",
+    "accountId": "card",
+    "note": "Cafenea"
+  },
+  {
+    "id": "t0011",
+    "date": "2025-01-15",
+    "tags": [],
+    "type": "expense",
+    "amount": 464.13,
+    "categoryId": "utilities",
+    "accountId": "card",
+    "note": "Curent, gaz, internet"
+  },
+  {
+    "id": "t0010",
+    "date": "2025-01-13",
+    "tags": [],
+    "type": "expense",
+    "amount": 101.82,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Bolt"
+  },
+  {
+    "id": "t0009",
+    "date": "2025-01-10",
+    "tags": [],
+    "type": "income",
+    "amount": 7500,
+    "categoryId": "salary",
+    "accountId": "card",
+    "note": "Salariu"
+  },
+  {
+    "id": "t0008",
+    "date": "2025-01-09",
+    "tags": [],
+    "type": "expense",
+    "amount": 70.53,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0007",
+    "date": "2025-01-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 68.79,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Carrefour"
+  },
+  {
+    "id": "t0006",
+    "date": "2025-01-07",
+    "tags": [],
+    "type": "expense",
+    "amount": 25,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Spotify"
+  },
+  {
+    "id": "t0005",
+    "date": "2025-01-05",
+    "tags": [],
+    "type": "expense",
+    "amount": 55,
+    "categoryId": "subscriptions",
+    "accountId": "card",
+    "note": "Netflix"
+  },
+  {
+    "id": "t0004",
+    "date": "2025-01-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 206.02,
+    "categoryId": "groceries",
+    "accountId": "card",
+    "note": "Kaufland"
+  },
+  {
+    "id": "t0003",
+    "date": "2025-01-03",
+    "tags": [],
+    "type": "expense",
+    "amount": 66.01,
+    "categoryId": "transport",
+    "accountId": "card",
+    "note": "Parcare"
+  },
+  {
+    "id": "t0002",
+    "date": "2025-01-01",
+    "tags": [],
+    "type": "expense",
+    "amount": 2200,
+    "categoryId": "rent",
+    "accountId": "card",
+    "note": "Chirie"
+  },
+  {
+    "id": "t0001",
+    "date": "2025-01-01",
+    "tags": [],
+    "type": "income",
+    "amount": 400,
+    "categoryId": "salary",
+    "accountId": "meal",
+    "note": "Bonuri de masă"
+  }
+]
