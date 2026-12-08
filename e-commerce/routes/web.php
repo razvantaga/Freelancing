@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+// store routes
+
 // auth
 Route::inertia('/login', 'store/Login')->name('login');
 Route::inertia('/register', 'store/Register')->name('register');
@@ -66,4 +68,42 @@ Route::fallback(function () {
         'status' => 404,
         'message' => 'Page not found',
     ])->toResponse(request())->setStatusCode(404);
+});
+
+
+
+// admin routes
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::inertia('/login', 'admin/AdminLogin')->name('login');
+
+    Route::inertia('/', 'admin/AdminDashboard')->name('dashboard');
+    Route::inertia('/dashboard', 'admin/AdminDashboard')->name('dashboard.alias');
+    Route::inertia('/analytics', 'admin/AdminAnalytics')->name('analytics');
+    Route::inertia('/reports', 'admin/AdminReports')->name('reports');
+
+    Route::inertia('/orders', 'admin/AdminOrders')->name('orders');
+    Route::get('/orders/{order}', function (string $order) {
+        return Inertia::render('admin/AdminOrderDetail', ['order' => $order]);
+    })->name('orders.detail');
+    Route::inertia('/order-detail', 'admin/AdminOrderDetail')->name('orders.detail.alias');
+
+    Route::inertia('/personalizations', 'admin/AdminPersonalizations')->name('personalizations');
+    Route::inertia('/customers', 'admin/AdminCustomers')->name('customers');
+    Route::get('/customers/{customer}', function (string $customer) {
+        return Inertia::render('admin/AdminCustomerDetail', ['customer' => $customer]);
+    })->name('customers.detail');
+    Route::inertia('/customer-detail', 'admin/AdminCustomerDetail')->name('customers.detail.alias');
+
+    Route::inertia('/products', 'admin/AdminProducts')->name('products');
+    Route::get('/products/{product}/edit', function (string $product) {
+        return Inertia::render('admin/AdminProductEdit', ['product' => $product]);
+    })->name('products.edit');
+    Route::inertia('/product-edit', 'admin/AdminProductEdit')->name('products.edit.alias');
+    Route::inertia('/categories', 'admin/AdminCategories')->name('categories');
+    Route::inertia('/inventory', 'admin/AdminInventory')->name('inventory');
+
+    Route::inertia('/marketing', 'admin/AdminMarketing')->name('marketing');
+    Route::inertia('/reviews', 'admin/AdminReviews')->name('reviews');
+    Route::inertia('/team', 'admin/AdminTeam')->name('team');
+    Route::inertia('/settings', 'admin/AdminSettings')->name('settings');
 });

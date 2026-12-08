@@ -5,6 +5,15 @@
     --color-brand-light: #e9e3d8;
     --color-brand-background: #f6f3ec;
     --color-brand-muted: #827d70;
+    --color-primary: #2c332f;
+    --color-secondary: #505655;
+    --color-success: #3f7d5a;
+    --color-info: #4f6d7a;
+    --color-warning: #c8963e;
+    --color-danger: #b04a3f;
+    --color-accent: #3f5147;
+    --color-dark: #252525;
+    --color-light: #efecec;
 
     --font-display: Georgia, "Times New Roman", serif;
     --font-body: Arial, Helvetica, sans-serif;
@@ -22,6 +31,10 @@ body {
     background: var(--color-brand-background);
 }
 
+.sr-only {
+    left: 0;
+}
+
 button,
 a {
     -webkit-tap-highlight-color: transparent;
@@ -30,4 +43,126 @@ a {
 ::selection {
     background: #34382e;
     color: #ffffff;
+}
+
+@utility dash-card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+}
+
+@utility dash-card-hover {
+    @apply transition-shadow hover:shadow-md;
+}
+
+@utility dash-hero {
+    @apply bg-gradient-to-br from-primary to-accent;
+}
+
+@utility dash-auth-showcase {
+    @apply bg-gradient-to-br from-primary to-accent;
+}
+
+@utility dashboard-sidebar {
+    @apply w-72 shrink-0 bg-slate-900 text-slate-100;
+}
+
+@utility dashboard-sidebar-inner {
+    @apply min-h-screen;
+}
+
+@utility dashboard-sidebar-promo {
+    @apply rounded-xl border border-white/10 bg-white/5;
+}
+
+@utility dashboard-brand-mark {
+    @apply h-9 w-9 rounded-lg bg-white/10 font-semibold text-white;
+}
+
+@utility dashboard-dot {
+    @apply h-2.5 w-2.5;
+}
+
+@utility dashboard-notifications {
+    @apply w-80 max-w-[calc(100vw-2rem)] overflow-hidden;
+}
+
+@utility dashboard-topbar {
+    @apply z-20 border-slate-200 bg-white/90 backdrop-blur;
+}
+
+@utility dash-chart {
+    @apply min-h-64 w-full;
+}
+
+@utility dash-sparkline {
+    @apply h-12 w-24;
+}
+
+@utility dash-stat-gradient {
+    @apply bg-gradient-to-br from-primary to-accent;
+}
+
+@utility dash-avatar {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold uppercase;
+}
+
+@utility dash-avatar-sm {
+    @apply h-8 w-8 text-xs;
+}
+
+@utility dash-avatar-md {
+    @apply h-10 w-10 text-sm;
+}
+
+@utility dash-avatar-lg {
+    @apply h-12 w-12 text-base;
+}
+
+@utility dash-avatar-xl {
+    @apply h-16 w-16 text-lg;
+}
+
+@utility dash-dropzone {
+    @apply cursor-pointer border-dashed bg-slate-50 transition-colors hover:bg-primary/5;
+}
+
+@utility dash-profile-cover {
+    @apply h-32 bg-gradient-to-r from-primary to-accent;
+}
+
+@utility dash-profile-avatar {
+    @apply -mt-12;
+}
+
+@utility dash-stock-input {
+    @apply w-20;
+}
+
+@utility dash-table {
+    @apply w-full text-left text-sm;
+}
+
+@utility dash-thumb {
+    @apply h-12 w-12 overflow-hidden rounded-md;
+}
+
+@utility dash-timeline-item {
+    @apply relative;
+}
+
+@utility dash-sticky {
+    @apply sticky top-4;
+}
+
+.dashboard-sidebar {
+    transform: translateX(-100%);
+}
+
+.dashboard-sidebar.is-open {
+    transform: translateX(0);
+}
+
+@media (min-width: 992px) {
+    .dashboard-sidebar {
+        transform: none;
+    }
 }
