@@ -461,7 +461,7 @@ function Topbar() {
         </form>
 
         <div className="flex items-center gap-1 min-[768px]:gap-2 ms-auto">
-          <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-brand-muted me-2">
+          <span className="hidden min-[1200px]:inline-flex items-center gap-2 whitespace-nowrap text-sm text-brand-muted me-2">
             <Icon name="calendar" size={16} /> Mon, Nov 23, 2026
           </span>
 
@@ -508,7 +508,7 @@ function Topbar() {
           <div className="group relative">
             <button type="button" className="inline-flex items-center justify-center gap-2 p-1 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
               <Avatar name={ADMIN_NAME} color="primary" />
-              <span className="hidden min-[1200px]:inline text-sm font-medium">{ADMIN_NAME}</span>
+              <span className="hidden min-[1200px]:inline whitespace-nowrap text-sm font-medium">{ADMIN_NAME}</span>
               <span className="hidden min-[1200px]:inline"><Icon name="chevron-down" size={16} /></span>
             </button>
             <ul className="absolute right-0 top-full z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
@@ -647,7 +647,7 @@ function CustomerOrders() {
       </PanelHeader>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm dash-table align-middle mb-0 [&_th]:px-5 [&_th]:py-4 [&_th]:font-medium [&_td]:px-5 [&_td]:py-4 [&_tbody_tr]:border-b [&_tbody_tr]:border-brand/10 [&_tbody_tr:last-child]:border-0">
+        <table className="w-full text-left text-sm dash-table align-middle mb-0 [&_th]:px-5 [&_th]:py-4 [&_th]:font-medium [&_td]:px-5 [&_td]:py-4 [&_td]:whitespace-nowrap [&_tbody_tr]:border-b [&_tbody_tr]:border-brand/10 [&_tbody_tr:last-child]:border-0">
           <caption className="sr-only">Orders placed by this customer</caption>
           <thead className="border-b border-brand/10 text-xs text-brand-muted whitespace-nowrap">
             <tr>

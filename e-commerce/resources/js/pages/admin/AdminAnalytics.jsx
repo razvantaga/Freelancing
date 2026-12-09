@@ -1539,7 +1539,7 @@ function Topbar() {
                 </form>
 
                 <div className="flex items-center min-[768px]:gap-2 ms-auto gap-1">
-                    <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-brand-muted me-2">
+                    <span className="hidden min-[1200px]:inline-flex items-center gap-2 whitespace-nowrap text-sm text-brand-muted me-2">
                         <Icon name="calendar" size={16} /> Mon, Nov 23, 2026
                     </span>
 
@@ -1670,7 +1670,7 @@ function Topbar() {
                             aria-label="Account menu"
                         >
                             <Avatar name={ADMIN_NAME} color="primary" />
-                            <span className="hidden min-[1200px]:inline text-sm font-medium">
+                            <span className="hidden min-[1200px]:inline whitespace-nowrap text-sm font-medium">
                                 {ADMIN_NAME}
                             </span>
                             <span className="hidden min-[1200px]:inline">

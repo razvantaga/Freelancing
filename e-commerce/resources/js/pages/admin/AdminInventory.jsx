@@ -605,7 +605,7 @@ function Topbar() {
         </form>
 
         <div className="flex items-center gap-1 min-[768px]:gap-2 ms-auto">
-          <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-brand-muted me-2">
+          <span className="hidden min-[1200px]:inline-flex items-center gap-2 whitespace-nowrap text-sm text-brand-muted me-2">
             <Icon name="calendar" size={16} /> Mon, Nov 23, 2026
           </span>
 
@@ -652,7 +652,7 @@ function Topbar() {
           <div className="group relative">
             <button type="button" className="inline-flex items-center justify-center gap-2 p-1 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
               <Avatar name={ADMIN_NAME} color="primary" />
-              <span className="hidden min-[1200px]:inline text-sm font-medium">{ADMIN_NAME}</span>
+              <span className="hidden min-[1200px]:inline whitespace-nowrap text-sm font-medium">{ADMIN_NAME}</span>
               <span className="hidden min-[1200px]:inline"><Icon name="chevron-down" size={16} /></span>
             </button>
             <ul className="absolute right-0 top-full z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
@@ -747,8 +747,8 @@ function StockAlerts() {
         <ul className="list-none p-0 grid gap-4 mb-0">
           {ALERTS.map((item) => (
             <li className="border border-brand/10 p-4" key={item.sku}>
-              <div className="flex items-start justify-between gap-2 mb-2">
-                <div className="min-w-0">
+              <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div className="min-w-0 flex-1 basis-44">
                   <p className="text-sm font-semibold mb-0">{item.name}</p>
                   <p className="text-sm text-brand-muted mb-0">{item.sku} · <span className="whitespace-nowrap">{item.stock} of min. {item.min}</span></p>
                 </div>
