@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AnomaliesSummary from "@/components/insights/AnomaliesSummary";
 import Amount from "@/components/ui/Amount";
 import Badge from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -45,9 +46,8 @@ function ModuleCard({ href, icon, title, question, children }) {
 }
 
 export default function InsightsPage() {
-  const { forecast, budgetRisk, anomalies, goalSimulator, affordability, correlations } = insights;
+  const { forecast, budgetRisk, goalSimulator, affordability, correlations } = insights;
   const topBudget = budgetRisk.items[0];
-  const topAnomaly = anomalies.items[0];
   const strongestPair = correlations.pairs[0];
 
   return (
@@ -86,15 +86,7 @@ export default function InsightsPage() {
         </ModuleCard>
 
         <ModuleCard href="/insights/anomalies" icon="search" title="Detectare anomalii" question="Ce cheltuieli ies din tiparul obișnuit?">
-          <p className="text-2xl font-semibold text-foreground">
-            {anomalies.items.length} <span className="text-base font-normal text-muted">tranzacții neobișnuite</span>
-          </p>
-          {topAnomaly && (
-            <p className="mt-2 text-sm text-muted">
-              Cea mai mare abatere: <span className="font-medium text-foreground">{topAnomaly.note}</span>,{" "}
-              <Amount value={topAnomaly.amount} /> ({topAnomaly.zScore.toLocaleString("ro-RO")}σ peste media categoriei)
-            </p>
-          )}
+          <AnomaliesSummary />
         </ModuleCard>
 
         <ModuleCard href="/insights/goals" icon="goals" title="Simulator de obiective" question="Ce șanse am să-mi ating obiectivele la timp?">

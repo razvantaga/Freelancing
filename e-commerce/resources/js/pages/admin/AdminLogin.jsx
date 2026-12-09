@@ -23,18 +23,18 @@ function Icon({ name, size = 20, className }) {
 
 function LoginShowcase() {
   return (
-    <section className="dash-auth-showcase relative overflow-hidden text-white rounded-xl my-4 p-12 flex flex-col w-full" aria-label="About Northwind Admin">
-      <a href="/" className="text-lg font-semibold no-underline inline-flex items-center gap-2 text-white m-0 p-0 mb-auto">
-        <span className="dashboard-brand-mark inline-flex items-center justify-center rounded-lg" aria-hidden="true">N</span>
-        <span>Northwind<span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-warning bg-white/10 text-warning uppercase align-middle ms-2">Admin</span></span>
+    <section className="relative overflow-hidden bg-brand text-white p-12 flex flex-col w-full" aria-label="About Northwind Admin">
+      <a href="/" className="font-display text-xl tracking-tight no-underline inline-flex items-center gap-3 text-white m-0 p-0 mb-auto">
+        <span className="inline-flex h-9 w-9 items-center justify-center bg-white/10 font-display text-lg text-white" aria-hidden="true">N</span>
+        <span>Northwind<span className="inline-flex items-center px-2 py-0.5 font-body text-[10px] font-semibold tracking-[0.18em] uppercase align-middle ms-2 bg-white/10 text-brand-light">Admin</span></span>
       </a>
 
       <div className="my-12">
-        <p className="text-[2.5rem] leading-tight mb-4">Every personalized order, in one place.</p>
+        <p className="font-display text-[2.5rem] leading-tight tracking-tight mb-4">Every personalized order, in one place.</p>
         <p className="text-white/75 mb-6">Approve designs, follow production and see how your store grows, in real time.</p>
         <ul className="list-none p-0 grid gap-4 mb-0">
           {SHOWCASE_FEATURES.map((feature) => (
-            <li className="flex items-center gap-4" key={feature.icon}><span className="inline-flex shrink-0 rounded-lg p-2 bg-white/25 text-white"><Icon name={feature.icon} size={18} /></span> {feature.label}</li>
+            <li className="flex items-center gap-4" key={feature.icon}><span className="inline-flex shrink-0 p-2 bg-white/10 text-white"><Icon name={feature.icon} size={18} /></span> {feature.label}</li>
           ))}
         </ul>
       </div>
@@ -46,30 +46,35 @@ function LoginShowcase() {
 
 function LoginForm() {
   return (
-    <section className="col-span-11 col-span-12 min-[576px]:col-span-8 col-span-12 min-[768px]:col-span-6 col-span-12 min-[992px]:col-span-9 col-span-12 min-[1200px]:col-span-7 col-span-12 min-[1400px]:col-span-6" aria-labelledby="adminLoginTitle">
-      <h1 className="text-2xl font-semibold mb-2" id="adminLoginTitle">Welcome back</h1>
-      <p className="text-slate-500 mb-6">Sign in to manage your store.</p>
+    <section className="w-full max-w-md border border-brand/10 bg-white p-6 md:p-9 lg:p-10" aria-labelledby="adminLoginTitle">
+      <a href="/" className="font-display text-xl tracking-tight no-underline inline-flex items-center gap-3 text-brand mb-8 min-[992px]:hidden">
+        <span className="inline-flex h-9 w-9 items-center justify-center bg-brand font-display text-lg text-white" aria-hidden="true">N</span>
+        <span>Northwind<span className="inline-flex items-center px-2 py-0.5 font-body text-[10px] font-semibold tracking-[0.18em] uppercase align-middle ms-2 bg-brand-light text-brand">Admin</span></span>
+      </a>
+      <p className="mb-3 hidden text-xs font-medium tracking-[0.18em] text-brand-muted uppercase min-[992px]:block">Admin</p>
+      <h1 className="font-display text-4xl tracking-tight text-brand mb-2" id="adminLoginTitle">Welcome back</h1>
+      <p className="text-brand-muted mb-6">Sign in to manage your store.</p>
 
       <form action="/admin/dashboard" method="post">
         <div className="mb-4">
-          <label htmlFor="adminEmail" className="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
-          <input type="email" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 px-4 py-3 text-base" id="adminEmail" name="email" autoComplete="username" required />
+          <label htmlFor="adminEmail" className="mb-1.5 block text-sm font-medium text-brand">Email</label>
+          <input type="email" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none px-4 py-3 text-base" id="adminEmail" name="email" autoComplete="username" required />
         </div>
         <div className="mb-4">
           <div className="flex justify-between">
-            <label htmlFor="adminPassword" className="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
-            <a href="/forgot-password" className="text-sm">Forgot password?</a>
+            <label htmlFor="adminPassword" className="mb-1.5 block text-sm font-medium text-brand">Password</label>
+            <a href="/forgot-password" className="text-xs text-brand-muted underline underline-offset-4 transition-colors hover:text-brand">Forgot password?</a>
           </div>
-          <input type="password" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 px-4 py-3 text-base" id="adminPassword" name="password" autoComplete="current-password" minLength={8} required />
+          <input type="password" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none px-4 py-3 text-base" id="adminPassword" name="password" autoComplete="current-password" minLength={8} required />
         </div>
         <div className="flex items-center gap-2 mb-6">
-          <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" id="adminRemember" name="remember" />
-          <label className="text-sm text-slate-700" htmlFor="adminRemember">Keep me signed in</label>
+          <input className="h-4 w-4 accent-brand" type="checkbox" id="adminRemember" name="remember" />
+          <label className="text-sm text-brand" htmlFor="adminRemember">Keep me signed in</label>
         </div>
-        <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 px-6 py-3 text-base w-full inline-flex items-center justify-center gap-2"><Icon name="lock" size={18} /> Sign in</button>
+        <button type="submit" className="tracking-[0.12em] uppercase text-xs inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand text-white hover:bg-brand/90 px-6 py-3 w-full inline-flex items-center justify-center gap-2"><Icon name="lock" size={18} /> Sign in</button>
       </form>
 
-      <p className="text-sm text-slate-500 text-center mt-6 mb-0">Not an admin? <a href="/">Go to the store</a></p>
+      <p className="text-sm text-brand-muted text-center mt-6 mb-0">Not an admin? <a href="/" className="font-medium text-brand underline underline-offset-4 transition-opacity hover:opacity-60">Go to the store</a></p>
     </section>
   );
 }
@@ -81,12 +86,12 @@ export default function AdminLogin() {
 
   return (
     <main id="dashboard-content" className="min-h-screen">
-      <div className="w-full px-3">
+      <div className="w-full">
         <div className="grid grid-cols-12 min-h-screen">
           <div className="col-span-12 min-[992px]:col-span-6 hidden min-[992px]:flex">
             <LoginShowcase />
           </div>
-          <div className="col-span-12 min-[992px]:col-span-6 flex items-center justify-center py-12">
+          <div className="col-span-12 min-[992px]:col-span-6 flex items-center justify-center px-4 py-12">
             <LoginForm />
           </div>
         </div>

@@ -146,7 +146,12 @@ function Icon({ name, size = 20, className = '' }) {
 function StatusBadge({ status }) {
   const color = STATUS_COLORS[status] || 'secondary';
 
-  return <span className={'inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full ' + adminColorClasses(color)}>{status}</span>;
+  return (
+    <span className={'inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium whitespace-nowrap ' + adminColorClasses(color)}>
+      <span className={'h-1.5 w-1.5 shrink-0 rounded-full ' + adminColorClasses(color, 'solid')} aria-hidden="true" />
+      {status}
+    </span>
+  );
 }
 
 function Avatar({ name, color = 'primary', size = '' }) {
@@ -159,21 +164,21 @@ function Avatar({ name, color = 'primary', size = '' }) {
 
 function PageHeading({ title, subtitle = '', crumbs = [], children }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-sm text-sm mb-1">
+            <ol className="flex flex-wrap items-center gap-2 text-xs mb-2">
               {crumbs.map((crumb) => (crumb.url ? (
-                <li className="text-slate-500" key={crumb.label}><a href={crumb.url} className="text-slate-600 hover:text-slate-900 no-underline">{crumb.label}</a></li>
+                <li className="text-brand-muted after:ms-2 after:text-brand-muted/60 after:content-['/']" key={crumb.label}><a href={crumb.url} className="text-brand-muted transition-colors hover:text-brand no-underline">{crumb.label}</a></li>
               ) : (
-                <li className="text-slate-900 font-medium" aria-current="page" key={crumb.label}>{crumb.label}</li>
+                <li className="text-brand font-medium" aria-current="page" key={crumb.label}>{crumb.label}</li>
               )))}
             </ol>
           </nav>
         )}
-        <h1 className="text-xl font-semibold mb-1">{title}</h1>
-        {subtitle && <p className="text-slate-500 mb-0">{subtitle}</p>}
+        <h1 className="font-display text-3xl leading-tight tracking-tight text-brand mb-1 min-[768px]:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-brand-muted mb-0">{subtitle}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </div>
@@ -182,10 +187,10 @@ function PageHeading({ title, subtitle = '', crumbs = [], children }) {
 
 function PanelHeader({ title, subtitle = '', id = '', children }) {
   return (
-    <div className="border-b border-slate-200 px-4 py-3 bg-transparent py-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="border-b border-brand/10 px-6 py-5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 className="text-sm font-semibold mb-0" id={id || undefined}>{title}</h2>
-        {subtitle && <p className="text-sm text-slate-500 mb-0">{subtitle}</p>}
+        <h2 className="font-display text-xl leading-tight text-brand mb-0" id={id || undefined}>{title}</h2>
+        {subtitle && <p className="mt-1 text-sm text-brand-muted mb-0">{subtitle}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </div>
@@ -207,8 +212,8 @@ function ProgressBar({ value, color = 'primary', label = 'Progress', className =
   }, [value]);
 
   return (
-    <div className={className ? 'h-2 w-full overflow-hidden rounded-full bg-slate-200 ' + className : 'h-2 w-full overflow-hidden rounded-full bg-slate-200'} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin="0" aria-valuemax="100">
-      <div className={'h-full rounded-full transition-all rounded-full ' + adminColorClasses(color, 'solid')} ref={barRef} />
+    <div className={className ? 'h-2 w-full overflow-hidden bg-brand-light ' + className : 'h-2 w-full overflow-hidden bg-brand-light'} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin="0" aria-valuemax="100">
+      <div className={'h-full transition-all ' + adminColorClasses(color, 'solid')} ref={barRef} />
     </div>
   );
 }
@@ -323,10 +328,17 @@ function chartOptions(config) {
   });
 }
 
-function showChartError(element, id, message, error) {
+function showChartError(element, id, message, error, isCompact) {
   console.error('Chart #' + id + ': ' + message, error || '');
 
-  element.classList.add('flex', 'items-center', 'justify-center', 'p-4', 'border', 'border-slate-200', 'rounded-lg', 'text-sm', 'text-slate-500');
+  // small charts (sparklines) get a short message that fits inside the card
+  if (isCompact) {
+    element.classList.add('flex', 'items-center', 'justify-center', 'text-[10px]', 'leading-tight', 'text-center', 'opacity-60');
+    element.textContent = 'Chart unavailable';
+    return;
+  }
+
+  element.classList.add('flex', 'items-center', 'justify-center', 'p-4', 'border', 'border-brand/10', 'text-sm', 'text-brand-muted');
   element.textContent = 'This chart could not be loaded.';
 }
 
@@ -335,30 +347,42 @@ function Chart({ id, options, label, className }) {
 
   useEffect(() => {
     const element = ref.current;
+    const isCompact = Boolean(options.chart && options.chart.height < 80);
 
-    if (typeof window === 'undefined' || !window.ApexCharts) {
-      showChartError(element, id, 'ApexCharts is not loaded');
-      return undefined;
-    }
+    let chart = null;
+    let isCancelled = false;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const runtimeOptions = merge(options, {
-      chart: {
-        fontFamily: getComputedStyle(document.body).fontFamily,
-        animations: { enabled: !reducedMotion }
+    // load ApexCharts only in the browser, when a chart is mounted
+    import('apexcharts')
+      .then(({ default: ApexCharts }) => {
+        if (isCancelled) {
+          return;
+        }
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const runtimeOptions = merge(options, {
+          chart: {
+            fontFamily: getComputedStyle(document.body).fontFamily,
+            animations: { enabled: !reducedMotion }
+          }
+        });
+
+        try {
+          chart = new ApexCharts(element, runtimeOptions);
+          chart.render().catch((error) => showChartError(element, id, 'chart could not be rendered', error, isCompact));
+        } catch (error) {
+          showChartError(element, id, 'chart could not be rendered', error, isCompact);
+        }
+      })
+      .catch((error) => showChartError(element, id, 'ApexCharts could not be loaded', error, isCompact));
+
+    return () => {
+      isCancelled = true;
+
+      if (chart) {
+        chart.destroy();
       }
-    });
-    let chart;
-
-    try {
-      chart = new window.ApexCharts(element, runtimeOptions);
-      chart.render().catch((error) => showChartError(element, id, 'chart could not be rendered', error));
-    } catch (error) {
-      showChartError(element, id, 'chart could not be rendered', error);
-      return undefined;
-    }
-
-    return () => chart.destroy();
+    };
   }, [id, options]);
 
   return <div id={id} className={'dash-chart ' + (className || '')} role="img" aria-label={label} ref={ref} />;
@@ -366,27 +390,27 @@ function Chart({ id, options, label, className }) {
 
 function Sidebar({ activeNav }) {
   return (
-    <aside className="dashboard-sidebar fixed inset-y-0 left-0 z-40 h-screen min-[992px]:sticky min-[992px]:top-0 self-start shrink-0" tabIndex={-1} id="dashboardSidebar" aria-labelledby="dashboardSidebarLabel" data-bs-theme="dark">
+    <aside className="dashboard-sidebar border-e border-brand/10 bg-white text-brand fixed inset-y-0 left-0 z-40 h-screen min-[992px]:sticky min-[992px]:top-0 self-start shrink-0" tabIndex={-1} id="dashboardSidebar" aria-labelledby="dashboardSidebarLabel" data-bs-theme="dark">
       <div className="dashboard-sidebar-inner flex flex-col h-full overflow-y-auto">
         <div className="flex items-center justify-between px-6 pt-6 pb-4">
-          <a href="/admin/dashboard" className="text-lg font-semibold no-underline inline-flex items-center gap-2 text-white m-0 p-0" id="dashboardSidebarLabel">
-            <span className="dashboard-brand-mark inline-flex items-center justify-center rounded-lg" aria-hidden="true">N</span>
-            <span>Northwind<span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-warning bg-white/10 text-warning uppercase align-middle ms-2">Admin</span></span>
+          <a href="/admin/dashboard" className="font-display text-xl tracking-tight no-underline inline-flex items-center gap-3 text-brand m-0 p-0" id="dashboardSidebarLabel">
+            <span className="inline-flex h-9 w-9 items-center justify-center bg-brand font-display text-lg text-white" aria-hidden="true">N</span>
+            <span>Northwind<span className="inline-flex items-center px-2 py-0.5 font-body text-[10px] font-semibold tracking-[0.18em] uppercase align-middle ms-2 bg-brand-light text-brand">Admin</span></span>
           </a>
-          <button type="button" className="inline-flex items-center justify-center rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 after:content-['×'] after:text-xl after:leading-none min-[992px]:hidden" onClick={() => setAdminSidebarOpen(false)} aria-label="Close menu" />
+          <button type="button" className="inline-flex items-center justify-center p-2 text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand after:content-['×'] after:text-xl after:leading-none min-[992px]:hidden" onClick={() => setAdminSidebarOpen(false)} aria-label="Close menu" />
         </div>
 
         <nav className="grow px-4 pb-4" aria-label="Dashboard">
           {NAV_GROUPS.map((group, groupIndex) => (
             <React.Fragment key={group.title}>
-              <p className="text-sm font-semibold uppercase text-white/50 mx-4 mt-4 mb-2" id={'navGroup' + (groupIndex + 1)}>{group.title}</p>
+              <p className="text-xs font-medium text-brand-muted mx-3 mt-4 mb-2" id={'navGroup' + (groupIndex + 1)}>{group.title}</p>
               <ul className="flex gap-1 flex-col mb-4" aria-labelledby={'navGroup' + (groupIndex + 1)}>
                 {group.items.map((item) => (
                   <li className="list-none" key={item.key}>
-                    <a href={item.url} className={'flex items-center rounded-lg px-3 py-2 text-sm transition-colors flex items-center gap-4 rounded-lg py-2 px-4 mb-1 ' + (item.key === activeNav ? 'bg-white/10 text-white' : 'text-white/75 hover:text-white')} aria-current={item.key === activeNav ? 'page' : undefined}>
+                    <a href={item.url} className={'flex items-center gap-3 px-3 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ' + (item.key === activeNav ? 'bg-brand-light/70 font-medium text-brand shadow-[inset_2px_0_0_var(--color-brand)]' : 'text-brand-muted hover:bg-brand-background hover:text-brand')} aria-current={item.key === activeNav ? 'page' : undefined}>
                       <Icon name={item.icon} size={18} />
                       <span className="grow">{item.label}</span>
-                      {item.badge && <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-accent text-white">{item.badge}</span>}
+                      {item.badge && <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium tabular-nums bg-brand text-white">{item.badge}</span>}
                     </a>
                   </li>
                 ))}
@@ -396,19 +420,19 @@ function Sidebar({ activeNav }) {
         </nav>
 
         <div className="px-4 pb-6">
-          <div className="dashboard-sidebar-promo text-white rounded-xl p-4 mb-4">
-            <p className="font-semibold mb-1">Monthly goal</p>
-            <p className="text-sm mb-2">$48.2k of $60k revenue reached</p>
-            <ProgressBar value={80} color="warning" label="Monthly revenue goal" className="bg-white/25" />
+          <div className="border border-brand/10 bg-brand-background p-4 mb-4">
+            <p className="font-display text-lg mb-1">Monthly goal</p>
+            <p className="text-xs text-brand-muted mb-3">$48.2k of $60k revenue reached</p>
+            <ProgressBar value={80} color="warning" label="Monthly revenue goal" className="bg-brand-light" />
           </div>
 
-          <div className="flex items-center gap-2 px-2">
+          <div className="flex items-center gap-2 border-t border-brand/10 px-2 pt-4">
             <Avatar name={ADMIN_NAME} color="primary" />
             <div className="min-w-0 grow">
-              <p className="text-sm font-semibold text-white truncate mb-0">{ADMIN_NAME}</p>
-              <p className="text-sm text-white/50 truncate mb-0">{ADMIN_ROLE}</p>
+              <p className="text-sm font-medium text-brand truncate mb-0">{ADMIN_NAME}</p>
+              <p className="text-xs text-brand-muted truncate mb-0">{ADMIN_ROLE}</p>
             </div>
-            <a href="/admin/login" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs text-slate-100 text-white/50 hover:text-white p-1" aria-label="Log out"><Icon name="logout" size={18} /></a>
+            <a href="/admin/login" className="inline-flex items-center justify-center p-1 text-brand-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" aria-label="Log out"><Icon name="logout" size={18} /></a>
           </div>
         </div>
       </div>
@@ -418,77 +442,77 @@ function Sidebar({ activeNav }) {
 
 function Topbar() {
   return (
-    <header className="dashboard-topbar sticky top-0 border-b border-slate-200 px-4 min-[768px]:px-6 min-[1200px]:px-12 py-4">
+    <header className="sticky top-0 z-20 border-b border-brand/10 bg-white/90 backdrop-blur px-4 min-[768px]:px-6 min-[1200px]:px-12 py-3">
       <div className="flex items-center gap-2 min-[768px]:gap-4">
-        <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 border-0 rounded-full inline-flex items-center justify-center p-2 min-[992px]:hidden" onClick={() => setAdminSidebarOpen(true)} aria-label="Open menu">
+        <button type="button" className="inline-flex items-center justify-center p-2 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[992px]:hidden" onClick={() => setAdminSidebarOpen(true)} aria-label="Open menu">
           <Icon name="menu" size={20} />
         </button>
 
-        <form className="hidden min-[768px]:block col-span-12 min-[768px]:col-span-6 col-span-12 min-[1200px]:col-span-4" role="search" action="/admin/orders">
+        <form className="hidden min-[768px]:block w-full max-w-md" role="search" action="/admin/orders">
           <label htmlFor="dashboardSearch" className="sr-only">Search orders, products, customers</label>
-          <div className="flex">
-            <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500 bg-white text-slate-500 rounded-s-full"><Icon name="search" size={16} /></span>
-            <input type="search" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 border-s-0 rounded-e-full" id="dashboardSearch" name="q" placeholder="Search orders, products, customers..." />
+          <div className="relative">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"><Icon name="search" size={16} /></span>
+            <input type="search" className="h-10 w-full border border-brand/10 bg-brand-background/70 pl-10 pr-3 text-sm text-brand outline-none transition-colors placeholder:text-brand-muted/70 focus:border-brand focus:bg-white" id="dashboardSearch" name="q" placeholder="Search orders, products, customers..." />
           </div>
         </form>
 
         <div className="flex items-center gap-1 min-[768px]:gap-2 ms-auto">
-          <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-slate-500 me-2">
+          <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-brand-muted me-2">
             <Icon name="calendar" size={16} /> Mon, Nov 23, 2026
           </span>
 
           <div className="group relative">
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 px-3 py-1.5 text-xs inline-flex items-center gap-1" data-bs-toggle="dropdown" aria-expanded="false">
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 bg-brand px-4 text-xs font-medium tracking-[0.12em] uppercase text-white transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" aria-expanded="false">
               <Icon name="plus" size={16} /> <span className="hidden min-[576px]:inline">Create</span>
             </button>
-            <ul className="absolute right-0 top-full z-50 hidden min-w-48 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg group-hover:block focus-within:block right-0 shadow-md border-0">
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/product-edit"><Icon name="package" size={16} /> New product</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/categories"><Icon name="layers" size={16} /> New category</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/marketing"><Icon name="tag" size={16} /> New coupon</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/team"><Icon name="user-plus" size={16} /> Invite member</a></li>
+            <ul className="absolute right-0 top-full z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/product-edit"><Icon name="package" size={16} /> New product</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/categories"><Icon name="layers" size={16} /> New category</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/marketing"><Icon name="tag" size={16} /> New coupon</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/team"><Icon name="user-plus" size={16} /> Invite member</a></li>
             </ul>
           </div>
 
           <div className="group relative">
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 border-0 rounded-full inline-flex items-center justify-center p-2 relative" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications, 4 unread">
+            <button type="button" className="relative inline-flex items-center justify-center p-2 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications, 4 unread">
               <Icon name="bell" size={20} />
-              <span className="dashboard-dot absolute top-0 right-0 mt-2 me-2 p-1 bg-accent border border-slate-200 border-2 border-slate-200 rounded-full" aria-hidden="true" />
+              <span className="dashboard-dot absolute top-0 right-0 mt-2 me-2 rounded-full border-2 border-white bg-accent" aria-hidden="true" />
             </button>
-            <div className="absolute right-0 top-full z-50 hidden min-w-48 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg group-hover:block focus-within:block right-0 shadow-md border-0 p-0 dashboard-notifications">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200">
-                <p className="font-semibold mb-0">Notifications</p>
-                <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-accent/10 text-accent">4 new</span>
+            <div className="absolute right-0 top-full z-50 hidden border border-brand/10 bg-white text-brand shadow-sm group-hover:block focus-within:block dashboard-notifications">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-brand/10">
+                <p className="font-display text-lg mb-0">Notifications</p>
+                <span className="inline-flex items-center px-2 py-1 text-xs font-medium bg-accent/10 text-accent">4 new</span>
               </div>
               <ul className="list-none p-0 mb-0">
                 {NOTIFICATIONS.map((item) => (
                   <li key={item.title}>
-                    <a href="#" className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex gap-4 py-2 whitespace-normal">
-                      <span className={'inline-flex shrink-0 rounded-lg p-2 ' + adminColorClasses(item.color)}><Icon name={item.icon} size={16} /></span>
+                    <a href="#" className="flex w-full gap-4 px-4 py-3 text-sm text-brand whitespace-normal transition-colors hover:bg-brand-light/60">
+                      <span className={'inline-flex shrink-0 p-2 ' + adminColorClasses(item.color)}><Icon name={item.icon} size={16} /></span>
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold">{item.title}</span>
-                        <span className="block text-sm text-slate-500">{item.meta}</span>
-                        <span className="block text-sm text-slate-400">{item.time}</span>
+                        <span className="block text-sm font-medium">{item.title}</span>
+                        <span className="block text-xs text-brand-muted">{item.meta}</span>
+                        <span className="block text-xs text-brand-muted/70">{item.time}</span>
                       </span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <a href="#" className="block text-center text-sm font-semibold border-t border-slate-200 py-2 no-underline">View all notifications</a>
+              <a href="#" className="block text-center text-xs font-medium tracking-[0.12em] uppercase text-brand border-t border-brand/10 py-3 no-underline transition-colors hover:bg-brand-light/60">View all notifications</a>
             </div>
           </div>
 
           <div className="group relative">
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 border-0 rounded-full inline-flex items-center justify-center p-2 gap-2 px-1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+            <button type="button" className="inline-flex items-center justify-center gap-2 p-1 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
               <Avatar name={ADMIN_NAME} color="primary" />
-              <span className="hidden min-[1200px]:inline text-sm font-semibold">{ADMIN_NAME}</span>
+              <span className="hidden min-[1200px]:inline text-sm font-medium">{ADMIN_NAME}</span>
               <span className="hidden min-[1200px]:inline"><Icon name="chevron-down" size={16} /></span>
             </button>
-            <ul className="absolute right-0 top-full z-50 hidden min-w-48 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg group-hover:block focus-within:block right-0 shadow-md border-0">
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/settings"><Icon name="user" size={16} /> My profile</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/settings"><Icon name="settings" size={16} /> Settings</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/"><Icon name="external-link" size={16} /> View storefront</a></li>
-              <li><hr className="my-1 border-t border-slate-200" /></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2 text-danger" href="/admin/login"><Icon name="logout" size={16} /> Log out</a></li>
+            <ul className="absolute right-0 top-full z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/settings"><Icon name="user" size={16} /> My profile</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/settings"><Icon name="settings" size={16} /> Settings</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/"><Icon name="external-link" size={16} /> View storefront</a></li>
+              <li><hr className="my-1 border-t border-brand/10" /></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/5" href="/admin/login"><Icon name="logout" size={16} /> Log out</a></li>
             </ul>
           </div>
         </div>
@@ -499,12 +523,12 @@ function Topbar() {
 
 function Footer() {
   return (
-    <footer className="border-t border-slate-200 px-4 min-[1200px]:px-12 py-4 flex flex-wrap justify-between gap-2 text-sm text-slate-500">
+    <footer className="border-t border-brand/10 px-4 min-[1200px]:px-12 py-4 flex flex-wrap justify-between gap-2 text-xs text-brand-muted">
       <p className="mb-0">© 2026 Northwind Admin. All rights reserved.</p>
       <ul className="flex list-none flex-wrap p-0 mb-0">
-        <li className="inline-block mr-2"><a href="/" className="text-slate-600 hover:text-slate-900 no-underline">Storefront</a></li>
-        <li className="inline-block mr-2"><a href="/terms" className="text-slate-600 hover:text-slate-900 no-underline">Terms</a></li>
-        <li className="inline-block mr-2"><a href="/privacy-policy" className="text-slate-600 hover:text-slate-900 no-underline">Privacy</a></li>
+        <li className="inline-block mr-2"><a href="/" className="text-brand-muted transition-colors hover:text-brand no-underline">Storefront</a></li>
+        <li className="inline-block mr-2"><a href="/terms" className="text-brand-muted transition-colors hover:text-brand no-underline">Terms</a></li>
+        <li className="inline-block mr-2"><a href="/privacy-policy" className="text-brand-muted transition-colors hover:text-brand no-underline">Privacy</a></li>
       </ul>
     </footer>
   );
@@ -520,7 +544,7 @@ function CategoriesHeader() {
         { label: 'Categories' }
       ]}
     >
-      <a href="#categoryForm" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 inline-flex items-center gap-2"><Icon name="plus" size={16} /> New category</a>
+      <a href="#categoryForm" className="tracking-[0.12em] uppercase text-xs inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border-brand bg-brand px-4 py-2.5 text-white hover:bg-brand/90 inline-flex items-center gap-2"><Icon name="plus" size={16} /> New category</a>
     </PageHeading>
   );
 }
@@ -540,14 +564,14 @@ function CategoryGrid() {
       <div className="grid grid-cols-12 gap-6">
         {CATEGORY_LIST.map((category, index) => (
           <div className="col-span-12 min-[768px]:col-span-6" key={category.name}>
-            <article className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm dash-card-hover h-full">
-              <div className="p-4">
+            <article className="min-w-0 border border-brand/10 bg-white text-brand transition-colors hover:border-brand/30 h-full">
+              <div className="p-6">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div className="flex items-center gap-4">
-                    <span className={'inline-flex shrink-0 rounded-lg p-2 ' + adminColorClasses(category.color)}><Icon name={category.icon} size={20} /></span>
+                    <span className={'inline-flex shrink-0 p-2 ' + adminColorClasses(category.color)}><Icon name={category.icon} size={20} /></span>
                     <div>
                       <h3 className="text-sm font-semibold mb-0">{category.name}</h3>
-                      <p className="text-sm text-slate-500 mb-0">{category.products} products</p>
+                      <p className="text-sm text-brand-muted mb-0">{category.products} products</p>
                     </div>
                   </div>
                   <StatusBadge status={category.status} />
@@ -555,17 +579,17 @@ function CategoryGrid() {
 
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-sm text-slate-500 mb-0">Revenue this month</p>
-                    <p className="text-base font-semibold mb-0">{category.revenue} <span className="text-sm font-semibold text-success">{category.growth}</span></p>
+                    <p className="text-sm text-brand-muted mb-1">Revenue this month</p>
+                    <p className="font-display text-2xl mb-0">{category.revenue} <span className="text-sm font-semibold text-success">{category.growth}</span></p>
                   </div>
-                  <div className="dash-sparkline shrink-0">
-                    <Chart id={'categoryTrend' + (index + 1)} options={trendOptions[index]} label={category.name + ' weekly trend'} />
+                  <div className="dash-sparkline shrink-0 overflow-hidden">
+                    <Chart id={'categoryTrend' + (index + 1)} options={trendOptions[index]} label={category.name + ' weekly trend'} className="min-h-0 h-full" />
                   </div>
                 </div>
               </div>
-              <div className="border-t border-slate-200 px-4 py-3 bg-transparent py-4 flex gap-2">
-                <a href="/admin/products" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-300 text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-300 grow">View products</a>
-                <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-300 text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-300" aria-label={'Edit ' + category.name}><Icon name="edit" size={14} /></button>
+              <div className="border-t border-brand/10 px-4 py-3 bg-transparent py-4 flex gap-2">
+                <a href="/admin/products" className="tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-xs border border-brand/15 bg-white text-brand hover:bg-brand-light/60 grow">View products</a>
+                <button type="button" className="tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 w-10 shrink-0 text-xs border border-brand/15 bg-white text-brand hover:bg-brand-light/60" aria-label={'Edit ' + category.name}><Icon name="edit" size={14} /></button>
               </div>
             </article>
           </div>
@@ -577,32 +601,35 @@ function CategoryGrid() {
 
 function CategoryForm() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm dash-sticky" aria-labelledby="categoryFormTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand dash-sticky" aria-labelledby="categoryFormTitle">
       <PanelHeader title="Add category" subtitle="Create a new group for your products" id="categoryFormTitle" />
 
-      <form className="p-4" id="categoryForm" action="/admin/categories" method="post">
+      <form className="p-6" id="categoryForm" action="/admin/categories" method="post">
         <div className="mb-4">
-          <label htmlFor="categoryName" className="mb-1.5 block text-sm font-medium text-slate-700">Name</label>
-          <input type="text" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="categoryName" name="name" placeholder="e.g. Pet accessories" required />
+          <label htmlFor="categoryName" className="mb-1.5 block text-sm font-medium text-brand">Name</label>
+          <input type="text" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="categoryName" name="name" placeholder="e.g. Pet accessories" required />
         </div>
         <div className="mb-4">
-          <label htmlFor="categoryParent" className="mb-1.5 block text-sm font-medium text-slate-700">Parent category</label>
-          <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="categoryParent" name="parent">
-            <option value="">None (top level)</option>
-            <option value="apparel">Apparel</option>
-            <option value="home">Home</option>
-            <option value="accessories">Accessories</option>
-          </select>
+          <label htmlFor="categoryParent" className="mb-1.5 block text-sm font-medium text-brand">Parent category</label>
+          <div className="relative">
+            <select className="w-full appearance-none border border-brand/15 bg-white py-2 pl-3 pr-10 text-brand outline-none transition-colors focus:border-brand" id="categoryParent" name="parent">
+              <option value="">None (top level)</option>
+              <option value="apparel">Apparel</option>
+              <option value="home">Home</option>
+              <option value="accessories">Accessories</option>
+            </select>
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted"><Icon name="chevron-down" size={16} /></span>
+          </div>
         </div>
         <div className="mb-4">
-          <label htmlFor="categoryDescription" className="mb-1.5 block text-sm font-medium text-slate-700">Description</label>
-          <textarea className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="categoryDescription" name="description" rows={3} />
+          <label htmlFor="categoryDescription" className="mb-1.5 block text-sm font-medium text-brand">Description</label>
+          <textarea className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="categoryDescription" name="description" rows={3} />
         </div>
         <div className="flex items-center gap-2 flex items-center mb-6">
-          <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" role="switch" id="categoryVisible" name="visible" defaultChecked />
-          <label className="text-sm text-slate-700" htmlFor="categoryVisible">Show in store menu</label>
+          <input className="h-4 w-4 accent-brand" type="checkbox" role="switch" id="categoryVisible" name="visible" defaultChecked />
+          <label className="text-sm text-brand" htmlFor="categoryVisible">Show in store menu</label>
         </div>
-        <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 w-full">Create category</button>
+        <button type="submit" className="tracking-[0.12em] uppercase text-xs inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border-brand bg-brand px-4 py-3 text-white hover:bg-brand/90 w-full">Create category</button>
       </form>
     </section>
   );
@@ -615,7 +642,7 @@ export default function AdminCategories() {
 
   return (
     <>
-      <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 absolute top-0 left-0 m-2 inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 px-3 py-1.5 text-xs z-30" href="#dashboard-content">Skip to content</a>
+      <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 absolute top-0 left-0 m-2 inline-flex items-center bg-brand px-4 py-2 text-xs font-medium text-white z-30" href="#dashboard-content">Skip to content</a>
 
       <div className="flex min-h-screen overflow-x-clip" data-dashboard="">
         <Sidebar activeNav="categories" />
@@ -623,7 +650,7 @@ export default function AdminCategories() {
         <div className="flex flex-col grow min-w-0">
           <Topbar />
 
-          <main id="dashboard-content" className="grow px-4 py-6 min-[768px]:px-6 min-[1200px]:px-12">
+          <main id="dashboard-content" className="grow w-full max-w-[1600px] mx-auto text-brand px-4 py-6 min-[768px]:px-6 min-[1200px]:px-12 min-[1200px]:py-8">
             <CategoriesHeader />
 
             <div className="grid grid-cols-12 gap-6">

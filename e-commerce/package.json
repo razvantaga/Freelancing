@@ -28,6 +28,7 @@
     "@types/react": "^19.0.3",
     "@types/react-dom": "^19.0.2",
     "@vitejs/plugin-react": "^4.6.0",
+    "apexcharts": "^8.10.0",
     "concurrently": "^9.0.1",
     "globals": "^15.14.0",
     "laravel-vite-plugin": "^2.0",

@@ -55,6 +55,14 @@ const MEDIA_LABELS = ['Front (canvas)', 'Back', 'Detail', 'Lifestyle'];
 const FONTS = ['Inter', 'Bricolage Grotesque', 'Georgia', 'Courier New'];
 
 const TEXT_COLOR_OPTIONS = ['Ink', 'White', 'Violet', 'Coral', 'Yellow', 'Mint'];
+const TEXT_COLOR_SWATCHES = {
+  Ink: 'bg-[#2b2b2b]',
+  White: 'bg-white',
+  Violet: 'bg-[#7c5cbf]',
+  Coral: 'bg-[#ef7b6a]',
+  Yellow: 'bg-[#f2c94c]',
+  Mint: 'bg-[#8fd3b6]',
+};
 
 const PRINT_AREA_FIELDS = [
   { key: 'left', label: 'Left', value: 30 },
@@ -197,7 +205,7 @@ function barOptions(config) {
 
 function showChartError(element, id, message, error) {
   console.error('Chart #' + id + ': ' + message, error || '');
-  element.classList.add('flex', 'items-center', 'justify-center', 'p-4', 'border', 'border-slate-200', 'rounded-lg', 'text-sm', 'text-slate-500');
+  element.classList.add('flex', 'items-center', 'justify-center', 'p-4', 'border', 'border-brand/10', 'text-sm', 'text-brand-muted');
   element.textContent = 'This chart could not be loaded.';
 }
 
@@ -222,29 +230,29 @@ function Avatar({ name, color = 'primary', size = '' }) {
 
 function ImagePlaceholder({ label, ratio = '1x1', className = '' }) {
   return (
-    <div className={adminAspectClass(ratio) + ' bg-slate-100 rounded-lg overflow-hidden ' + className}>
-      <div className="flex items-center justify-center text-slate-400 text-sm text-center p-2" role="img" aria-label={label}>{label}</div>
+    <div className={adminAspectClass(ratio) + ' bg-brand-light/60 overflow-hidden ' + className}>
+      <div className="flex h-full items-center justify-center text-brand-muted/70 text-sm text-center px-10 py-2" role="img" aria-label={label}>{label}</div>
     </div>
   );
 }
 
 function PageHeading({ title, subtitle, crumbs = [], children }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-sm text-sm mb-1">
+            <ol className="flex flex-wrap items-center gap-2 text-xs mb-2">
               {crumbs.map((crumb) => (crumb.url ? (
-                <li className="text-slate-500" key={crumb.label}><a href={crumb.url} className="text-slate-600 hover:text-slate-900 no-underline">{crumb.label}</a></li>
+                <li className="text-brand-muted after:ms-2 after:text-brand-muted/60 after:content-['/']" key={crumb.label}><a href={crumb.url} className="text-brand-muted transition-colors hover:text-brand no-underline">{crumb.label}</a></li>
               ) : (
-                <li className="text-slate-900 font-medium" aria-current="page" key={crumb.label}>{crumb.label}</li>
+                <li className="text-brand font-medium" aria-current="page" key={crumb.label}>{crumb.label}</li>
               )))}
             </ol>
           </nav>
         )}
-        <h1 className="text-xl font-semibold mb-1">{title}</h1>
-        {subtitle && <p className="text-slate-500 mb-0">{subtitle}</p>}
+        <h1 className="font-display text-3xl leading-tight tracking-tight text-brand mb-1 min-[768px]:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-brand-muted mb-0">{subtitle}</p>}
       </div>
       {children && (
         <div className="flex flex-wrap gap-2">{children}</div>
@@ -255,10 +263,10 @@ function PageHeading({ title, subtitle, crumbs = [], children }) {
 
 function PanelHeader({ title, subtitle, id, children }) {
   return (
-    <div className="border-b border-slate-200 px-4 py-3 bg-transparent py-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="border-b border-brand/10 px-6 py-5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 className="text-sm font-semibold mb-0" id={id || undefined}>{title}</h2>
-        {subtitle && <p className="text-sm text-slate-500 mb-0">{subtitle}</p>}
+        <h2 className="font-display text-xl leading-tight text-brand mb-0" id={id || undefined}>{title}</h2>
+        {subtitle && <p className="mt-1 text-sm text-brand-muted mb-0">{subtitle}</p>}
       </div>
       {children && (
         <div className="flex flex-wrap items-center gap-2">{children}</div>
@@ -282,8 +290,8 @@ function ProgressBar({ value, color = 'primary', label = 'Progress', className =
   }, [value]);
 
   return (
-    <div className={'h-2 w-full overflow-hidden rounded-full bg-slate-200 ' + className} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin="0" aria-valuemax="100">
-      <div className={'h-full rounded-full transition-all rounded-full ' + adminColorClasses(color, 'solid')} ref={barRef} />
+    <div className={'h-2 w-full overflow-hidden bg-brand-light ' + className} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin="0" aria-valuemax="100">
+      <div className={'h-full transition-all ' + adminColorClasses(color, 'solid')} ref={barRef} />
     </div>
   );
 }
@@ -298,24 +306,31 @@ function Chart({ id, options, label, className }) {
       return undefined;
     }
 
-    if (typeof window === 'undefined' || !window.ApexCharts) {
-      showChartError(element, id, 'ApexCharts is not loaded');
-      return undefined;
-    }
-
-    // reserve the final height so the page does not jump when the chart is drawn
-    element.style.minHeight = ((options.chart && options.chart.height) || 300) + 'px';
-
     let chart = null;
+    let isCancelled = false;
 
-    try {
-      chart = new window.ApexCharts(element, options);
-      chart.render().catch((error) => showChartError(element, id, 'chart could not be rendered', error));
-    } catch (error) {
-      showChartError(element, id, 'chart could not be rendered', error);
-    }
+    // load ApexCharts only in the browser, when a chart is mounted
+    import('apexcharts')
+      .then(({ default: ApexCharts }) => {
+        if (isCancelled) {
+          return;
+        }
+
+        // reserve the final height so the page does not jump when the chart is drawn
+        element.style.minHeight = ((options.chart && options.chart.height) || 300) + 'px';
+
+        try {
+          chart = new ApexCharts(element, options);
+          chart.render().catch((error) => showChartError(element, id, 'chart could not be rendered', error));
+        } catch (error) {
+          showChartError(element, id, 'chart could not be rendered', error);
+        }
+      })
+      .catch((error) => showChartError(element, id, 'ApexCharts could not be loaded', error));
 
     return () => {
+      isCancelled = true;
+
       if (chart) {
         chart.destroy();
       }
@@ -329,30 +344,30 @@ function Chart({ id, options, label, className }) {
 
 function Sidebar({ activeNav }) {
   return (
-    <aside className="dashboard-sidebar fixed inset-y-0 left-0 z-40 h-screen min-[992px]:sticky min-[992px]:top-0 self-start shrink-0" tabIndex="-1" id="dashboardSidebar" aria-labelledby="dashboardSidebarLabel" data-bs-theme="dark">
+    <aside className="dashboard-sidebar border-e border-brand/10 bg-white text-brand fixed inset-y-0 left-0 z-40 h-screen min-[992px]:sticky min-[992px]:top-0 self-start shrink-0" tabIndex="-1" id="dashboardSidebar" aria-labelledby="dashboardSidebarLabel" data-bs-theme="dark">
       <div className="dashboard-sidebar-inner flex flex-col h-full overflow-y-auto">
         <div className="flex items-center justify-between px-6 pt-6 pb-4">
-          <a href="/admin/dashboard" className="text-lg font-semibold no-underline inline-flex items-center gap-2 text-white m-0 p-0" id="dashboardSidebarLabel">
-            <span className="dashboard-brand-mark inline-flex items-center justify-center rounded-lg" aria-hidden="true">N</span>
-            <span>Northwind<span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-warning bg-white/10 text-warning uppercase align-middle ms-2">Admin</span></span>
+          <a href="/admin/dashboard" className="font-display text-xl tracking-tight no-underline inline-flex items-center gap-3 text-brand m-0 p-0" id="dashboardSidebarLabel">
+            <span className="inline-flex h-9 w-9 items-center justify-center bg-brand font-display text-lg text-white" aria-hidden="true">N</span>
+            <span>Northwind<span className="inline-flex items-center px-2 py-0.5 font-body text-[10px] font-semibold tracking-[0.18em] uppercase align-middle ms-2 bg-brand-light text-brand">Admin</span></span>
           </a>
-          <button type="button" className="inline-flex items-center justify-center rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 after:content-['×'] after:text-xl after:leading-none min-[992px]:hidden" onClick={() => setAdminSidebarOpen(false)} aria-label="Close menu" />
+          <button type="button" className="inline-flex items-center justify-center p-2 text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand after:content-['×'] after:text-xl after:leading-none min-[992px]:hidden" onClick={() => setAdminSidebarOpen(false)} aria-label="Close menu" />
         </div>
 
         <nav className="grow px-4 pb-4" aria-label="Dashboard">
           {NAV_GROUPS.map((group, groupIndex) => (
             <React.Fragment key={group.title}>
-              <p className="text-sm font-semibold uppercase text-white/50 mx-4 mt-4 mb-2" id={'navGroup' + (groupIndex + 1)}>{group.title}</p>
+              <p className="text-xs font-medium text-brand-muted mx-3 mt-4 mb-2" id={'navGroup' + (groupIndex + 1)}>{group.title}</p>
               <ul className="flex gap-1 flex-col mb-4" aria-labelledby={'navGroup' + (groupIndex + 1)}>
                 {group.items.map((item) => {
                   const isActive = item.key === activeNav;
 
                   return (
                     <li className="list-none" key={item.key}>
-                      <a href={item.url} className={'flex items-center rounded-lg px-3 py-2 text-sm transition-colors flex items-center gap-4 rounded-lg py-2 px-4 mb-1 ' + (isActive ? 'bg-white/10 text-white' : 'text-white/75 hover:text-white')} aria-current={isActive ? 'page' : undefined}>
+                      <a href={item.url} className={'flex items-center gap-3 px-3 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ' + (isActive ? 'bg-brand-light/70 font-medium text-brand shadow-[inset_2px_0_0_var(--color-brand)]' : 'text-brand-muted hover:bg-brand-background hover:text-brand')} aria-current={isActive ? 'page' : undefined}>
                         <Icon name={item.icon} size={18} />
                         <span className="grow">{item.label}</span>
-                        {item.badge && <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-accent text-white">{item.badge}</span>}
+                        {item.badge && <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium tabular-nums bg-brand text-white">{item.badge}</span>}
                       </a>
                     </li>
                   );
@@ -363,19 +378,19 @@ function Sidebar({ activeNav }) {
         </nav>
 
         <div className="px-4 pb-6">
-          <div className="dashboard-sidebar-promo text-white rounded-xl p-4 mb-4">
-            <p className="font-semibold mb-1">Monthly goal</p>
-            <p className="text-sm mb-2">$48.2k of $60k revenue reached</p>
-            <ProgressBar value={80} color="warning" label="Monthly revenue goal" className="bg-white/25" />
+          <div className="border border-brand/10 bg-brand-background p-4 mb-4">
+            <p className="font-display text-lg mb-1">Monthly goal</p>
+            <p className="text-xs text-brand-muted mb-3">$48.2k of $60k revenue reached</p>
+            <ProgressBar value={80} color="warning" label="Monthly revenue goal" className="bg-brand-light" />
           </div>
 
-          <div className="flex items-center gap-2 px-2">
+          <div className="flex items-center gap-2 border-t border-brand/10 px-2 pt-4">
             <Avatar name={ADMIN_NAME} color="primary" />
             <div className="min-w-0 grow">
-              <p className="text-sm font-semibold text-white truncate mb-0">{ADMIN_NAME}</p>
-              <p className="text-sm text-white/50 truncate mb-0">{ADMIN_ROLE}</p>
+              <p className="text-sm font-medium text-brand truncate mb-0">{ADMIN_NAME}</p>
+              <p className="text-xs text-brand-muted truncate mb-0">{ADMIN_ROLE}</p>
             </div>
-            <a href="/admin/login" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs text-slate-100 text-white/50 hover:text-white p-1" aria-label="Log out"><Icon name="logout" size={18} /></a>
+            <a href="/admin/login" className="inline-flex items-center justify-center p-1 text-brand-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" aria-label="Log out"><Icon name="logout" size={18} /></a>
           </div>
         </div>
       </div>
@@ -385,77 +400,77 @@ function Sidebar({ activeNav }) {
 
 function Topbar() {
   return (
-    <header className="dashboard-topbar sticky top-0 border-b border-slate-200 px-4 min-[768px]:px-6 min-[1200px]:px-12 py-4">
+    <header className="sticky top-0 z-20 border-b border-brand/10 bg-white/90 backdrop-blur px-4 min-[768px]:px-6 min-[1200px]:px-12 py-3">
       <div className="flex items-center gap-2 min-[768px]:gap-4">
-        <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 border-0 rounded-full inline-flex items-center justify-center p-2 min-[992px]:hidden" onClick={() => setAdminSidebarOpen(true)} aria-label="Open menu">
+        <button type="button" className="inline-flex items-center justify-center p-2 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[992px]:hidden" onClick={() => setAdminSidebarOpen(true)} aria-label="Open menu">
           <Icon name="menu" size={20} />
         </button>
 
-        <form className="hidden min-[768px]:block col-span-12 min-[768px]:col-span-6 col-span-12 min-[1200px]:col-span-4" role="search" action="/admin/orders">
+        <form className="hidden min-[768px]:block w-full max-w-md" role="search" action="/admin/orders">
           <label htmlFor="dashboardSearch" className="sr-only">Search orders, products, customers</label>
-          <div className="flex">
-            <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500 bg-white text-slate-500 rounded-s-full"><Icon name="search" size={16} /></span>
-            <input type="search" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 border-s-0 rounded-e-full" id="dashboardSearch" name="q" placeholder="Search orders, products, customers..." />
+          <div className="relative">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"><Icon name="search" size={16} /></span>
+            <input type="search" className="h-10 w-full border border-brand/10 bg-brand-background/70 pl-10 pr-3 text-sm text-brand outline-none transition-colors placeholder:text-brand-muted/70 focus:border-brand focus:bg-white" id="dashboardSearch" name="q" placeholder="Search orders, products, customers..." />
           </div>
         </form>
 
         <div className="flex items-center gap-1 min-[768px]:gap-2 ms-auto">
-          <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-slate-500 me-2">
+          <span className="hidden min-[1200px]:inline-flex items-center gap-2 text-sm text-brand-muted me-2">
             <Icon name="calendar" size={16} /> Mon, Nov 23, 2026
           </span>
 
           <div className="group relative">
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 px-3 py-1.5 text-xs inline-flex items-center gap-1" data-bs-toggle="dropdown" aria-expanded="false">
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 bg-brand px-4 text-xs font-medium tracking-[0.12em] uppercase text-white transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" aria-expanded="false">
               <Icon name="plus" size={16} /> <span className="hidden min-[576px]:inline">Create</span>
             </button>
-            <ul className="absolute right-0 top-full z-50 hidden min-w-48 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg group-hover:block focus-within:block right-0 shadow-md border-0">
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/product-edit"><Icon name="package" size={16} /> New product</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/categories"><Icon name="layers" size={16} /> New category</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/marketing"><Icon name="tag" size={16} /> New coupon</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/team"><Icon name="user-plus" size={16} /> Invite member</a></li>
+            <ul className="absolute right-0 top-full z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/product-edit"><Icon name="package" size={16} /> New product</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/categories"><Icon name="layers" size={16} /> New category</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/marketing"><Icon name="tag" size={16} /> New coupon</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/team"><Icon name="user-plus" size={16} /> Invite member</a></li>
             </ul>
           </div>
 
           <div className="group relative">
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 border-0 rounded-full inline-flex items-center justify-center p-2 relative" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications, 4 unread">
+            <button type="button" className="relative inline-flex items-center justify-center p-2 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications, 4 unread">
               <Icon name="bell" size={20} />
-              <span className="dashboard-dot absolute top-0 right-0 mt-2 me-2 p-1 bg-accent border border-slate-200 border-2 border-slate-200 rounded-full" aria-hidden="true" />
+              <span className="dashboard-dot absolute top-0 right-0 mt-2 me-2 rounded-full border-2 border-white bg-accent" aria-hidden="true" />
             </button>
-            <div className="absolute right-0 top-full z-50 hidden min-w-48 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg group-hover:block focus-within:block right-0 shadow-md border-0 p-0 dashboard-notifications">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200">
-                <p className="font-semibold mb-0">Notifications</p>
-                <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 rounded-full bg-accent/10 text-accent">4 new</span>
+            <div className="absolute right-0 top-full z-50 hidden border border-brand/10 bg-white text-brand shadow-sm group-hover:block focus-within:block dashboard-notifications">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-brand/10">
+                <p className="font-display text-lg mb-0">Notifications</p>
+                <span className="inline-flex items-center px-2 py-1 text-xs font-medium bg-accent/10 text-accent">4 new</span>
               </div>
               <ul className="list-none p-0 mb-0">
                 {NOTIFICATIONS.map((item) => (
                   <li key={item.title}>
-                    <a href="#" className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex gap-4 py-2 whitespace-normal">
-                      <span className={'inline-flex shrink-0 rounded-lg p-2 ' + adminColorClasses(item.color)}><Icon name={item.icon} size={16} /></span>
+                    <a href="#" className="flex w-full gap-4 px-4 py-3 text-sm text-brand whitespace-normal transition-colors hover:bg-brand-light/60">
+                      <span className={'inline-flex shrink-0 p-2 ' + adminColorClasses(item.color)}><Icon name={item.icon} size={16} /></span>
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold">{item.title}</span>
-                        <span className="block text-sm text-slate-500">{item.meta}</span>
-                        <span className="block text-sm text-slate-400">{item.time}</span>
+                        <span className="block text-sm font-medium">{item.title}</span>
+                        <span className="block text-xs text-brand-muted">{item.meta}</span>
+                        <span className="block text-xs text-brand-muted/70">{item.time}</span>
                       </span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <a href="#" className="block text-center text-sm font-semibold border-t border-slate-200 py-2 no-underline">View all notifications</a>
+              <a href="#" className="block text-center text-xs font-medium tracking-[0.12em] uppercase text-brand border-t border-brand/10 py-3 no-underline transition-colors hover:bg-brand-light/60">View all notifications</a>
             </div>
           </div>
 
           <div className="group relative">
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 border-0 rounded-full inline-flex items-center justify-center p-2 gap-2 px-1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+            <button type="button" className="inline-flex items-center justify-center gap-2 p-1 text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
               <Avatar name={ADMIN_NAME} color="primary" />
-              <span className="hidden min-[1200px]:inline text-sm font-semibold">{ADMIN_NAME}</span>
+              <span className="hidden min-[1200px]:inline text-sm font-medium">{ADMIN_NAME}</span>
               <span className="hidden min-[1200px]:inline"><Icon name="chevron-down" size={16} /></span>
             </button>
-            <ul className="absolute right-0 top-full z-50 hidden min-w-48 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg group-hover:block focus-within:block right-0 shadow-md border-0">
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/settings"><Icon name="user" size={16} /> My profile</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/admin/settings"><Icon name="settings" size={16} /> Settings</a></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2" href="/"><Icon name="external-link" size={16} /> View storefront</a></li>
-              <li><hr className="my-1 border-t border-slate-200" /></li>
-              <li><a className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 flex items-center gap-2 text-danger" href="/admin/login"><Icon name="logout" size={16} /> Log out</a></li>
+            <ul className="absolute right-0 top-full z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/settings"><Icon name="user" size={16} /> My profile</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/admin/settings"><Icon name="settings" size={16} /> Settings</a></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand" href="/"><Icon name="external-link" size={16} /> View storefront</a></li>
+              <li><hr className="my-1 border-t border-brand/10" /></li>
+              <li><a className="flex w-full items-center gap-2 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/5" href="/admin/login"><Icon name="logout" size={16} /> Log out</a></li>
             </ul>
           </div>
         </div>
@@ -466,12 +481,12 @@ function Topbar() {
 
 function Footer() {
   return (
-    <footer className="border-t border-slate-200 px-4 min-[1200px]:px-12 py-4 flex flex-wrap justify-between gap-2 text-sm text-slate-500">
+    <footer className="border-t border-brand/10 px-4 min-[1200px]:px-12 py-4 flex flex-wrap justify-between gap-2 text-xs text-brand-muted">
       <p className="mb-0">© 2026 Northwind Admin. All rights reserved.</p>
       <ul className="flex list-none flex-wrap p-0 mb-0">
-        <li className="inline-block mr-2"><a href="/" className="text-slate-600 hover:text-slate-900 no-underline">Storefront</a></li>
-        <li className="inline-block mr-2"><a href="/terms" className="text-slate-600 hover:text-slate-900 no-underline">Terms</a></li>
-        <li className="inline-block mr-2"><a href="/privacy-policy" className="text-slate-600 hover:text-slate-900 no-underline">Privacy</a></li>
+        <li className="inline-block mr-2"><a href="/" className="text-brand-muted transition-colors hover:text-brand no-underline">Storefront</a></li>
+        <li className="inline-block mr-2"><a href="/terms" className="text-brand-muted transition-colors hover:text-brand no-underline">Terms</a></li>
+        <li className="inline-block mr-2"><a href="/privacy-policy" className="text-brand-muted transition-colors hover:text-brand no-underline">Privacy</a></li>
       </ul>
     </footer>
   );
@@ -490,37 +505,37 @@ function ProductEditHeader() {
         { label: 'Edit product' }
       ]}
     >
-      <a href="/shop" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-slate-300 text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-300 inline-flex items-center gap-2"><Icon name="eye" size={16} /> Preview</a>
-      <button type="submit" form="productEditForm" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 inline-flex items-center gap-2"><Icon name="check" size={16} /> Save changes</button>
+      <a href="/shop" className="tracking-[0.12em] uppercase text-xs inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-brand/15 bg-white px-4 py-2.5 text-brand hover:bg-brand-light/60 inline-flex items-center gap-2"><Icon name="eye" size={16} /> Preview</a>
+      <button type="submit" form="productEditForm" className="tracking-[0.12em] uppercase text-xs inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border-brand bg-brand px-4 py-2.5 text-white hover:bg-brand/90 inline-flex items-center gap-2"><Icon name="check" size={16} /> Save changes</button>
     </PageHeading>
   );
 }
 
 function GeneralInfo() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="generalInfoTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="generalInfoTitle">
       <PanelHeader title="General information" id="generalInfoTitle" />
 
-      <div className="p-4">
+      <div className="p-6">
         <div className="mb-4">
-          <label htmlFor="productName" className="mb-1.5 block text-sm font-medium text-slate-700">Product name</label>
-          <input type="text" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productName" name="name" defaultValue="Custom Name T-Shirt" required />
+          <label htmlFor="productName" className="mb-1.5 block text-sm font-medium text-brand">Product name</label>
+          <input type="text" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productName" name="name" defaultValue="Custom Name T-Shirt" required />
         </div>
         <div className="mb-4">
-          <label htmlFor="productSlug" className="mb-1.5 block text-sm font-medium text-slate-700">URL slug</label>
+          <label htmlFor="productSlug" className="mb-1.5 block text-sm font-medium text-brand">URL slug</label>
           <div className="flex">
-            <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500 text-sm">/product/</span>
-            <input type="text" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productSlug" name="slug" defaultValue="custom-name-t-shirt" required />
+            <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted text-sm">/product/</span>
+            <input type="text" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productSlug" name="slug" defaultValue="custom-name-t-shirt" required />
           </div>
         </div>
         <div className="mb-4">
-          <label htmlFor="productShortDescription" className="mb-1.5 block text-sm font-medium text-slate-700">Short description</label>
-          <input type="text" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productShortDescription" name="short_description" defaultValue="Soft organic cotton tee printed with your name, text or photo." maxLength="160" aria-describedby="productShortDescriptionHelp" />
-          <div id="productShortDescriptionHelp" className="mt-1.5 block text-sm text-slate-500">Shown on product cards. Max 160 characters.</div>
+          <label htmlFor="productShortDescription" className="mb-1.5 block text-sm font-medium text-brand">Short description</label>
+          <input type="text" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productShortDescription" name="short_description" defaultValue="Soft organic cotton tee printed with your name, text or photo." maxLength="160" aria-describedby="productShortDescriptionHelp" />
+          <div id="productShortDescriptionHelp" className="mt-1.5 block text-sm text-brand-muted">Shown on product cards. Max 160 characters.</div>
         </div>
         <div>
-          <label htmlFor="productDescription" className="mb-1.5 block text-sm font-medium text-slate-700">Description</label>
-          <textarea className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productDescription" name="description" rows="5" defaultValue="Made from 100% organic cotton (180 g/m²), pre-shrunk and printed with eco-friendly water-based inks. Add up to 30 characters of text, upload your own image, or combine both." />
+          <label htmlFor="productDescription" className="mb-1.5 block text-sm font-medium text-brand">Description</label>
+          <textarea className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productDescription" name="description" rows="5" defaultValue="Made from 100% organic cotton (180 g/m²), pre-shrunk and printed with eco-friendly water-based inks. Add up to 30 characters of text, upload your own image, or combine both." />
         </div>
       </div>
     </section>
@@ -529,25 +544,25 @@ function GeneralInfo() {
 
 function Media() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="productMediaTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="productMediaTitle">
       <PanelHeader title="Media" subtitle="The first image is used as the personalization canvas" id="productMediaTitle" />
 
-      <div className="p-4">
+      <div className="p-6">
         <div className="grid grid-cols-12 gap-4">
           {MEDIA_LABELS.map((label) => (
-            <div className="col-span-6 col-span-12 min-[768px]:col-span-3" key={label}>
+            <div className="col-span-6 min-[768px]:col-span-3" key={label}>
               <div className="relative">
                 <ImagePlaceholder label={label} ratio="1x1" />
-                <button type="button" className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 absolute top-0 right-0 m-2 leading-none p-1" aria-label={'Remove ' + label + ' image'}><Icon name="close" size={14} /></button>
+                <button type="button" className="inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-7 w-7 border border-brand/10 bg-white text-brand hover:bg-brand-light/60 absolute top-0 right-0 m-2 leading-none" aria-label={'Remove ' + label + ' image'}><Icon name="close" size={14} /></button>
               </div>
             </div>
           ))}
         </div>
 
-        <label htmlFor="productImages" className="dash-dropzone block border border-slate-200 border-2 border-primary/20 rounded-xl text-center px-4 py-6 mt-4">
-          <span className="inline-flex shrink-0 rounded-lg p-2 bg-primary/10 text-primary mx-auto mb-2"><Icon name="upload" size={20} /></span>
+        <label htmlFor="productImages" className="dash-dropzone block border border-brand/10 border-2 border-brand/20 text-center px-4 py-6 mt-4">
+          <span className="inline-flex shrink-0 p-2 bg-primary/10 text-brand mx-auto mb-2"><Icon name="upload" size={20} /></span>
           <span className="block font-semibold">Drop images here or click to upload</span>
-          <span className="block text-sm text-slate-500">PNG or JPG, at least 1200 × 1200 px</span>
+          <span className="block text-sm text-brand-muted">PNG or JPG, at least 1200 × 1200 px</span>
           <input type="file" className="sr-only" id="productImages" name="images[]" accept="image/png, image/jpeg" multiple />
         </label>
       </div>
@@ -557,49 +572,49 @@ function Media() {
 
 function PricingInventory() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="pricingInventoryTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="pricingInventoryTitle">
       <PanelHeader title="Pricing & inventory" id="pricingInventoryTitle" />
 
-      <div className="p-4">
+      <div className="p-6">
         <div className="grid grid-cols-12 gap-4">
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="productPrice" className="mb-1.5 block text-sm font-medium text-slate-700">Price</label>
+            <label htmlFor="productPrice" className="mb-1.5 block text-sm font-medium text-brand">Price</label>
             <div className="flex">
-              <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">$</span>
-              <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productPrice" name="price" defaultValue="24.90" min="0" step="0.01" required />
+              <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">$</span>
+              <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productPrice" name="price" defaultValue="24.90" min="0" step="0.01" required />
             </div>
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="productComparePrice" className="mb-1.5 block text-sm font-medium text-slate-700">Compare-at price</label>
+            <label htmlFor="productComparePrice" className="mb-1.5 block text-sm font-medium text-brand">Compare-at price</label>
             <div className="flex">
-              <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">$</span>
-              <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productComparePrice" name="compare_price" defaultValue="29.90" min="0" step="0.01" />
+              <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">$</span>
+              <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productComparePrice" name="compare_price" defaultValue="29.90" min="0" step="0.01" />
             </div>
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="productCost" className="mb-1.5 block text-sm font-medium text-slate-700">Cost per item</label>
+            <label htmlFor="productCost" className="mb-1.5 block text-sm font-medium text-brand">Cost per item</label>
             <div className="flex">
-              <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">$</span>
-              <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productCost" name="cost" defaultValue="9.40" min="0" step="0.01" aria-describedby="productCostHelp" />
+              <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">$</span>
+              <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productCost" name="cost" defaultValue="9.40" min="0" step="0.01" aria-describedby="productCostHelp" />
             </div>
-            <div id="productCostHelp" className="mt-1.5 block text-sm text-slate-500">Margin: 62%</div>
+            <div id="productCostHelp" className="mt-1.5 block text-sm text-brand-muted">Margin: 62%</div>
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="productSku" className="mb-1.5 block text-sm font-medium text-slate-700">SKU</label>
-            <input type="text" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productSku" name="sku" defaultValue="NW-TS-101" required />
+            <label htmlFor="productSku" className="mb-1.5 block text-sm font-medium text-brand">SKU</label>
+            <input type="text" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productSku" name="sku" defaultValue="NW-TS-101" required />
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="productStock" className="mb-1.5 block text-sm font-medium text-slate-700">Stock quantity</label>
-            <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productStock" name="stock" defaultValue="342" min="0" required />
+            <label htmlFor="productStock" className="mb-1.5 block text-sm font-medium text-brand">Stock quantity</label>
+            <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productStock" name="stock" defaultValue="342" min="0" required />
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="productLowStock" className="mb-1.5 block text-sm font-medium text-slate-700">Low stock alert at</label>
-            <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productLowStock" name="low_stock" defaultValue="25" min="0" />
+            <label htmlFor="productLowStock" className="mb-1.5 block text-sm font-medium text-brand">Low stock alert at</label>
+            <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productLowStock" name="low_stock" defaultValue="25" min="0" />
           </div>
           <div className="col-span-12">
             <div className="flex items-center gap-2 flex items-center">
-              <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" role="switch" id="productBackorder" name="backorder" defaultChecked />
-              <label className="text-sm text-slate-700" htmlFor="productBackorder">Allow orders when out of stock (made to order)</label>
+              <input className="h-4 w-4 accent-brand" type="checkbox" role="switch" id="productBackorder" name="backorder" defaultChecked />
+              <label className="text-sm text-brand" htmlFor="productBackorder">Allow orders when out of stock (made to order)</label>
             </div>
           </div>
         </div>
@@ -610,52 +625,52 @@ function PricingInventory() {
 
 function PersonalizationSettings() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="personalizationSettingsTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="personalizationSettingsTitle">
       <PanelHeader title="Personalization" subtitle="Controls what customers can change in the product designer" id="personalizationSettingsTitle" />
 
-      <div className="p-4">
+      <div className="p-6">
         <div className="grid grid-cols-12 gap-4">
           <div className="col-span-12 min-[768px]:col-span-6">
             <div className="flex items-center gap-2 flex items-center">
-              <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" role="switch" id="allowText" name="allow_text" defaultChecked />
-              <label className="text-sm text-slate-700" htmlFor="allowText">Allow custom text</label>
+              <input className="h-4 w-4 accent-brand" type="checkbox" role="switch" id="allowText" name="allow_text" defaultChecked />
+              <label className="text-sm text-brand" htmlFor="allowText">Allow custom text</label>
             </div>
           </div>
           <div className="col-span-12 min-[768px]:col-span-6">
             <div className="flex items-center gap-2 flex items-center">
-              <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" role="switch" id="allowImage" name="allow_image" defaultChecked />
-              <label className="text-sm text-slate-700" htmlFor="allowImage">Allow image upload</label>
+              <input className="h-4 w-4 accent-brand" type="checkbox" role="switch" id="allowImage" name="allow_image" defaultChecked />
+              <label className="text-sm text-brand" htmlFor="allowImage">Allow image upload</label>
             </div>
           </div>
 
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="maxChars" className="mb-1.5 block text-sm font-medium text-slate-700">Max characters</label>
-            <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="maxChars" name="max_chars" defaultValue="30" min="1" max="200" />
+            <label htmlFor="maxChars" className="mb-1.5 block text-sm font-medium text-brand">Max characters</label>
+            <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="maxChars" name="max_chars" defaultValue="30" min="1" max="200" />
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="maxFileSize" className="mb-1.5 block text-sm font-medium text-slate-700">Max file size</label>
+            <label htmlFor="maxFileSize" className="mb-1.5 block text-sm font-medium text-brand">Max file size</label>
             <div className="flex">
-              <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="maxFileSize" name="max_file_size" defaultValue="5" min="1" max="20" />
-              <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">MB</span>
+              <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="maxFileSize" name="max_file_size" defaultValue="5" min="1" max="20" />
+              <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">MB</span>
             </div>
           </div>
           <div className="col-span-12 min-[768px]:col-span-4">
-            <label htmlFor="personalizationFee" className="mb-1.5 block text-sm font-medium text-slate-700">Personalization fee</label>
+            <label htmlFor="personalizationFee" className="mb-1.5 block text-sm font-medium text-brand">Personalization fee</label>
             <div className="flex">
-              <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">$</span>
-              <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="personalizationFee" name="personalization_fee" defaultValue="3.00" min="0" step="0.01" />
+              <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">$</span>
+              <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="personalizationFee" name="personalization_fee" defaultValue="3.00" min="0" step="0.01" />
             </div>
           </div>
 
           <fieldset className="col-span-12">
-            <legend className="mb-1.5 block text-sm font-medium text-slate-700 text-base">Print area (% of the product image)</legend>
+            <legend className="mb-1.5 block text-sm font-medium text-brand text-base">Print area (% of the product image)</legend>
             <div className="grid grid-cols-12 gap-4">
               {PRINT_AREA_FIELDS.map((field) => (
                 <div className="col-span-6 col-span-12 min-[768px]:col-span-3" key={field.key}>
-                  <label htmlFor={'printArea' + field.label} className="mb-1.5 block text-sm font-medium text-slate-700 text-sm text-slate-500">{field.label}</label>
+                  <label htmlFor={'printArea' + field.label} className="mb-1.5 block text-sm font-medium text-brand text-sm text-brand-muted">{field.label}</label>
                   <div className="flex text-sm">
-                    <input type="number" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id={'printArea' + field.label} name={'print_area_' + field.key} defaultValue={field.value} min="0" max="100" />
-                    <span className="inline-flex items-center border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">%</span>
+                    <input type="number" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id={'printArea' + field.label} name={'print_area_' + field.key} defaultValue={field.value} min="0" max="100" />
+                    <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">%</span>
                   </div>
                 </div>
               ))}
@@ -663,22 +678,22 @@ function PersonalizationSettings() {
           </fieldset>
 
           <fieldset className="col-span-12 min-[768px]:col-span-6">
-            <legend className="mb-1.5 block text-sm font-medium text-slate-700 text-base">Available fonts</legend>
+            <legend className="mb-1.5 block text-sm font-medium text-brand text-base">Available fonts</legend>
             {FONTS.map((font, index) => (
               <div className="flex items-center gap-2" key={font}>
-                <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" id={'font' + (index + 1)} name="fonts[]" value={font} defaultChecked />
-                <label className="text-sm text-slate-700" htmlFor={'font' + (index + 1)}>{font}</label>
+                <input className="h-4 w-4 accent-brand" type="checkbox" id={'font' + (index + 1)} name="fonts[]" value={font} defaultChecked />
+                <label className="text-sm text-brand" htmlFor={'font' + (index + 1)}>{font}</label>
               </div>
             ))}
           </fieldset>
 
           <fieldset className="col-span-12 min-[768px]:col-span-6">
-            <legend className="mb-1.5 block text-sm font-medium text-slate-700 text-base">Available text colors</legend>
+            <legend className="mb-1.5 block text-sm font-medium text-brand text-base">Available text colors</legend>
             <div className="flex flex-wrap gap-2">
               {TEXT_COLOR_OPTIONS.map((colorName, index) => (
                 <React.Fragment key={colorName}>
                   <input type="checkbox" className="sr-only" id={'textColor' + (index + 1)} name="text_colors[]" value={colorName.toLowerCase()} autoComplete="off" defaultChecked />
-                  <label className="inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-300 text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-300" htmlFor={'textColor' + (index + 1)}>{colorName}</label>
+                  <label className="tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 py-1.5 text-xs border border-brand/15 text-brand hover:bg-brand-light/60" htmlFor={'textColor' + (index + 1)}><span className={'h-3 w-3 shrink-0 rounded-full border border-brand/20 ' + (TEXT_COLOR_SWATCHES[colorName] || 'bg-brand-light')} aria-hidden="true" />{colorName}</label>
                 </React.Fragment>
               ))}
             </div>
@@ -691,23 +706,26 @@ function PersonalizationSettings() {
 
 function PublishPanel() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="publishPanelTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="publishPanelTitle">
       <PanelHeader title="Status" id="publishPanelTitle" />
 
-      <div className="p-4">
-        <label htmlFor="productStatus" className="mb-1.5 block text-sm font-medium text-slate-700">Visibility</label>
-        <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 mb-4" id="productStatus" name="status" defaultValue="active">
-          <option value="active">Active</option>
-          <option value="draft">Draft</option>
-          <option value="archived">Archived</option>
-        </select>
+      <div className="p-6">
+        <label htmlFor="productStatus" className="mb-1.5 block text-sm font-medium text-brand">Visibility</label>
+        <div className="relative mb-4">
+          <select className="w-full appearance-none border border-brand/15 bg-white py-2 pl-3 pr-10 text-brand outline-none transition-colors focus:border-brand" id="productStatus" name="status" defaultValue="active">
+            <option value="active">Active</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted"><Icon name="chevron-down" size={16} /></span>
+        </div>
 
-        <label htmlFor="productPublishDate" className="mb-1.5 block text-sm font-medium text-slate-700">Publish date</label>
-        <input type="date" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 mb-4" id="productPublishDate" name="publish_date" defaultValue="2026-11-01" />
+        <label htmlFor="productPublishDate" className="mb-1.5 block text-sm font-medium text-brand">Publish date</label>
+        <input type="date" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none mb-4" id="productPublishDate" name="publish_date" defaultValue="2026-11-01" />
 
         <div className="flex items-center gap-2 flex items-center">
-          <input className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" type="checkbox" role="switch" id="productFeatured" name="featured" defaultChecked />
-          <label className="text-sm text-slate-700" htmlFor="productFeatured">Feature on the homepage</label>
+          <input className="h-4 w-4 accent-brand" type="checkbox" role="switch" id="productFeatured" name="featured" defaultChecked />
+          <label className="text-sm text-brand" htmlFor="productFeatured">Feature on the homepage</label>
         </div>
       </div>
     </section>
@@ -716,30 +734,36 @@ function PublishPanel() {
 
 function Organization() {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="organizationTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="organizationTitle">
       <PanelHeader title="Organization" id="organizationTitle" />
 
-      <div className="p-4">
-        <label htmlFor="productCategory" className="mb-1.5 block text-sm font-medium text-slate-700">Category</label>
-        <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 mb-4" id="productCategory" name="category" defaultValue="apparel">
-          <option value="apparel">Apparel</option>
-          <option value="home">Home</option>
-          <option value="tech">Tech</option>
-          <option value="accessories">Accessories</option>
-          <option value="stationery">Stationery</option>
-        </select>
+      <div className="p-6">
+        <label htmlFor="productCategory" className="mb-1.5 block text-sm font-medium text-brand">Category</label>
+        <div className="relative mb-4">
+          <select className="w-full appearance-none border border-brand/15 bg-white py-2 pl-3 pr-10 text-brand outline-none transition-colors focus:border-brand" id="productCategory" name="category" defaultValue="apparel">
+            <option value="apparel">Apparel</option>
+            <option value="home">Home</option>
+            <option value="tech">Tech</option>
+            <option value="accessories">Accessories</option>
+            <option value="stationery">Stationery</option>
+          </select>
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted"><Icon name="chevron-down" size={16} /></span>
+        </div>
 
-        <label htmlFor="productCollection" className="mb-1.5 block text-sm font-medium text-slate-700">Collection</label>
-        <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 mb-4" id="productCollection" name="collection" defaultValue="gifts">
-          <option value="">None</option>
-          <option value="gifts">Gifts for her</option>
-          <option value="teams">Team merch</option>
-          <option value="holidays">Holiday season</option>
-        </select>
+        <label htmlFor="productCollection" className="mb-1.5 block text-sm font-medium text-brand">Collection</label>
+        <div className="relative mb-4">
+          <select className="w-full appearance-none border border-brand/15 bg-white py-2 pl-3 pr-10 text-brand outline-none transition-colors focus:border-brand" id="productCollection" name="collection" defaultValue="gifts">
+            <option value="">None</option>
+            <option value="gifts">Gifts for her</option>
+            <option value="teams">Team merch</option>
+            <option value="holidays">Holiday season</option>
+          </select>
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted"><Icon name="chevron-down" size={16} /></span>
+        </div>
 
-        <label htmlFor="productTags" className="mb-1.5 block text-sm font-medium text-slate-700">Tags</label>
-        <input type="text" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" id="productTags" name="tags" defaultValue="cotton, gift, name print" aria-describedby="productTagsHelp" />
-        <div id="productTagsHelp" className="mt-1.5 block text-sm text-slate-500">Separate tags with commas.</div>
+        <label htmlFor="productTags" className="mb-1.5 block text-sm font-medium text-brand">Tags</label>
+        <input type="text" className="w-full border border-brand/15 bg-white px-3 py-2 text-brand placeholder:text-brand-muted/50 focus:border-brand outline-none" id="productTags" name="tags" defaultValue="cotton, gift, name print" aria-describedby="productTagsHelp" />
+        <div id="productTagsHelp" className="mt-1.5 block text-sm text-brand-muted">Separate tags with commas.</div>
       </div>
     </section>
   );
@@ -749,18 +773,18 @@ function ProductPerformance() {
   const chartOptions = useMemo(() => barOptions(PERFORMANCE_CHART), []);
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dash-card border-0 rounded-xl shadow-sm" aria-labelledby="productPerformanceTitle">
+    <section className="min-w-0 border border-brand/10 bg-white text-brand" aria-labelledby="productPerformanceTitle">
       <PanelHeader title="Performance" subtitle="Units sold, last 8 weeks" id="productPerformanceTitle" />
 
-      <div className="p-4">
-        <div className="flex justify-between mb-2">
+      <div className="p-6">
+        <div className="flex gap-10 mb-4">
           <div>
-            <p className="text-sm text-slate-500 mb-0">Units sold</p>
-            <p className="text-base font-semibold mb-0">1,284</p>
+            <p className="text-xs font-medium tracking-[0.12em] uppercase text-brand-muted mb-1">Units sold</p>
+            <p className="font-display text-2xl mb-0">1,284</p>
           </div>
-          <div className="text-right">
-            <p className="text-sm text-slate-500 mb-0">Revenue</p>
-            <p className="text-base font-semibold mb-0">$31,971</p>
+          <div>
+            <p className="text-xs font-medium tracking-[0.12em] uppercase text-brand-muted mb-1">Revenue</p>
+            <p className="font-display text-2xl mb-0">$31,971</p>
           </div>
         </div>
 
@@ -777,7 +801,7 @@ export default function AdminProductEdit() {
 
   return (
     <>
-      <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 absolute top-0 left-0 m-2 inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary/30 px-3 py-1.5 text-xs z-30" href="#dashboard-content">Skip to content</a>
+      <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 absolute top-0 left-0 m-2 inline-flex items-center bg-brand px-4 py-2 text-xs font-medium text-white z-30" href="#dashboard-content">Skip to content</a>
 
       <div className="flex min-h-screen overflow-x-clip" data-dashboard="">
         <Sidebar activeNav="products" />
@@ -785,7 +809,7 @@ export default function AdminProductEdit() {
         <div className="flex flex-col grow min-w-0">
           <Topbar />
 
-          <main id="dashboard-content" className="grow px-4 py-6 min-[768px]:px-6 min-[1200px]:px-12">
+          <main id="dashboard-content" className="grow w-full max-w-[1600px] mx-auto text-brand px-4 py-6 min-[768px]:px-6 min-[1200px]:px-12 min-[1200px]:py-8">
             <ProductEditHeader />
 
             <form id="productEditForm" action="/admin/products" method="post" encType="multipart/form-data">
