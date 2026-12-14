@@ -20,7 +20,7 @@ function App() {
                         {Object.entries(tabConfig).map(([key, config]) => (
                             <Route
                                 key={key}
-                                path={config.path}
+                                path={config.hasDetails ? `${config.path}/:itemId?` : config.path}
                                 element={
                                     <config.component
                                         activeTab={key}

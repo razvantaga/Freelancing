@@ -11,9 +11,10 @@ export default function StatsRow({ invoices = [] }) {
     const overdueInvoices = invoices.filter((invoice) => invoice.status === "overdue");
     const pendingInvoices = invoices.filter((invoice) => invoice.status === "sent" || invoice.status === "pending");
 
-    const outstandingAmount = outstandingInvoices.reduce((total, invoice) => total + invoice.amount, 0);
+    // What is still owed: the balance left after received payments, or the full amount when it is not known
+    const outstandingAmount = outstandingInvoices.reduce((total, invoice) => total + (invoice.balance ?? invoice.amount), 0);
     const paidAmountCurrentMonth = paidInvoicesCurrentMonth.reduce((total, invoice) => total + invoice.amount, 0);
-    const overdueAmount = overdueInvoices.reduce((total, invoice) => total + invoice.amount, 0);
+    const overdueAmount = overdueInvoices.reduce((total, invoice) => total + (invoice.balance ?? invoice.amount), 0);
 
     return (
         <section aria-label="Invoice statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

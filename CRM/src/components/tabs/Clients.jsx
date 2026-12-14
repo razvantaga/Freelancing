@@ -1,13 +1,12 @@
 import { useState } from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { getChangedFields, getInitials, getNextId, updateById } from "../../utils/helpers";
 import TabTitle from "../common/TabTitle";
 import Filter from "../UI/Filter";
 import Pagination from "../UI/Pagination";
 import Card from "../common/Card";
 import ListToolbar from "../common/ListToolbar";
-import clientsData from "../../lib/clients.json";
-import invoicesData from "../../lib/invoices.json";
-import paymentsData from "../../lib/payments.json";
+import useData from "../../hooks/useData";
 import ClientRow from "../clients-page/ClientRow";
 import ClientDetails from "../clients-page/ClientDetails";
 import ClientModal from "../clients-page/ClientModal";
@@ -17,8 +16,6 @@ import ConfirmDialog from "../common/ConfirmDialog";
 import { limits } from "../../utils/sharedConstants";
 import { buildClientSummary } from "../../utils/clientStats";
 import useListFilters from "../../hooks/useListFilters";
-
-const clients = clientsData.map((client) => buildClientSummary(client, invoicesData, paymentsData));
 
 const initialFilters = { option: "all" };
 
@@ -36,9 +33,14 @@ const matchesClient = (client, normalizedQuery, filters) => {
 export default function Clients({ activeTab, subtitle, name }) {
     const showToast = useToast();
     const { logActivity } = useActivityLog();
-    const [selectedClientId, setSelectedClientId] = useState(clients[0]?.id);
-    const [clientRecords, setClientRecords] = useState(clients);
-    const allClients = clientRecords;
+    const { clients: clientRecords, setClients: setClientRecords, invoices, payments } = useData();
+    // The selected client comes from the URL: /clients/:itemId; without an id the first client is shown
+    const { itemId } = useParams();
+    const navigate = useNavigate();
+    const selectedClientId = itemId ?? clientRecords[0]?.id;
+    const setSelectedClientId = (clientId) => navigate(clientId ? `/clients/${clientId}` : "/clients");
+    // Totals are recalculated from the current invoices and payments, so they follow every change
+    const allClients = clientRecords.map((client) => buildClientSummary(client, invoices, payments));
     const { setSearchQuery, setFilter, currentPage, setCurrentPage, filteredItems, paginatedItems, totalPages } =
         useListFilters(allClients, { initialFilters, matchesItem: matchesClient });
     const selectedClient = allClients.find((client) => client.id === selectedClientId) ?? allClients[0];
@@ -109,17 +111,14 @@ export default function Clients({ activeTab, subtitle, name }) {
         }
 
         // A new client has no invoices or payments yet, so the summary holds empty totals
-        const client = buildClientSummary(
-            {
-                id: getNextId(clientRecords, "client", 3),
-                ...clientFields,
-                contact: { ...contactFields, role: "" },
-                createdAt: new Date().toISOString().slice(0, 10),
-                avatar: "from-orange-500 to-orange-800",
-            },
-            [],
-            [],
-        );
+        // Only the client record is saved; its totals are calculated on render
+        const client = {
+            id: getNextId(clientRecords, "client", 3),
+            ...clientFields,
+            contact: { ...contactFields, role: "" },
+            createdAt: new Date().toISOString().slice(0, 10),
+            avatar: "from-orange-500 to-orange-800",
+        };
 
         setClientRecords((currentClients) => [...currentClients, client]);
         setSelectedClientId(client.id);
@@ -193,6 +192,9 @@ export default function Clients({ activeTab, subtitle, name }) {
 
                 {selectedClientId && <ClientDetails selectedClient={selectedClient} />}
             </div>
+
+            {/* An unknown or deleted client id in the URL goes back to the list */}
+            {itemId && !clientRecords.some((client) => client.id === itemId) && <Navigate to="/clients" replace />}
 
             {isClientModalOpen && (
                 <ClientModal

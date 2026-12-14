@@ -15,6 +15,8 @@ export const tabConfig = {
     },
     Invoices: {
         path: "invoices",
+        // Adds an optional "/:itemId" segment, e.g. /invoices/invoice-0143
+        hasDetails: true,
         component: Invoices,
         props: {
             subtitle: "Manage and track your client payments in one place.",
@@ -24,6 +26,7 @@ export const tabConfig = {
     },
     Clients: {
         path: "clients",
+        hasDetails: true,
         component: Clients,
         props: {
             subtitle: "12 clients, 3 of them owe you money",
@@ -36,6 +39,7 @@ export const tabConfig = {
     },
     Expenses: {
         path: "expenses",
+        hasDetails: true,
         component: Expenses,
         props: {
             subtitle: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, omnis.",
@@ -44,6 +48,7 @@ export const tabConfig = {
     },
     Payments: {
         path: "payments",
+        hasDetails: true,
         component: Payments,
         props: {
             subtitle: "Money received from your clients",

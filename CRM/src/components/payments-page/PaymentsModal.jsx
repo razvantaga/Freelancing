@@ -1,15 +1,25 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import clients from "../../lib/clients.json";
-import invoices from "../../lib/invoices.json";
+import useData from "../../hooks/useData";
 import FormField from "../UI/FormField";
 import ModalHeading from "../common/ModalHeading";
 import Modal from "../common/Modal";
 import Button from "../UI/Button";
 import { isValidDate, getSubmitLabel } from "../../utils/helpers";
 
-export default function PaymentsModal({ onClose, onSavePayment, payment }) {
+// initialValues: optional starting values for a new payment, e.g. { invoiceId, clientId, amount } from an invoice
+export default function PaymentsModal({ onClose, onSavePayment, payment, initialValues }) {
+    const { clients, invoices } = useData();
+
+    // Most that can still be paid on an invoice; a received payment being edited already counts in the balance
+    const getPayableAmount = (invoiceId) => {
+        const invoice = invoices.find((record) => record.id === invoiceId);
+        if (!invoice) return 0;
+        const ownAmount = payment?.invoiceId === invoiceId && payment.status === "received" ? payment.amount : 0;
+        return Math.round(((invoice.balance ?? invoice.amount) + ownAmount) * 100) / 100;
+    };
+
     const schemaPayment = z.object({
         clientId: z
             .string()
@@ -30,7 +40,18 @@ export default function PaymentsModal({ onClose, onSavePayment, payment }) {
             .refine((amount) => Number(amount) > 0, "Amount must be greater than zero"),
         currency: z.string().trim().min(1, "Currency is required"),
         method: z.enum(["card", "bank_transfer"], { message: "Please select a payment method" }),
-    });
+    })
+        // A payment counts towards its invoice, so both must belong to the same client
+        .refine(
+            (values) =>
+                invoices.find((invoice) => invoice.id === values.invoiceId)?.clientId === values.clientId,
+            { message: "This invoice belongs to another client", path: ["invoiceId"] },
+        )
+        // No overpayment: the amount cannot be more than what is still owed on the invoice
+        .refine((values) => Number(values.amount) <= getPayableAmount(values.invoiceId), {
+            message: "Amount cannot be more than the balance due on this invoice",
+            path: ["amount"],
+        });
 
     const {
         control,
@@ -38,11 +59,11 @@ export default function PaymentsModal({ onClose, onSavePayment, payment }) {
         formState: { isSubmitting },
     } = useForm({
         defaultValues: {
-            invoiceId: payment?.invoiceId ?? "",
-            clientId: payment?.clientId ?? "",
-            date: payment?.date ?? "",
-            amount: payment ? String(payment.amount) : "",
-            currency: payment?.currency ?? "USD",
+            invoiceId: payment?.invoiceId ?? initialValues?.invoiceId ?? "",
+            clientId: payment?.clientId ?? initialValues?.clientId ?? "",
+            date: payment?.date ?? initialValues?.date ?? "",
+            amount: payment ? String(payment.amount) : (initialValues?.amount ?? ""),
+            currency: payment?.currency ?? initialValues?.currency ?? "USD",
             method: payment?.method ?? "card",
         },
         resolver: zodResolver(schemaPayment),

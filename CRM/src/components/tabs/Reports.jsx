@@ -11,10 +11,7 @@ import { accountantExports, chartLegend, profitLossColumns, profitLossRows } fro
 import { getIncomeReceived, getIncomeByClient, getTaxProgress, getYearlyFinancialSummary } from "../../utils/calculation";
 import { formatCurrency, isInYear, sumBy } from "../../utils/helpers";
 import { reportYear } from "../../utils/sharedConstants";
-import paymentsData from "../../lib/payments.json";
-import invoicesData from "../../lib/invoices.json";
-import clientsData from "../../lib/clients.json";
-import expensesData from "../../lib/expenses.json";
+import useData from "../../hooks/useData";
 
 // Column layout shared by the header and every row of the profit and loss table
 const profitLossGrid =
@@ -46,6 +43,12 @@ const profitLossStyles = {
 };
 
 export default function Reports() {
+    const {
+        clients: clientsData,
+        invoices: invoicesData,
+        payments: paymentsData,
+        expenses: expensesData,
+    } = useData();
     const taxRate = 0.25;
     const taxSetAside = 4200;
 

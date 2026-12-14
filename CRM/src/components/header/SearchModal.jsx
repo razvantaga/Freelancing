@@ -3,12 +3,10 @@ import Modal from "../common/Modal";
 import { historyLimit } from "../../utils/sharedConstants";
 import { saveHistory, readHistory } from "../../utils/helpers";
 import { searchData } from "../../utils/searchData";
-import clientsData from "../../lib/clients.json";
-import invoicesData from "../../lib/invoices.json";
-import paymentsData from "../../lib/payments.json";
-import expensesData from "../../lib/expenses.json";
+import useData from "../../hooks/useData";
 
 export default function SearchModal({ onClose, onSearch }) {
+    const { clients: clientsData, invoices: invoicesData, payments: paymentsData, expenses: expensesData } = useData();
     const titleId = useId();
     const historyTitleId = useId();
     const [query, setQuery] = useState("");

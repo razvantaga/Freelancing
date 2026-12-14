@@ -60,20 +60,22 @@ export function buildClientSummary(client, invoices, payments) {
     const paymentFor = (invoice) =>
         clientPayments.find((payment) => payment.invoiceId === invoice.id && payment.status === "received");
 
+    // A received payment only settles the invoice when nothing is left to pay;
+    // invoices without a calculated balance keep the old rule (any received payment settles them)
+    const isSettled = (invoice) =>
+        invoice.status === "paid" || (Boolean(paymentFor(invoice)) && (invoice.balance ?? 0) === 0);
+
     const history = clientInvoices.slice(0, historyLength).map((invoice) => {
         const payment = paymentFor(invoice);
-        if (payment || invoice.status === "paid") {
+        if (isSettled(invoice)) {
             return payment && payment.date > invoice.dueDate ? "late" : "paid";
         }
         return invoice.status === "overdue" || invoice.dueDate < today ? "overdue" : "sent";
     });
 
-    const outstandingInvoices = clientInvoices.filter((invoice) => {
-        const payment = paymentFor(invoice);
-        return !payment && invoice.status !== "paid";
-    });
+    const outstandingInvoices = clientInvoices.filter((invoice) => !isSettled(invoice));
 
-    const outstanding = outstandingInvoices.reduce((total, invoice) => total + invoice.amount, 0);
+    const outstanding = outstandingInvoices.reduce((total, invoice) => total + (invoice.balance ?? invoice.amount), 0);
     const overdueInvoices = outstandingInvoices.filter(
         (invoice) => invoice.status === "overdue" || invoice.dueDate < today,
     );

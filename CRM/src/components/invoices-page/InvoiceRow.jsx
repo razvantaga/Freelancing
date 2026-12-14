@@ -40,6 +40,12 @@ export default function InvoiceRow({ invoice, statusStyles, onAction }) {
             </td>
             <td className="order-4 text-right text-sm font-semibold tabular-nums text-zinc-900 dark:text-white @3xl:table-cell @3xl:whitespace-nowrap @3xl:px-6 @3xl:py-4">
                 {invoice.amountLabel}
+                {/* Only invoices with part of the money received show what is still owed */}
+                {invoice.balanceLabel && (
+                    <span className="mt-0.5 block text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                        {invoice.balanceLabel} due
+                    </span>
+                )}
             </td>
             <td className="order-2 text-right @3xl:table-cell @3xl:px-4 @3xl:py-4">
                 <ActionsMenu

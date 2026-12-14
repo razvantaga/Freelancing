@@ -8,9 +8,7 @@ import PageHeader from "../common/PageHeader";
 import Button from "../UI/Button";
 import { incomeLegend, paidThisWeek } from "../../utils/externalData";
 import BarChart from "../UI/BarChart";
-import paymentsData from "../../lib/payments.json";
-import invoicesData from "../../lib/invoices.json";
-import clientsData from "../../lib/clients.json";
+import useData from "../../hooks/useData";
 import { getIncomeReceived, getIncomeByClient, getOutstandingBalance } from "../../utils/calculation";
 import { daysBetween, formatCurrency } from "../../utils/helpers";
 import { reportYear, missingLimits, today } from "../../utils/sharedConstants";
@@ -20,6 +18,7 @@ const chartFirstMonth = 4;
 const chartMonthAfterLast = 10;
 
 export default function Dashboard() {
+    const { clients: clientsData, invoices: invoicesData, payments: paymentsData } = useData();
     const [seeAllMissing, setSeeAllMissing] = useState(false);
     const incomeReceived = getIncomeReceived(invoicesData, paymentsData, reportYear).slice(
         chartFirstMonth,

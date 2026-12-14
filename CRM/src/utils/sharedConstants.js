@@ -33,15 +33,17 @@ export const invoiceActions = {
 };
 
 export const paymentActions = {
-    pending: ["view", "edit", "delete"],
+    pending: ["view", "edit", "mark_received", "delete"],
     received: ["view", "refund"],
     failed: ["view"],
+    refunded: ["view"],
 };
 
 export const statusLabelsPayments = {
     received: "Received",
     pending: "Pending",
     failed: "Failed",
+    refunded: "Refunded",
 };
 
 export const statusStyles = {

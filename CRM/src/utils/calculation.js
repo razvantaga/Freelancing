@@ -11,14 +11,51 @@ const isBillable = (invoice) => invoice.status !== "draft" && invoice.status !==
 const toPercentage = (part, total) => (total > 0 ? (part / total) * 100 : 0);
 
 // Money already received for one invoice
-function getReceivedAmount(invoice, payments) {
+export function getReceivedAmount(invoice, payments) {
     const invoicePayments = payments.filter((payment) => payment.invoiceId === invoice.id && isReceived(payment));
     return sumBy(invoicePayments, "amount");
 }
 
 // Money still owed on one invoice, never below zero
-function getInvoiceBalance(invoice, payments) {
-    return Math.max(invoice.amount - getReceivedAmount(invoice, payments), 0);
+export function getInvoiceBalance(invoice, payments) {
+    // Rounded to cents so repeated partial payments do not leave a tiny floating point remainder
+    return Math.max(roundMoney(invoice.amount - getReceivedAmount(invoice, payments)), 0);
+}
+
+// Status shown for an invoice: "paid" once received payments cover its total, "partially_paid" while only part is covered.
+// It is calculated, not saved, so editing or deleting a payment updates it.
+// Drafts, cancelled invoices and invoices saved as paid never change; an overdue invoice stays overdue until fully paid.
+export function getInvoiceStatus(invoice, payments) {
+    if (["draft", "cancelled", "paid"].includes(invoice.status)) return invoice.status;
+
+    const balance = roundMoney(getInvoiceBalance(invoice, payments));
+    if (invoice.amount > 0 && balance === 0) return "paid";
+    if (balance < invoice.amount && invoice.status !== "overdue") return "partially_paid";
+    return invoice.status;
+}
+
+const roundMoney = (value) => Math.round(value * 100) / 100;
+
+// Totals of an invoice built from its lines; each line has its own discount and VAT, both in percent.
+// lines: [{ quantity, unitPrice, discount, vatRate }] with numbers or numeric strings (straight from the form)
+// returns { lines: [{ ...line, gross, discountAmount, net, vat, total }], subtotal, discount, vat, total }
+export function getInvoiceTotals(lines = []) {
+    const calculatedLines = lines.map((line) => {
+        const gross = (Number(line.quantity) || 0) * (Number(line.unitPrice) || 0);
+        const discount = gross * ((Number(line.discount) || 0) / 100);
+        const net = gross - discount;
+        const vat = net * ((Number(line.vatRate) || 0) / 100);
+
+        return { ...line, gross, discountAmount: discount, net, vat, total: net + vat };
+    });
+
+    return {
+        lines: calculatedLines,
+        subtotal: roundMoney(sumBy(calculatedLines, "gross")),
+        discount: roundMoney(sumBy(calculatedLines, "discountAmount")),
+        vat: roundMoney(sumBy(calculatedLines, "vat")),
+        total: roundMoney(sumBy(calculatedLines, "total")),
+    };
 }
 
 // for BarChart component, we need to calculate the income received for each month of the year

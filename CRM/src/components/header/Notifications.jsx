@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import NotificationsPanel from "./NotificationsPanel";
 import { formatCurrency } from "../../utils/helpers";
-import clientsData from "../../lib/clients.json";
-import invoicesData from "../../lib/invoices.json";
-import paymentsData from "../../lib/payments.json";
+import useData from "../../hooks/useData";
 
 const notificationsLimit = 8;
 const readStorageKey = "crm-read-notifications";
 
-const clientNames = new Map(clientsData.map((client) => [client.id, client.name]));
-const getClientName = (clientId) => clientNames.get(clientId) ?? "Unknown client";
-
 // Turns overdue invoices and received or failed payments into one list, newest first
-function buildNotifications() {
+function buildNotifications(clientsData, invoicesData, paymentsData) {
+    const clientNames = new Map(clientsData.map((client) => [client.id, client.name]));
+    const getClientName = (clientId) => clientNames.get(clientId) ?? "Unknown client";
+
     const overdueInvoices = invoicesData
         .filter((invoice) => invoice.status === "overdue")
         .map((invoice) => ({
@@ -38,8 +36,6 @@ function buildNotifications() {
         .slice(0, notificationsLimit);
 }
 
-const notifications = buildNotifications();
-
 // A missing or unreadable value means nothing has been read yet
 function readReadIds() {
     try {
@@ -60,6 +56,8 @@ function saveReadIds(readIds) {
 }
 
 export default function Notifications() {
+    const { clients, invoices, payments } = useData();
+    const notifications = buildNotifications(clients, invoices, payments);
     const [isOpen, setIsOpen] = useState(false);
     const [readIds, setReadIds] = useState(readReadIds);
     const containerRef = useRef(null);

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
+import DataProvider from "./components/common/DataProvider";
 
 //      Prioritate mare: FUNDATIA
 // #	Funcționalitate	Situația actuală	De ce contează
@@ -52,7 +53,9 @@ import { BrowserRouter } from "react-router-dom";
 createRoot(document.getElementById("root")).render(
     <StrictMode>
         <BrowserRouter>
-            <App />
+            <DataProvider>
+                <App />
+            </DataProvider>
         </BrowserRouter>
     </StrictMode>,
 );

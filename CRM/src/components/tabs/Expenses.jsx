@@ -9,8 +9,9 @@ import ProgressCard from "../common/ProgressCard";
 import StackedBar from "../common/StackedBar";
 import ListToolbar from "../common/ListToolbar";
 import FilterSelect from "../UI/FilterSelect";
-import expensesData from "../../lib/expenses.json";
 import { useState } from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import useData from "../../hooks/useData";
 import ExpenseModal from "../expenses-page/ExpenseModal";
 import useToast from "../../hooks/useToast";
 import useActivityLog from "../../hooks/useActivityLog";
@@ -19,7 +20,6 @@ import ExpenseRow from "../expenses-page/ExpenseRow";
 import DetailsModal from "../common/DetailsModal";
 import ConfirmDialog from "../common/ConfirmDialog";
 import useListFilters from "../../hooks/useListFilters";
-import paymentsData from "../../lib/payments.json";
 import { formatCurrency, formatDate, getChangedFields, getMonthName, getNextId, updateById } from "../../utils/helpers";
 import { getSpendingSummary, getTaxProgress } from "../../utils/calculation";
 import MissingReceiptsCard from "../expenses-page/MissingReceiptsCard";
@@ -41,14 +41,16 @@ const matchesExpense = (expense, normalizedQuery, filters) => {
 export default function Expenses({ activeTab, subtitle, name }) {
     const showToast = useToast();
     const { logActivity } = useActivityLog();
-    const [expensesRecords, setExpensesRecords] = useState(expensesData);
+    const { payments, expenses: expensesRecords, setExpenses: setExpensesRecords } = useData();
     const [seeAllMissing, setSeeAllMissing] = useState(false);
     const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false);
     const [editingExpenseId, setEditingExpenseId] = useState(null);
-    const [selectedExpense, setSelectedExpense] = useState(null);
+    // The expense shown in the details modal comes from the URL: /expenses/:itemId
+    const { itemId } = useParams();
+    const navigate = useNavigate();
     const [deletingExpense, setDeletingExpense] = useState(null);
 
-    const spendingSummary = getSpendingSummary(expensesRecords, paymentsData, today);
+    const spendingSummary = getSpendingSummary(expensesRecords, payments, today);
 
     const editingExpense = expensesRecords.find((expense) => expense.id === editingExpenseId) ?? null;
 
@@ -69,6 +71,7 @@ export default function Expenses({ activeTab, subtitle, name }) {
     }));
 
     const expenseMonths = [...new Set(expenses.map((expense) => expense.month))];
+    const selectedExpense = expenses.find((expense) => expense.id === itemId) ?? null;
 
     const {
         searchQuery,
@@ -89,7 +92,7 @@ export default function Expenses({ activeTab, subtitle, name }) {
     const handleExpenseAction = (action, expense) => {
         switch (action) {
             case "view":
-                setSelectedExpense(expense);
+                navigate(`/expenses/${expense.id}`);
                 break;
 
             case "edit":
@@ -278,9 +281,12 @@ export default function Expenses({ activeTab, subtitle, name }) {
                         { label: "Amount", value: selectedExpense.amountLabel },
                         { label: "Currency", value: selectedExpense.currency },
                     ]}
-                    onClose={() => setSelectedExpense(null)}
+                    onClose={() => navigate("/expenses")}
                 />
             )}
+
+            {/* An unknown or deleted expense id in the URL goes back to the list */}
+            {itemId && !selectedExpense && <Navigate to="/expenses" replace />}
 
             {deletingExpense && (
                 <ConfirmDialog

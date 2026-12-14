@@ -36,6 +36,14 @@ const actionDetails = {
             </>
         ),
     },
+    mark_received: {
+        label: () => "Mark as received",
+        icon: (
+            <>
+                <path d="M20 6 9 17l-5-5" />
+            </>
+        ),
+    },
     cancel: {
         label: (entity) => `Cancel ${entity}`,
         icon: (

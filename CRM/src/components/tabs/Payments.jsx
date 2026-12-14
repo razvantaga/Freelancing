@@ -9,9 +9,9 @@ import ProgressCard from "../common/ProgressCard";
 import ProgressList from "../common/ProgressList";
 import ListToolbar from "../common/ListToolbar";
 import FilterSelect from "../UI/FilterSelect";
-import paymentsData from "../../lib/payments.json";
-import clientsData from "../../lib/clients.json";
 import { useState } from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import useData from "../../hooks/useData";
 import { formatCurrency, formatDate, getChangedFields, getMonthName, getNextId, getTodayDate, updateById } from "../../utils/helpers";
 import PaymentsModal from "../payments-page/PaymentsModal";
 import useToast from "../../hooks/useToast";
@@ -23,8 +23,6 @@ import DetailsModal from "../common/DetailsModal";
 import ConfirmDialog from "../common/ConfirmDialog";
 import useListFilters from "../../hooks/useListFilters";
 import NeedsAttention from "../payments-page/NeedsAttention";
-
-const clientsById = Object.fromEntries(clientsData.map((client) => [client.id, client]));
 
 const initialFilters = { status: "", month: "" };
 
@@ -43,11 +41,15 @@ const matchesPayment = (payment, normalizedQuery, filters) => {
 export default function Payments({ activeTab, subtitle, name }) {
     const showToast = useToast();
     const { logActivity } = useActivityLog();
-    const [paymentsRecords, setPaymentsRecords] = useState(paymentsData);
+    const { clients, payments: paymentsRecords, setPayments: setPaymentsRecords } = useData();
+    const clientsById = Object.fromEntries(clients.map((client) => [client.id, client]));
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [editingPaymentId, setEditingPaymentId] = useState(null);
-    const [selectedPayment, setSelectedPayment] = useState(null);
+    // The payment shown in the details modal comes from the URL: /payments/:itemId
+    const { itemId } = useParams();
+    const navigate = useNavigate();
     const [deletingPayment, setDeletingPayment] = useState(null);
+    const [refundingPayment, setRefundingPayment] = useState(null);
     const editingPayment = paymentsRecords.find((payment) => payment.id === editingPaymentId) ?? null;
 
     const openAddPaymentModal = () => {
@@ -56,13 +58,14 @@ export default function Payments({ activeTab, subtitle, name }) {
     };
 
     const payments = paymentsRecords.map((payment) => {
+        // The client may have been deleted while its payments were kept
         const client = clientsById[payment.clientId];
 
         return {
             ...payment,
-            client: client.name,
-            initials: client.initials,
-            email: client.contact.email,
+            client: client?.name ?? "Unknown client",
+            initials: client?.initials ?? "?",
+            email: client?.contact.email ?? "",
             dateLabel: formatDate(payment.date),
             month: getMonthName(payment.date),
             amountLabel: formatCurrency(payment.amount),
@@ -71,6 +74,7 @@ export default function Payments({ activeTab, subtitle, name }) {
     });
 
     const paymentMonths = [...new Set(payments.map((payment) => payment.month))];
+    const selectedPayment = payments.find((payment) => payment.id === itemId) ?? null;
 
     const {
         searchQuery,
@@ -88,7 +92,7 @@ export default function Payments({ activeTab, subtitle, name }) {
     const handlePaymentAction = (action, payment) => {
         switch (action) {
             case "view":
-                setSelectedPayment(payment);
+                navigate(`/payments/${payment.id}`);
                 break;
 
             case "edit":
@@ -100,13 +104,42 @@ export default function Payments({ activeTab, subtitle, name }) {
                 setDeletingPayment(payment);
                 break;
 
+            // The money arrived, so the payment now counts towards its invoice
+            case "mark_received":
+                setPaymentsRecords((currentPayments) =>
+                    updateById(currentPayments, payment.id, { status: "received" }),
+                );
+                showToast(`Payment from ${payment.client} marked as received.`);
+                logActivity({
+                    action: "paid",
+                    section: "Payments",
+                    item: `Payment from ${payment.client}`,
+                    changes: [{ field: "status", from: payment.status, to: "received" }],
+                });
+                break;
+
             case "refund":
                 // Feature planned for a later stage
+                // Asks for confirmation first, see refundPayment
+                setRefundingPayment(payment);
                 break;
 
             default:
                 break;
         }
+    };
+
+    // The money goes back to the client: the payment stops counting towards its invoice,
+    // so the invoice balance grows again and its status is recalculated
+    const refundPayment = (payment) => {
+        setPaymentsRecords((currentPayments) => updateById(currentPayments, payment.id, { status: "refunded" }));
+        showToast(`Payment from ${payment.client} refunded.`);
+        logActivity({
+            action: "refunded",
+            section: "Payments",
+            item: `Payment from ${payment.client}`,
+            changes: [{ field: "status", from: payment.status, to: "refunded" }],
+        });
     };
 
     const deletePayment = (payment) => {
@@ -235,7 +268,7 @@ export default function Payments({ activeTab, subtitle, name }) {
                         <FilterSelect
                             label="Payment status"
                             placeholder="Status"
-                            options={["Received", "Pending", "Failed"]}
+                            options={["Received", "Pending", "Failed", "Refunded"]}
                             value={filters.status}
                             onChange={(value) => setFilter("status", value)}
                         />
@@ -320,7 +353,23 @@ export default function Payments({ activeTab, subtitle, name }) {
                         { label: "Amount", value: selectedPayment.amountLabel },
                         { label: "Currency", value: selectedPayment.currency },
                     ]}
-                    onClose={() => setSelectedPayment(null)}
+                    onClose={() => navigate("/payments")}
+                />
+            )}
+
+            {/* An unknown or deleted payment id in the URL goes back to the list */}
+            {itemId && !selectedPayment && <Navigate to="/payments" replace />}
+
+            {refundingPayment && (
+                <ConfirmDialog
+                    title="Refund payment?"
+                    description={`The ${refundingPayment.amountLabel} payment from ${refundingPayment.client} will be marked as refunded and will no longer count towards its invoice. This action cannot be undone.`}
+                    confirmLabel="Refund payment"
+                    onCancel={() => setRefundingPayment(null)}
+                    onConfirm={() => {
+                        refundPayment(refundingPayment);
+                        setRefundingPayment(null);
+                    }}
                 />
             )}
 
