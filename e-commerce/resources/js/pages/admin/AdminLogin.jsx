@@ -1,25 +1,12 @@
+import Icon from '@/components/UI/Icon';
+import { SHOWCASE_FEATURES } from '@/lib/adminData.jsx';
 import React, { useEffect } from 'react';
 
-const SHOWCASE_FEATURES = [
-  { icon: 'palette', label: 'Design approval queue' },
-  { icon: 'bar-chart', label: 'Live sales analytics' },
-  { icon: 'archive', label: 'Inventory and restock alerts' }
-];
 
-const ICON_PATHS = {
-  'archive': (<><polyline points="21 8 21 21 3 21 3 8" /><rect x="1" y="3" width="22" height="5" /><line x1="10" y1="12" x2="14" y2="12" /></>),
-  'bar-chart': (<><line x1="12" y1="20" x2="12" y2="10" /><line x1="18" y1="20" x2="18" y2="4" /><line x1="6" y1="20" x2="6" y2="16" /></>),
-  'lock': (<><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>),
-  'palette': (<><circle cx="13.5" cy="6.5" r="1.5" /><circle cx="17.5" cy="10.5" r="1.5" /><circle cx="8.5" cy="7.5" r="1.5" /><circle cx="6.5" cy="12.5" r="1.5" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.66 0-.43-.17-.83-.44-1.12-.28-.29-.44-.68-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h1.99c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z" /></>)
-};
 
-function Icon({ name, size = 20, className }) {
-  return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      {ICON_PATHS[name] || null}
-    </svg>
-  );
-}
+
+
+
 
 function LoginShowcase() {
   return (

@@ -1,15 +1,19 @@
+import { ICON_PATHS } from './IconPaths';
+
 export default function Icon({ name, size = 20, className = '', strokeWidth = 1.5 }) {
+    const isFilled = name === 'star-fill';
     const commonProps = {
         width: size,
         height: size,
         viewBox: '0 0 24 24',
-        fill: 'none',
+        fill: isFilled ? 'currentColor' : 'none',
         stroke: 'currentColor',
-        strokeWidth,
+        strokeWidth: isFilled ? 1 : strokeWidth,
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
         className,
         'aria-hidden': true,
+        focusable: false,
     };
 
     const icons = {
@@ -26,6 +30,12 @@ export default function Icon({ name, size = 20, className = '', strokeWidth = 1.
             </>
         ),
         arrowRight: (
+            <>
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+            </>
+        ),
+        'arrow-right': (
             <>
                 <path d="M5 12h14" />
                 <path d="m13 6 6 6-6 6" />
@@ -203,8 +213,9 @@ export default function Icon({ name, size = 20, className = '', strokeWidth = 1.
                 <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
             </>
         ),
+        zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
         chevron: <path d="m6 9 6 6 6-6" />,
     };
 
-    return <svg {...commonProps}>{icons[name]}</svg>;
+    return <svg {...commonProps}>{icons[name] || ICON_PATHS[name] || null}</svg>;
 }
