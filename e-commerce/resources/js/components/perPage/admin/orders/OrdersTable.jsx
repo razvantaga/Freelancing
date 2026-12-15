@@ -1,0 +1,270 @@
+import Avatar from "@/components/common/admin/Avatar";
+import StatusBadge from "@/components/common/admin/StatusBadge";
+import TableFooter from "@/components/common/admin/TableFooter";
+import TableToolbar from "@/components/common/admin/TableToolbar";
+import Icon from "@/components/UI/Icon";
+import { ORDER_FILTERS, ORDER_STATUS_TABS, ORDERS } from "@/lib/adminData";
+import { useEffect, useRef, useState } from "react";
+
+export default function OrdersTable() {
+    const [selectedIds, setSelectedIds] = useState([]);
+    const selectAllRef = useRef(null);
+    const total = ORDERS.length;
+    const selectedCount = selectedIds.length;
+
+    useEffect(() => {
+        if (selectAllRef.current) {
+            selectAllRef.current.indeterminate =
+                selectedCount > 0 && selectedCount < total;
+        }
+    }, [selectedCount, total]);
+
+    function handleSelectAll(event) {
+        setSelectedIds(
+            event.target.checked ? ORDERS.map((order) => order.id) : [],
+        );
+    }
+
+    function handleSelectItem(id, checked) {
+        setSelectedIds((current) =>
+            checked
+                ? current.concat(id)
+                : current.filter((item) => item !== id),
+        );
+    }
+
+    return (
+        <section
+            className="min-w-0 border border-brand/10 bg-white text-brand"
+            aria-labelledby="ordersTableTitle"
+        >
+            <div className="border-b border-brand/10 bg-transparent px-4 py-3 py-4">
+                <h2 className="sr-only" id="ordersTableTitle">
+                    All orders
+                </h2>
+                <ul
+                    className="flex flex-nowrap gap-4 overflow-x-auto border-b border-brand/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    aria-label="Filter orders by status"
+                >
+                    {ORDER_STATUS_TABS.map((tab, index) => (
+                        <li className="list-none" key={tab.label}>
+                            <a
+                                className={
+                                    'flex items-center px-3 py-2 text-sm whitespace-nowrap transition-colors' +
+                                    (index === 0 ? ' bg-brand text-white' : '')
+                                }
+                                href="#"
+                                aria-current={index === 0 ? 'page' : undefined}
+                            >
+                                {tab.label}{' '}
+                                <span
+                                    className={
+                                        'ms-2 inline-flex items-center px-2 py-0.5 text-xs font-medium whitespace-nowrap ' +
+                                        (index === 0
+                                            ? 'bg-white/15 text-white'
+                                            : 'bg-brand-light text-brand-muted')
+                                    }
+                                >
+                                    {tab.count}
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <TableToolbar
+                id="orders"
+                placeholder="Search by order, customer or email"
+                filters={ORDER_FILTERS}
+                selected={selectedCount}
+            />
+
+            <div className="overflow-x-auto">
+                <table className="mb-0 dash-table w-full text-left align-middle text-sm [&_tbody_tr]:border-b [&_tbody_tr]:border-brand/10 [&_tbody_tr:hover]:bg-brand-light/30 [&_tbody_tr:last-child]:border-0 [&_td]:px-5 [&_td]:py-4 [&_th]:px-5 [&_th]:py-4 [&_th]:font-medium">
+                    <caption className="sr-only">Orders list</caption>
+                    <thead className="border-b border-brand/10 text-xs whitespace-nowrap text-brand-muted">
+                        <tr>
+                            <th scope="col">
+                                <input
+                                    className="h-4 w-4 border-brand/15 text-brand"
+                                    type="checkbox"
+                                    aria-label="Select all orders"
+                                    ref={selectAllRef}
+                                    checked={
+                                        total > 0 && selectedCount === total
+                                    }
+                                    onChange={handleSelectAll}
+                                />
+                            </th>
+                            <th scope="col">Order</th>
+                            <th scope="col">Customer</th>
+                            <th
+                                scope="col"
+                                className="hidden min-[992px]:table-cell"
+                            >
+                                Payment
+                            </th>
+                            <th
+                                scope="col"
+                                className="hidden min-[768px]:table-cell"
+                            >
+                                Personalization
+                            </th>
+                            <th scope="col" className="text-right">
+                                Items
+                            </th>
+                            <th scope="col" className="text-right">
+                                Total
+                            </th>
+                            <th scope="col">Status</th>
+                            <th scope="col">
+                                <span className="sr-only">Actions</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {ORDERS.map((order) => (
+                            <tr
+                                className="transition-colors hover:bg-brand-background/70"
+                                key={order.id}
+                            >
+                                <td>
+                                    <input
+                                        className="h-4 w-4 border-brand/15 text-brand"
+                                        type="checkbox"
+                                        aria-label={'Select order ' + order.id}
+                                        checked={selectedIds.includes(order.id)}
+                                        onChange={(event) =>
+                                            handleSelectItem(
+                                                order.id,
+                                                event.target.checked,
+                                            )
+                                        }
+                                    />
+                                </td>
+                                <td className="whitespace-nowrap">
+                                    <a
+                                        href="/admin/order-detail"
+                                        className="font-semibold no-underline"
+                                    >
+                                        #{order.id}
+                                    </a>
+                                    <span className="block text-sm text-brand-muted">
+                                        {order.date}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div className="flex items-center gap-2">
+                                        <Avatar
+                                            name={order.customer}
+                                            color={order.color}
+                                            size="sm"
+                                        />
+                                        <div className="min-w-0">
+                                            <span className="block whitespace-nowrap">
+                                                {order.customer}
+                                            </span>
+                                            <span className="block truncate text-sm text-brand-muted">
+                                                {order.email}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td className="hidden text-sm whitespace-nowrap min-[992px]:table-cell">
+                                    {order.payment}
+                                </td>
+                                <td className="hidden text-sm text-brand-muted min-[768px]:table-cell">
+                                    {order.personalization}
+                                </td>
+                                <td className="text-right">{order.items}</td>
+                                <td className="text-right font-semibold">
+                                    ${order.total}
+                                </td>
+                                <td>
+                                    <StatusBadge status={order.status} />
+                                </td>
+                                <td className="text-right">
+                                    <div className="group relative">
+                                        <button
+                                            type="button"
+                                            className="inline-flex items-center justify-center gap-2 border border-0 border-brand/10 bg-white p-2 px-3 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                                            data-bs-toggle="dropdown"
+                                            aria-expanded="false"
+                                            aria-label={
+                                                'Actions for order ' + order.id
+                                            }
+                                        >
+                                            <Icon name="more" size={18} />
+                                        </button>
+                                        <ul className="absolute top-full right-0 z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
+                                            <li>
+                                                <a
+                                                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
+                                                    href="/admin/order-detail"
+                                                >
+                                                    <Icon
+                                                        name="eye"
+                                                        size={16}
+                                                    />{' '}
+                                                    View details
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a
+                                                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
+                                                    href="#"
+                                                >
+                                                    <Icon
+                                                        name="printer"
+                                                        size={16}
+                                                    />{' '}
+                                                    Print invoice
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a
+                                                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
+                                                    href="#"
+                                                >
+                                                    <Icon
+                                                        name="truck"
+                                                        size={16}
+                                                    />{' '}
+                                                    Mark as shipped
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <hr className="my-1 border-t border-brand/10" />
+                                            </li>
+                                            <li>
+                                                <a
+                                                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/5"
+                                                    href="#"
+                                                >
+                                                    <Icon
+                                                        name="x-circle"
+                                                        size={16}
+                                                    />{' '}
+                                                    Cancel order
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            <TableFooter
+                shown={8}
+                total={1846}
+                pages={5}
+                current={1}
+                label="Orders pagination"
+            />
+        </section>
+    );
+}

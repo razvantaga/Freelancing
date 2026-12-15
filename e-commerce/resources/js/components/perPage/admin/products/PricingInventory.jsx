@@ -1,0 +1,161 @@
+import PanelHeader from '@/components/common/admin/PanelHeader';
+
+export default function PricingInventory() {
+    return (
+        <section
+            className="min-w-0 border border-brand/10 bg-white text-brand"
+            aria-labelledby="pricingInventoryTitle"
+        >
+            <PanelHeader
+                title="Pricing & inventory"
+                id="pricingInventoryTitle"
+            />
+
+            <div className="p-6">
+                <div className="grid grid-cols-12 gap-4">
+                    <div className="col-span-12 min-[768px]:col-span-4">
+                        <label
+                            htmlFor="productPrice"
+                            className="mb-1.5 block text-sm font-medium text-brand"
+                        >
+                            Price
+                        </label>
+                        <div className="flex">
+                            <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">
+                                $
+                            </span>
+                            <input
+                                type="number"
+                                className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                                id="productPrice"
+                                name="price"
+                                defaultValue="24.90"
+                                min="0"
+                                step="0.01"
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div className="col-span-12 min-[768px]:col-span-4">
+                        <label
+                            htmlFor="productComparePrice"
+                            className="mb-1.5 block text-sm font-medium text-brand"
+                        >
+                            Compare-at price
+                        </label>
+                        <div className="flex">
+                            <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">
+                                $
+                            </span>
+                            <input
+                                type="number"
+                                className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                                id="productComparePrice"
+                                name="compare_price"
+                                defaultValue="29.90"
+                                min="0"
+                                step="0.01"
+                            />
+                        </div>
+                    </div>
+                    <div className="col-span-12 min-[768px]:col-span-4">
+                        <label
+                            htmlFor="productCost"
+                            className="mb-1.5 block text-sm font-medium text-brand"
+                        >
+                            Cost per item
+                        </label>
+                        <div className="flex">
+                            <span className="inline-flex items-center border border-brand/15 bg-brand-light/30 px-3 py-2 text-sm text-brand-muted">
+                                $
+                            </span>
+                            <input
+                                type="number"
+                                className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                                id="productCost"
+                                name="cost"
+                                defaultValue="9.40"
+                                min="0"
+                                step="0.01"
+                                aria-describedby="productCostHelp"
+                            />
+                        </div>
+                        <div
+                            id="productCostHelp"
+                            className="mt-1.5 block text-sm text-brand-muted"
+                        >
+                            Margin: 62%
+                        </div>
+                    </div>
+                    <div className="col-span-12 min-[768px]:col-span-4">
+                        <label
+                            htmlFor="productSku"
+                            className="mb-1.5 block text-sm font-medium text-brand"
+                        >
+                            SKU
+                        </label>
+                        <input
+                            type="text"
+                            className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                            id="productSku"
+                            name="sku"
+                            defaultValue="NW-TS-101"
+                            required
+                        />
+                    </div>
+                    <div className="col-span-12 min-[768px]:col-span-4">
+                        <label
+                            htmlFor="productStock"
+                            className="mb-1.5 block text-sm font-medium text-brand"
+                        >
+                            Stock quantity
+                        </label>
+                        <input
+                            type="number"
+                            className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                            id="productStock"
+                            name="stock"
+                            defaultValue="342"
+                            min="0"
+                            required
+                        />
+                    </div>
+                    <div className="col-span-12 min-[768px]:col-span-4">
+                        <label
+                            htmlFor="productLowStock"
+                            className="mb-1.5 block text-sm font-medium text-brand"
+                        >
+                            Low stock alert at
+                        </label>
+                        <input
+                            type="number"
+                            className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                            id="productLowStock"
+                            name="low_stock"
+                            defaultValue="25"
+                            min="0"
+                        />
+                    </div>
+                    <div className="col-span-12">
+                        <div className="flex items-center gap-2">
+                            <input
+                                className="h-4 w-4 accent-brand"
+                                type="checkbox"
+                                role="switch"
+                                id="productBackorder"
+                                name="backorder"
+                                defaultChecked
+                            />
+                            <label
+                                className="text-sm text-brand"
+                                htmlFor="productBackorder"
+                            >
+                                Allow orders when out of stock (made to order)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
