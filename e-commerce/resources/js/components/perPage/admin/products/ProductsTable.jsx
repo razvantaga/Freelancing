@@ -2,28 +2,66 @@ import Icon from '@/components/UI/Icon';
 import StatusBadge from '@/components/common/admin/StatusBadge';
 import TableFooter from '@/components/common/admin/TableFooter';
 import TableToolbar from '@/components/common/admin/TableToolbar';
+import useListFilters from '@/hooks/useListFilters';
 import {
     PRODUCT_FILTERS,
     PRODUCT_TABLE as PRODUCTS,
 } from '@/lib/adminData.jsx';
 import { useEffect, useRef, useState } from 'react';
 
+function matchesProduct(product, query, filters) {
+    const matchesQuery =
+        !query ||
+        [product.name, product.sku].some((value) =>
+            value.toLowerCase().includes(query),
+        );
+
+    return (
+        matchesQuery &&
+        (!filters.category ||
+            product.category.toLowerCase() === filters.category) &&
+        (!filters.status || product.status.toLowerCase() === filters.status)
+    );
+}
+
 export default function ProductsTable() {
     const [selectedSkus, setSelectedSkus] = useState([]);
     const selectAllRef = useRef(null);
-    const total = PRODUCTS.length;
+    const {
+        searchQuery,
+        setSearchQuery,
+        filters,
+        setFilter,
+        currentPage,
+        setCurrentPage,
+        filteredItems: filteredProducts,
+        paginatedItems: paginatedProducts,
+        totalPages,
+    } = useListFilters(PRODUCTS, {
+        initialFilters: { category: '', status: '' },
+        matchesItem: matchesProduct,
+        pageSize: 8,
+    });
+    const total = filteredProducts.length;
     const selectedCount = selectedSkus.length;
+    const selectedVisibleCount = filteredProducts.filter((product) =>
+        selectedSkus.includes(product.sku),
+    ).length;
 
     useEffect(() => {
         if (selectAllRef.current) {
             selectAllRef.current.indeterminate =
-                selectedCount > 0 && selectedCount < total;
+                selectedVisibleCount > 0 && selectedVisibleCount < total;
         }
-    }, [selectedCount, total]);
+    }, [selectedVisibleCount, total]);
 
     function handleSelectAll(event) {
-        setSelectedSkus(
-            event.target.checked ? PRODUCTS.map((product) => product.sku) : [],
+        const visibleSkus = filteredProducts.map((product) => product.sku);
+
+        setSelectedSkus((current) =>
+            event.target.checked
+                ? [...new Set([...current, ...visibleSkus])]
+                : current.filter((sku) => !visibleSkus.includes(sku)),
         );
     }
 
@@ -53,6 +91,10 @@ export default function ProductsTable() {
                 id="products"
                 placeholder="Search by name or SKU"
                 filters={PRODUCT_FILTERS}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                filterValues={filters}
+                onFilterChange={setFilter}
                 selected={selectedCount}
             />
 
@@ -68,7 +110,8 @@ export default function ProductsTable() {
                                     aria-label="Select all products"
                                     ref={selectAllRef}
                                     checked={
-                                        total > 0 && selectedCount === total
+                                        total > 0 &&
+                                        selectedVisibleCount === total
                                     }
                                     onChange={handleSelectAll}
                                 />
@@ -105,7 +148,17 @@ export default function ProductsTable() {
                         </tr>
                     </thead>
                     <tbody>
-                        {PRODUCTS.map((product) => (
+                        {paginatedProducts.length === 0 && (
+                            <tr>
+                                <td
+                                    className="text-center text-brand-muted"
+                                    colSpan={9}
+                                >
+                                    No products match your search or filters.
+                                </td>
+                            </tr>
+                        )}
+                        {paginatedProducts.map((product) => (
                             <tr
                                 className="transition-colors hover:bg-brand-background/70"
                                 key={product.sku}
@@ -248,10 +301,11 @@ export default function ProductsTable() {
             </div>
 
             <TableFooter
-                shown={8}
-                total={248}
-                pages={4}
-                current={1}
+                shown={paginatedProducts.length}
+                total={total}
+                pages={totalPages}
+                current={currentPage}
+                onPageChange={setCurrentPage}
                 label="Products pagination"
             />
         </section>

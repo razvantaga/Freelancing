@@ -5,6 +5,10 @@ export default function TableToolbar({
     id,
     placeholder = 'Search',
     filters = [],
+    searchQuery = '',
+    onSearchChange,
+    filterValues = {},
+    onFilterChange,
     selected = 0,
 }) {
     return (
@@ -13,6 +17,7 @@ export default function TableToolbar({
                 className="w-full min-[768px]:w-auto min-[768px]:grow"
                 role="search"
                 action="#"
+                onSubmit={(event) => event.preventDefault()}
             >
                 <label htmlFor={id + 'Search'} className="sr-only">
                     {placeholder}
@@ -27,6 +32,8 @@ export default function TableToolbar({
                         id={id + 'Search'}
                         name="q"
                         placeholder={placeholder}
+                        value={searchQuery}
+                        onChange={(event) => onSearchChange(event.target.value)}
                     />
                 </div>
             </form>
@@ -43,6 +50,10 @@ export default function TableToolbar({
                             className="w-full appearance-none border border-brand/15 bg-white py-2 pr-10 pl-4 text-sm text-brand transition-colors outline-none focus:border-brand"
                             id={id + 'Filter' + (index + 1)}
                             name={filter.name}
+                            value={filterValues[filter.name] || ''}
+                            onChange={(event) =>
+                                onFilterChange(filter.name, event.target.value)
+                            }
                         >
                             <option value="">{filter.label}: All</option>
                             {(filter.options || []).map((option) => (

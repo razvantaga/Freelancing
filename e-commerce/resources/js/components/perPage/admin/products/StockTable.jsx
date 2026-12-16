@@ -1,9 +1,56 @@
 import StatusBadge from '@/components/common/admin/StatusBadge';
 import TableFooter from '@/components/common/admin/TableFooter';
 import TableToolbar from '@/components/common/admin/TableToolbar';
+import useListFilters from '@/hooks/useListFilters';
 import { PRODUCTS, RESERVED, WAREHOUSES } from '@/lib/adminData.jsx';
 
+// Warehouse, reserved quantity and status are resolved up front so they stay
+// attached to each product after filtering and pagination.
+const STOCK_ROWS = PRODUCTS.map((product, index) => ({
+    ...product,
+    position: index,
+    warehouse: WAREHOUSES[index] || '',
+    reserved: RESERVED[index] || 0,
+    stockStatus:
+        product.stock === 0
+            ? 'Out of stock'
+            : product.stock < 20
+              ? 'Low stock'
+              : 'In stock',
+}));
+
+function matchesStockRow(row, query, filters) {
+    const matchesQuery =
+        !query ||
+        [row.name, row.sku].some((value) =>
+            value.toLowerCase().includes(query),
+        );
+
+    return (
+        matchesQuery &&
+        (!filters.warehouse ||
+            row.warehouse.toLowerCase() === filters.warehouse) &&
+        (!filters.status || row.stockStatus.toLowerCase() === filters.status)
+    );
+}
+
 export default function StockTable() {
+    const {
+        searchQuery,
+        setSearchQuery,
+        filters,
+        setFilter,
+        currentPage,
+        setCurrentPage,
+        filteredItems: filteredRows,
+        paginatedItems: paginatedRows,
+        totalPages,
+    } = useListFilters(STOCK_ROWS, {
+        initialFilters: { warehouse: '', status: '' },
+        matchesItem: matchesStockRow,
+        pageSize: 8,
+    });
+
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -33,6 +80,10 @@ export default function StockTable() {
                         options: ['In stock', 'Low stock', 'Out of stock'],
                     },
                 ]}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                filterValues={filters}
+                onFilterChange={setFilter}
             />
 
             <div className="overflow-x-auto">
@@ -65,18 +116,22 @@ export default function StockTable() {
                         </tr>
                     </thead>
                     <tbody>
-                        {PRODUCTS.map((product, index) => {
-                            const reserved = RESERVED[index] || 0;
+                        {paginatedRows.length === 0 && (
+                            <tr>
+                                <td
+                                    className="text-center text-brand-muted"
+                                    colSpan={7}
+                                >
+                                    No products match your search or filters.
+                                </td>
+                            </tr>
+                        )}
+                        {paginatedRows.map((product) => {
+                            const index = product.position;
                             const onHold =
-                                reserved <= product.stock
-                                    ? reserved
+                                product.reserved <= product.stock
+                                    ? product.reserved
                                     : product.stock;
-                            const stockStatus =
-                                product.stock === 0
-                                    ? 'Out of stock'
-                                    : product.stock < 20
-                                        ? 'Low stock'
-                                        : 'In stock';
 
                             return (
                                 <tr
@@ -92,7 +147,7 @@ export default function StockTable() {
                                         </span>
                                     </td>
                                     <td className="hidden text-sm min-[768px]:table-cell">
-                                        {WAREHOUSES[index]}
+                                        {product.warehouse}
                                     </td>
                                     <td className="text-right">
                                         {product.stock}
@@ -104,7 +159,9 @@ export default function StockTable() {
                                         {product.stock - onHold}
                                     </td>
                                     <td>
-                                        <StatusBadge status={stockStatus} />
+                                        <StatusBadge
+                                            status={product.stockStatus}
+                                        />
                                     </td>
                                     <td className="text-right">
                                         <label
@@ -143,10 +200,11 @@ export default function StockTable() {
             </div>
 
             <TableFooter
-                shown={8}
-                total={64}
-                pages={8}
-                current={1}
+                shown={paginatedRows.length}
+                total={filteredRows.length}
+                pages={totalPages}
+                current={currentPage}
+                onPageChange={setCurrentPage}
                 label="Stock pagination"
                 listClassName="flex-wrap"
             />

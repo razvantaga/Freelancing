@@ -3,24 +3,60 @@ import Avatar from '@/components/common/admin/Avatar';
 import StatusBadge from '@/components/common/admin/StatusBadge';
 import TableFooter from '@/components/common/admin/TableFooter';
 import TableToolbar from '@/components/common/admin/TableToolbar';
+import useListFilters from '@/hooks/useListFilters';
 import { CUSTOMERS } from '@/lib/adminData.jsx';
 import { useEffect, useRef, useState } from 'react';
+
+function matchesCustomer(customer, query, filters) {
+    const matchesQuery =
+        !query ||
+        [customer.name, customer.email, customer.location].some((value) =>
+            value.toLowerCase().includes(query),
+        );
+
+    return (
+        matchesQuery &&
+        (!filters.segment || customer.segment.toLowerCase() === filters.segment)
+    );
+}
 
 export default function CustomersTable() {
     const [selected, setSelected] = useState([]);
     const selectAllRef = useRef(null);
-    const total = CUSTOMERS.length;
+    const {
+        searchQuery,
+        setSearchQuery,
+        filters,
+        setFilter,
+        currentPage,
+        setCurrentPage,
+        filteredItems: filteredCustomers,
+        paginatedItems: paginatedCustomers,
+        totalPages,
+    } = useListFilters(CUSTOMERS, {
+        initialFilters: { segment: '' },
+        matchesItem: matchesCustomer,
+        pageSize: 8,
+    });
+    const total = filteredCustomers.length;
+    const selectedVisibleCount = filteredCustomers.filter((customer) =>
+        selected.includes(customer.email),
+    ).length;
 
     useEffect(() => {
         selectAllRef.current.indeterminate =
-            selected.length > 0 && selected.length < total;
-    }, [selected, total]);
+            selectedVisibleCount > 0 && selectedVisibleCount < total;
+    }, [selectedVisibleCount, total]);
 
     function handleSelectAll(event) {
-        setSelected(
+        const visibleEmails = filteredCustomers.map(
+            (customer) => customer.email,
+        );
+
+        setSelected((current) =>
             event.target.checked
-                ? CUSTOMERS.map((customer) => customer.email)
-                : [],
+                ? [...new Set([...current, ...visibleEmails])]
+                : current.filter((email) => !visibleEmails.includes(email)),
         );
     }
 
@@ -56,6 +92,10 @@ export default function CustomersTable() {
                         options: ['VIP', 'Returning', 'New'],
                     },
                 ]}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                filterValues={filters}
+                onFilterChange={setFilter}
                 selected={selected.length}
             />
 
@@ -70,7 +110,8 @@ export default function CustomersTable() {
                                     type="checkbox"
                                     ref={selectAllRef}
                                     checked={
-                                        total > 0 && selected.length === total
+                                        total > 0 &&
+                                        selectedVisibleCount === total
                                     }
                                     onChange={handleSelectAll}
                                     aria-label="Select all customers"
@@ -102,7 +143,17 @@ export default function CustomersTable() {
                         </tr>
                     </thead>
                     <tbody>
-                        {CUSTOMERS.map((customer) => (
+                        {paginatedCustomers.length === 0 && (
+                            <tr>
+                                <td
+                                    className="text-center text-brand-muted"
+                                    colSpan={8}
+                                >
+                                    No customers match your search or filters.
+                                </td>
+                            </tr>
+                        )}
+                        {paginatedCustomers.map((customer) => (
                             <tr
                                 className="transition-colors hover:bg-brand-background/70"
                                 key={customer.email}
@@ -174,10 +225,11 @@ export default function CustomersTable() {
             </div>
 
             <TableFooter
-                shown={8}
-                total={12480}
-                pages={5}
-                current={1}
+                shown={paginatedCustomers.length}
+                total={total}
+                pages={totalPages}
+                current={currentPage}
+                onPageChange={setCurrentPage}
                 label="Customers pagination"
             />
         </section>

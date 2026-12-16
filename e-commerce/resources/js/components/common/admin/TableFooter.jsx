@@ -5,6 +5,7 @@ export default function TableFooter({
     total,
     pages,
     current = 1,
+    onPageChange,
     label = 'Table pagination',
     listClassName = '',
 }) {
@@ -38,6 +39,10 @@ export default function TableFooter({
                             className="flex items-center justify-center px-3 py-1.5 text-sm text-brand-muted transition-colors hover:bg-brand-light/60"
                             href="#"
                             aria-label="Previous page"
+                            onClick={(event) => {
+                                event.preventDefault();
+                                onPageChange(current - 1);
+                            }}
                         >
                             <Icon name="chevron-left" size={14} />
                         </a>
@@ -56,6 +61,10 @@ export default function TableFooter({
                                         : 'text-brand-muted hover:bg-brand-light/60')
                                 }
                                 href="#"
+                                onClick={(event) => {
+                                    event.preventDefault();
+                                    onPageChange(page);
+                                }}
                             >
                                 {page}
                             </a>
@@ -63,7 +72,7 @@ export default function TableFooter({
                     ))}
                     <li
                         className={
-                            current === pages
+                            current >= pages
                                 ? 'pointer-events-none list-none opacity-50'
                                 : 'list-none'
                         }
@@ -72,6 +81,10 @@ export default function TableFooter({
                             className="flex items-center justify-center px-3 py-1.5 text-sm text-brand-muted transition-colors hover:bg-brand-light/60"
                             href="#"
                             aria-label="Next page"
+                            onClick={(event) => {
+                                event.preventDefault();
+                                onPageChange(current + 1);
+                            }}
                         >
                             <Icon name="chevron-right" size={14} />
                         </a>

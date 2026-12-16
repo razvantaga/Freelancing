@@ -2,12 +2,25 @@ import Icon from '@/components/UI/Icon';
 import Avatar from '@/components/common/admin/Avatar';
 import StatusBadge from '@/components/common/admin/StatusBadge';
 import TableFooter from '@/components/common/admin/TableFooter';
+import useListFilters from '@/hooks/useListFilters';
 import { REVIEWS } from '@/lib/adminData.jsx';
 import { useState } from 'react';
 import Rating from './Rating';
 
 export default function ReviewsList() {
     const [openReplies, setOpenReplies] = useState({});
+    // The list has no search or filter controls yet, so every review matches.
+    const {
+        currentPage,
+        setCurrentPage,
+        filteredItems: filteredReviews,
+        paginatedItems: paginatedReviews,
+        totalPages,
+    } = useListFilters(REVIEWS, {
+        initialFilters: {},
+        matchesItem: () => true,
+        pageSize: 4,
+    });
 
     return (
         <section
@@ -24,8 +37,9 @@ export default function ReviewsList() {
             </div>
 
             <ul className="mb-0 list-none px-4">
-                {REVIEWS.map((review, index) => {
-                    const number = index + 1;
+                {paginatedReviews.map((review, index) => {
+                    // Position in the full list keeps reply ids unique across pages.
+                    const number = REVIEWS.indexOf(review) + 1;
 
                     return (
                         <li
@@ -154,10 +168,11 @@ export default function ReviewsList() {
             </ul>
 
             <TableFooter
-                shown={4}
-                total={1734}
-                pages={5}
-                current={1}
+                shown={paginatedReviews.length}
+                total={filteredReviews.length}
+                pages={totalPages}
+                current={currentPage}
+                onPageChange={setCurrentPage}
                 label="Reviews pagination"
             />
         </section>

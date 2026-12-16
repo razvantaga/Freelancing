@@ -3,25 +3,71 @@ import StatusBadge from "@/components/common/admin/StatusBadge";
 import TableFooter from "@/components/common/admin/TableFooter";
 import TableToolbar from "@/components/common/admin/TableToolbar";
 import Icon from "@/components/UI/Icon";
+import useListFilters from "@/hooks/useListFilters";
 import { ORDER_FILTERS, ORDER_STATUS_TABS, ORDERS } from "@/lib/adminData";
 import { useEffect, useRef, useState } from "react";
+
+function matchesOrder(order, query, filters) {
+    const matchesQuery =
+        !query ||
+        [order.id, order.customer, order.email].some((value) =>
+            value.toLowerCase().includes(query),
+        );
+
+    return (
+        matchesQuery &&
+        (!filters.status || order.status.toLowerCase() === filters.status) &&
+        (!filters.payment || order.payment.toLowerCase() === filters.payment) &&
+        (!filters.personalization ||
+            order.personalization.toLowerCase() === filters.personalization)
+    );
+}
 
 export default function OrdersTable() {
     const [selectedIds, setSelectedIds] = useState([]);
     const selectAllRef = useRef(null);
-    const total = ORDERS.length;
+    const {
+        searchQuery,
+        setSearchQuery,
+        filters,
+        setFilter,
+        currentPage,
+        setCurrentPage,
+        filteredItems: filteredOrders,
+        paginatedItems: paginatedData,
+        totalPages,
+    } = useListFilters(ORDERS, {
+        initialFilters: { status: "", payment: "", personalization: "" },
+        matchesItem: matchesOrder,
+        pageSize: 8,
+    });
+
+    const total = filteredOrders.length;
     const selectedCount = selectedIds.length;
+    const selectedVisibleCount = filteredOrders.filter((order) =>
+        selectedIds.includes(order.id),
+    ).length;
 
     useEffect(() => {
         if (selectAllRef.current) {
             selectAllRef.current.indeterminate =
-                selectedCount > 0 && selectedCount < total;
+                selectedVisibleCount > 0 && selectedVisibleCount < total;
         }
-    }, [selectedCount, total]);
+    }, [selectedVisibleCount, total]);
 
     function handleSelectAll(event) {
-        setSelectedIds(
-            event.target.checked ? ORDERS.map((order) => order.id) : [],
+        setSelectedIds((current) =>
+            event.target.checked
+                ? [
+                    ...new Set([
+                        ...current,
+                        ...filteredOrders.map((order) => order.id),
+                    ]),
+                ]
+                : current.filter(
+                    (id) =>
+                        !filteredOrders.some((order) => order.id === id),
+                ),
         );
     }
 
@@ -46,30 +92,41 @@ export default function OrdersTable() {
                     className="flex flex-nowrap gap-4 overflow-x-auto border-b border-brand/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     aria-label="Filter orders by status"
                 >
-                    {ORDER_STATUS_TABS.map((tab, index) => (
-                        <li className="list-none" key={tab.label}>
-                            <a
-                                className={
-                                    'flex items-center px-3 py-2 text-sm whitespace-nowrap transition-colors' +
-                                    (index === 0 ? ' bg-brand text-white' : '')
-                                }
-                                href="#"
-                                aria-current={index === 0 ? 'page' : undefined}
-                            >
-                                {tab.label}{' '}
-                                <span
+                    {ORDER_STATUS_TABS.map((tab, index) => {
+                        // The first tab ("All") clears the status filter.
+                        const tabStatus =
+                            index === 0 ? "" : tab.label.toLowerCase();
+                        const isActive = filters.status === tabStatus;
+
+                        return (
+                            <li className="list-none" key={tab.label}>
+                                <a
                                     className={
-                                        'ms-2 inline-flex items-center px-2 py-0.5 text-xs font-medium whitespace-nowrap ' +
-                                        (index === 0
-                                            ? 'bg-white/15 text-white'
-                                            : 'bg-brand-light text-brand-muted')
+                                        'flex items-center px-3 py-2 text-sm whitespace-nowrap transition-colors' +
+                                        (isActive ? ' bg-brand text-white' : '')
                                     }
+                                    href="#"
+                                    aria-current={isActive ? 'page' : undefined}
+                                    onClick={(event) => {
+                                        event.preventDefault();
+                                        setFilter("status", tabStatus);
+                                    }}
                                 >
-                                    {tab.count}
-                                </span>
-                            </a>
-                        </li>
-                    ))}
+                                    {tab.label}{' '}
+                                    <span
+                                        className={
+                                            'ms-2 inline-flex items-center px-2 py-0.5 text-xs font-medium whitespace-nowrap ' +
+                                            (isActive
+                                                ? 'bg-white/15 text-white'
+                                                : 'bg-brand-light text-brand-muted')
+                                        }
+                                    >
+                                        {tab.count}
+                                    </span>
+                                </a>
+                            </li>
+                        );
+                    })}
                 </ul>
             </div>
 
@@ -77,6 +134,10 @@ export default function OrdersTable() {
                 id="orders"
                 placeholder="Search by order, customer or email"
                 filters={ORDER_FILTERS}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                filterValues={filters}
+                onFilterChange={setFilter}
                 selected={selectedCount}
             />
 
@@ -92,7 +153,8 @@ export default function OrdersTable() {
                                     aria-label="Select all orders"
                                     ref={selectAllRef}
                                     checked={
-                                        total > 0 && selectedCount === total
+                                        total > 0 &&
+                                        selectedVisibleCount === total
                                     }
                                     onChange={handleSelectAll}
                                 />
@@ -124,7 +186,17 @@ export default function OrdersTable() {
                         </tr>
                     </thead>
                     <tbody>
-                        {ORDERS.map((order) => (
+                        {paginatedData.length === 0 && (
+                            <tr>
+                                <td
+                                    className="text-center text-brand-muted"
+                                    colSpan={9}
+                                >
+                                    No orders match your search or filters.
+                                </td>
+                            </tr>
+                        )}
+                        {paginatedData.map((order) => (
                             <tr
                                 className="transition-colors hover:bg-brand-background/70"
                                 key={order.id}
@@ -259,10 +331,11 @@ export default function OrdersTable() {
             </div>
 
             <TableFooter
-                shown={8}
-                total={1846}
-                pages={5}
-                current={1}
+                shown={paginatedData.length}
+                total={total}
+                pages={totalPages}
+                current={currentPage}
+                onPageChange={setCurrentPage}
                 label="Orders pagination"
             />
         </section>
