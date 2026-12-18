@@ -13,11 +13,21 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            // Foreign key to roles is added in the add_role_id_foreign_to_users_table migration.
+            $table->foreignId('role_id')->nullable()->index();
             $table->string('name');
+            $table->string('first_name', 100)->nullable();
+            $table->string('last_name', 100)->nullable();
             $table->string('email')->unique();
+            $table->string('phone', 30)->nullable();
+            $table->string('avatar')->nullable();
+            $table->boolean('newsletter')->default(false);
+            $table->boolean('is_verified')->default(false);
+            $table->enum('status', ['active', 'invited', 'inactive', 'blocked'])->default('active');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->timestamp('last_seen_at')->nullable();
             $table->timestamps();
         });
 

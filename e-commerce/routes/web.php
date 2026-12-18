@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+use App\Http\Controllers\Admin\CategoryController;
+
 // store routes
 
 // auth
@@ -107,3 +109,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::inertia('/team', 'admin/AdminTeam')->name('team');
     Route::inertia('/settings', 'admin/AdminSettings')->name('settings');
 });
+
+
+// admin routes
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('categories', CategoryController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+    });

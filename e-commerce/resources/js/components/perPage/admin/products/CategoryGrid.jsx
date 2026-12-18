@@ -1,26 +1,51 @@
 import Icon from '@/components/UI/Icon';
 import Chart from '@/components/common/admin/Chart';
 import StatusBadge from '@/components/common/admin/StatusBadge';
-import {
-    CATEGORY_LIST,
-} from '@/lib/adminData.jsx';
-import { chartOptions } from '@/utils/adminHelpers';
-import { useMemo } from 'react';
+import TableFooter from '@/components/common/admin/TableFooter';
 import { adminColorClasses } from '@/lib/adminStyles';
+import { chartOptions } from '@/utils/adminHelpers';
+import { useMemo, useState } from 'react';
+import CategoryActions from './CategoryActions';
 
-export default function CategoryGrid() {
+const pageSize = 6;
+
+export default function CategoryGrid({ categories, onEdit, onDelete }) {
+    console.log('Categories:', categories);
+    const [currentPage, setCurrentPage] = useState(1);
+    const startIndex = (currentPage - 1) * pageSize;
+
+    const paginatedCategories = categories.slice(
+        startIndex,
+        startIndex + pageSize,
+    );
+
+    const shown = Math.min(
+        startIndex + paginatedCategories.length,
+        categories.length,
+    );
+    const totalPages = Math.ceil(categories.length / pageSize);
+    const paginatedItems = categories.slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize,
+    );
+
     const trendOptions = useMemo(
         () =>
-            CATEGORY_LIST.map((category) =>
+            categories.map((category) =>
                 chartOptions({
                     type: 'bar',
                     sparkline: true,
                     height: 44,
-                    colors: [category.color],
-                    series: [{ name: 'Orders', data: category.trend }],
+                    colors: [category.color ?? 'primary'],
+                    series: [
+                        {
+                            name: 'Orders',
+                            data: category.trend ?? [],
+                        },
+                    ],
                 }),
             ),
-        [],
+        [categories],
     );
 
     return (
@@ -29,7 +54,7 @@ export default function CategoryGrid() {
                 All categories
             </h2>
             <div className="grid grid-cols-12 gap-6">
-                {CATEGORY_LIST.map((category, index) => (
+                {paginatedItems.map((category, index) => (
                     <div
                         className="col-span-12 min-[768px]:col-span-6"
                         key={category.name}
@@ -42,7 +67,8 @@ export default function CategoryGrid() {
                                             className={
                                                 'inline-flex shrink-0 p-2 ' +
                                                 adminColorClasses(
-                                                    category.color,
+                                                    category.color ?? 'primary',
+                                                    'soft',
                                                 )
                                             }
                                         >
@@ -94,18 +120,25 @@ export default function CategoryGrid() {
                                 >
                                     View products
                                 </a>
-                                <button
-                                    type="button"
-                                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 border border-brand/15 bg-white text-xs font-medium tracking-[0.12em] text-brand uppercase transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
-                                    aria-label={'Edit ' + category.name}
-                                >
-                                    <Icon name="edit" size={14} />
-                                </button>
+                                <CategoryActions
+                                    category={category}
+                                    onEdit={onEdit}
+                                    onDelete={onDelete}
+                                />
                             </div>
                         </article>
                     </div>
                 ))}
             </div>
+
+            <TableFooter
+                shown={shown}
+                total={categories.length}
+                pages={totalPages}
+                current={currentPage}
+                onPageChange={setCurrentPage}
+                label="Categories pagination"
+            />
         </section>
     );
 }

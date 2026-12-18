@@ -1,11 +1,11 @@
-import Avatar from "@/components/common/admin/Avatar";
-import StatusBadge from "@/components/common/admin/StatusBadge";
-import TableFooter from "@/components/common/admin/TableFooter";
-import TableToolbar from "@/components/common/admin/TableToolbar";
-import Icon from "@/components/UI/Icon";
-import useListFilters from "@/hooks/useListFilters";
-import { ORDER_FILTERS, ORDER_STATUS_TABS, ORDERS } from "@/lib/adminData";
-import { useEffect, useRef, useState } from "react";
+import Avatar from '@/components/common/admin/Avatar';
+import StatusBadge from '@/components/common/admin/StatusBadge';
+import TableFooter from '@/components/common/admin/TableFooter';
+import TableToolbar from '@/components/common/admin/TableToolbar';
+import Icon from '@/components/UI/Icon';
+import useListFilters from '@/hooks/useListFilters';
+import { ORDER_FILTERS, ORDER_STATUS_TABS, ORDERS } from '@/lib/adminData';
+import { useEffect, useRef, useState } from 'react';
 
 function matchesOrder(order, query, filters) {
     const matchesQuery =
@@ -37,7 +37,7 @@ export default function OrdersTable() {
         paginatedItems: paginatedData,
         totalPages,
     } = useListFilters(ORDERS, {
-        initialFilters: { status: "", payment: "", personalization: "" },
+        initialFilters: { status: '', payment: '', personalization: '' },
         matchesItem: matchesOrder,
         pageSize: 8,
     });
@@ -59,15 +59,14 @@ export default function OrdersTable() {
         setSelectedIds((current) =>
             event.target.checked
                 ? [
-                    ...new Set([
-                        ...current,
-                        ...filteredOrders.map((order) => order.id),
-                    ]),
-                ]
+                      ...new Set([
+                          ...current,
+                          ...filteredOrders.map((order) => order.id),
+                      ]),
+                  ]
                 : current.filter(
-                    (id) =>
-                        !filteredOrders.some((order) => order.id === id),
-                ),
+                      (id) => !filteredOrders.some((order) => order.id === id),
+                  ),
         );
     }
 
@@ -95,7 +94,7 @@ export default function OrdersTable() {
                     {ORDER_STATUS_TABS.map((tab, index) => {
                         // The first tab ("All") clears the status filter.
                         const tabStatus =
-                            index === 0 ? "" : tab.label.toLowerCase();
+                            index === 0 ? '' : tab.label.toLowerCase();
                         const isActive = filters.status === tabStatus;
 
                         return (
@@ -109,7 +108,7 @@ export default function OrdersTable() {
                                     aria-current={isActive ? 'page' : undefined}
                                     onClick={(event) => {
                                         event.preventDefault();
-                                        setFilter("status", tabStatus);
+                                        setFilter('status', tabStatus);
                                     }}
                                 >
                                     {tab.label}{' '}

@@ -2,15 +2,46 @@ import Footer from '@/components/common/admin/Footer';
 import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 
-import { useEffect } from 'react';
 import CategoriesHeader from '@/components/perPage/admin/products/CategoriesHeader';
-import CategoryGrid from '@/components/perPage/admin/products/CategoryGrid';
 import CategoryForm from '@/components/perPage/admin/products/CategoryForm';
+import CategoryGrid from '@/components/perPage/admin/products/CategoryGrid';
 
-export default function AdminCategories() {
+import { router } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+
+export default function AdminCategories({ categories }) {
+    const [editingCategory, setEditingCategory] = useState(null);
+    const [deletingCategory, setDeletingCategory] = useState(null);
+
     useEffect(() => {
         document.title = 'Categories | Northwind Admin';
     }, []);
+
+    const handleEdit = (category) => {
+        setEditingCategory(category);
+    };
+
+    const handleDelete = (category) => {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete "${category.name}"?`,
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        router.delete(`/admin/categories/${category.id}`, {
+            preserveScroll: true,
+        });
+    };
+
+    const handleCancelEdit = () => {
+        setEditingCategory(null);
+    };
+
+    const handleCancelDelete = () => {
+        setDeletingCategory(null);
+    };
 
     return (
         <>
@@ -38,10 +69,18 @@ export default function AdminCategories() {
 
                         <div className="grid grid-cols-12 gap-6">
                             <div className="col-span-12 min-[1200px]:col-span-8">
-                                <CategoryGrid />
+                                <CategoryGrid
+                                    categories={categories}
+                                    onEdit={handleEdit}
+                                    onDelete={handleDelete}
+                                />
                             </div>
+
                             <div className="col-span-12 min-[1200px]:col-span-4">
-                                <CategoryForm />
+                                <CategoryForm
+                                    category={editingCategory}
+                                    onCancel={handleCancelEdit}
+                                />
                             </div>
                         </div>
                     </main>

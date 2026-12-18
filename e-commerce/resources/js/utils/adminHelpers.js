@@ -26,6 +26,10 @@ export function formatValue(value, format, compact) {
 }
 
 export function resolveColor(name) {
+     if (typeof name !== 'string' || !name) {
+        return PALETTE.primary;
+    }
+
     if (name.charAt(0) === '#') {
         return name;
     }
@@ -436,6 +440,10 @@ export function buildOptions(config) {
 }
 
 export function getColor(name) {
+    if (typeof name !== 'string' || !name) {
+        return PALETTE.primary;
+    }
+
   if (name.charAt(0) === '#') {
     return name;
   }
