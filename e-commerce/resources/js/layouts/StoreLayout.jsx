@@ -17,7 +17,7 @@ export default function StoreLayout({
             <Header
                 storeName={storeName}
                 activePage={activePage}
-                categories={categories}
+                // categories={categories}
                 wishlistCount={wishlistCount}
                 cartCount={cartCount}
             />

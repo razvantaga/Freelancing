@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 import Button from '@/components/UI/Button';
@@ -68,12 +68,15 @@ function Icon({ name, size = 21 }) {
 export default function Header({
     storeName = 'Personalized Shop',
     activePage = 'home',
-    categories = [],
+    // categories = [],
     wishlistCount = 0,
     cartCount = 0,
 }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isShopOpen, setIsShopOpen] = useState(false);
+
+    const { storeCategories } = usePage().props;
+    console.log(storeCategories);
 
     const navItems = [
         { label: 'Home', href: '/', key: 'home' },
@@ -225,94 +228,72 @@ export default function Header({
                             </Button>
 
                             {isShopOpen && (
-                                <div className="absolute top-full left-1/2 z-50 mt-3 w-[600px] -translate-x-1/2 border border-brand/10 bg-white p-8 shadow-xl">
-                                    <div className="grid grid-cols-2 gap-10">
-                                        <div>
-                                            <h3 className="mb-5 text-xs font-semibold tracking-[0.15em] text-brand uppercase">
-                                                Categories
-                                            </h3>
+                                <div className="absolute top-full left-1/2 z-50 mt-3 w-[900px] -translate-x-1/2 border border-brand/10 bg-white p-8 shadow-xl">
+                                    <div>
+                                        <h3 className="mb-6 text-xs font-semibold tracking-[0.15em] text-brand uppercase">
+                                            Shop by category
+                                        </h3>
 
-                                            <ul className="space-y-4">
-                                                <li>
+                                        <ul className="grid grid-cols-4 gap-x-8 gap-y-5">
+                                            <li>
+                                                <Link
+                                                    href="/shop"
+                                                    onClick={closeMenus}
+                                                    className="text-sm font-semibold text-brand no-underline transition-colors hover:text-brand/60"
+                                                >
+                                                    Shop all
+                                                </Link>
+                                            </li>
+
+                                            {storeCategories.map((category) => (
+                                                <li key={category.id}>
                                                     <Link
-                                                        href="/shop"
+                                                        href={`/collections/${category.slug}`}
                                                         onClick={closeMenus}
                                                         className="text-sm text-brand-muted no-underline transition-colors hover:text-brand"
                                                     >
-                                                        Shop all
+                                                        {category.name}
                                                     </Link>
                                                 </li>
+                                            ))}
+                                        </ul>
+                                    </div>
 
-                                                {categories.map((category) => (
-                                                    <li
-                                                        key={
-                                                            category.id ??
-                                                            category.url
-                                                        }
-                                                    >
-                                                        <Link
-                                                            href={category.url}
-                                                            onClick={closeMenus}
-                                                            className="text-sm text-brand-muted no-underline transition-colors hover:text-brand"
-                                                        >
-                                                            {category.name}
-                                                        </Link>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-
-                                        <div className="flex flex-col justify-between border-l border-brand/10 pl-8">
-                                            <div>
-                                                <h3 className="mb-5 text-xs font-semibold tracking-[0.15em] text-brand uppercase">
-                                                    Discover
-                                                </h3>
-
-                                                <ul className="space-y-4">
-                                                    <li>
-                                                        <Link
-                                                            href="/shop"
-                                                            onClick={closeMenus}
-                                                            className="text-sm text-brand-muted no-underline hover:text-brand"
-                                                        >
-                                                            New arrivals
-                                                        </Link>
-                                                    </li>
-
-                                                    <li>
-                                                        <Link
-                                                            href="/shop"
-                                                            onClick={closeMenus}
-                                                            className="text-sm text-brand-muted no-underline hover:text-brand"
-                                                        >
-                                                            Bestsellers
-                                                        </Link>
-                                                    </li>
-
-                                                    <li>
-                                                        <Link
-                                                            href="/shop"
-                                                            onClick={closeMenus}
-                                                            className="text-sm text-brand-muted no-underline hover:text-brand"
-                                                        >
-                                                            Personalized gifts
-                                                        </Link>
-                                                    </li>
-                                                </ul>
-                                            </div>
+                                    <div className="mt-8 flex items-center justify-between border-t border-brand/10 pt-5">
+                                        <div className="flex items-center gap-8">
+                                            <Link
+                                                href="/shop"
+                                                onClick={closeMenus}
+                                                className="text-xs tracking-[0.1em] text-brand-muted uppercase no-underline hover:text-brand"
+                                            >
+                                                New arrivals
+                                            </Link>
 
                                             <Link
                                                 href="/shop"
                                                 onClick={closeMenus}
-                                                className="mt-8 inline-flex items-center gap-2 border-b border-brand pb-2 text-xs tracking-[0.12em] text-brand uppercase no-underline hover:opacity-60"
+                                                className="text-xs tracking-[0.1em] text-brand-muted uppercase no-underline hover:text-brand"
                                             >
-                                                Explore the collection
-                                                <Icon
-                                                    name="arrowRight"
-                                                    size={15}
-                                                />
+                                                Bestsellers
+                                            </Link>
+
+                                            <Link
+                                                href="/shop"
+                                                onClick={closeMenus}
+                                                className="text-xs tracking-[0.1em] text-brand-muted uppercase no-underline hover:text-brand"
+                                            >
+                                                Personalized gifts
                                             </Link>
                                         </div>
+
+                                        <Link
+                                            href="/shop"
+                                            onClick={closeMenus}
+                                            className="inline-flex items-center gap-2 border-b border-brand pb-1 text-xs tracking-[0.12em] text-brand uppercase no-underline hover:opacity-60"
+                                        >
+                                            Explore the collection
+                                            <Icon name="arrowRight" size={15} />
+                                        </Link>
                                     </div>
                                 </div>
                             )}
