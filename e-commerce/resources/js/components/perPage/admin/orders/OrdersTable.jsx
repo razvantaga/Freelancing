@@ -23,6 +23,17 @@ function matchesOrder(order, query, filters) {
     );
 }
 
+// Number of orders per status, keyed by the lowercase status.
+function countOrdersByStatus(orders) {
+    return orders.reduce((counts, order) => {
+        const status = order.status.toLowerCase();
+        counts[status] = (counts[status] ?? 0) + 1;
+        return counts;
+    }, {});
+}
+
+const STATUS_COUNTS = countOrdersByStatus(ORDERS);
+
 export default function OrdersTable({ onOpenOrder }) {
     const [selectedIds, setSelectedIds] = useState([]);
     const selectAllRef = useRef(null);
@@ -31,6 +42,7 @@ export default function OrdersTable({ onOpenOrder }) {
         setSearchQuery,
         filters,
         setFilter,
+        resetFilters,
         currentPage,
         setCurrentPage,
         filteredItems: filteredOrders,
@@ -43,7 +55,7 @@ export default function OrdersTable({ onOpenOrder }) {
     });
 
     const total = filteredOrders.length;
-    const selectedCount = selectedIds.length;
+    // Only selected orders that match the current search and filters count.
     const selectedVisibleCount = filteredOrders.filter((order) =>
         selectedIds.includes(order.id),
     ).length;
@@ -120,7 +132,9 @@ export default function OrdersTable({ onOpenOrder }) {
                                                 : 'bg-brand-light text-brand-muted')
                                         }
                                     >
-                                        {tab.count}
+                                        {index === 0
+                                            ? ORDERS.length
+                                            : (STATUS_COUNTS[tabStatus] ?? 0)}
                                     </span>
                                 </a>
                             </li>
@@ -137,7 +151,8 @@ export default function OrdersTable({ onOpenOrder }) {
                 onSearchChange={setSearchQuery}
                 filterValues={filters}
                 onFilterChange={setFilter}
-                selected={selectedCount}
+                onReset={resetFilters}
+                selected={selectedVisibleCount}
             />
 
             <div className="overflow-x-auto">

@@ -9,8 +9,13 @@ export default function TableToolbar({
     onSearchChange,
     filterValues = {},
     onFilterChange,
+    onReset,
     selected = 0,
 }) {
+    // The reset button is optional and shown only while something is filtered.
+    const hasActiveFilters =
+        searchQuery !== '' || Object.values(filterValues).some(Boolean);
+
     return (
         <div className="flex flex-wrap items-center gap-2 border-b border-brand/10 p-4">
             <form
@@ -71,6 +76,15 @@ export default function TableToolbar({
                     </div>
                 </Fragment>
             ))}
+            {onReset && hasActiveFilters && (
+                <button
+                    type="button"
+                    className="inline-flex items-center gap-2 border border-brand/15 bg-white px-3 py-2 text-sm text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2"
+                    onClick={onReset}
+                >
+                    <Icon name="close" size={14} /> Reset filters
+                </button>
+            )}
             <p
                 className="mb-0 text-sm text-brand-muted min-[992px]:ms-auto"
                 hidden={selected === 0}

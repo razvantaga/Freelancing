@@ -987,7 +987,7 @@ export const ORDERS = [
         color: 'primary',
     },
     {
-        id: 'NW-10482',
+        id: 'NW-10474',
         customer: 'Maria Ionescu',
         email: 'maria.ionescu@example.com',
         date: 'Nov 23, 2026',
@@ -999,7 +999,7 @@ export const ORDERS = [
         color: 'primary',
     },
     {
-        id: 'NW-10481',
+        id: 'NW-10473',
         customer: 'Alex Popescu',
         email: 'alex.popescu@example.com',
         date: 'Nov 23, 2026',
@@ -1011,7 +1011,7 @@ export const ORDERS = [
         color: 'accent',
     },
     {
-        id: 'NW-10480',
+        id: 'NW-10472',
         customer: 'Elena Dumitru',
         email: 'elena.dumitru@example.com',
         date: 'Nov 22, 2026',
@@ -1023,7 +1023,7 @@ export const ORDERS = [
         color: 'info',
     },
     {
-        id: 'NW-10479',
+        id: 'NW-10471',
         customer: 'Radu Stan',
         email: 'radu.stan@example.com',
         date: 'Nov 22, 2026',
@@ -1035,7 +1035,7 @@ export const ORDERS = [
         color: 'success',
     },
     {
-        id: 'NW-10478',
+        id: 'NW-10470',
         customer: 'Ioana Marin',
         email: 'ioana.marin@example.com',
         date: 'Nov 21, 2026',
@@ -1047,7 +1047,7 @@ export const ORDERS = [
         color: 'warning',
     },
     {
-        id: 'NW-10477',
+        id: 'NW-10469',
         customer: 'Mihai Georgescu',
         email: 'mihai.georgescu@example.com',
         date: 'Nov 21, 2026',
@@ -1059,7 +1059,7 @@ export const ORDERS = [
         color: 'danger',
     },
     {
-        id: 'NW-10476',
+        id: 'NW-10468',
         customer: 'Ana Constantin',
         email: 'ana.constantin@example.com',
         date: 'Nov 20, 2026',
@@ -1071,7 +1071,7 @@ export const ORDERS = [
         color: 'secondary',
     },
     {
-        id: 'NW-10475',
+        id: 'NW-10467',
         customer: 'Victor Lungu',
         email: 'victor.lungu@example.com',
         date: 'Nov 20, 2026',
@@ -1083,7 +1083,7 @@ export const ORDERS = [
         color: 'primary',
     },
     {
-        id: 'NW-10482',
+        id: 'NW-10466',
         customer: 'Maria Ionescu',
         email: 'maria.ionescu@example.com',
         date: 'Nov 23, 2026',
@@ -1095,7 +1095,7 @@ export const ORDERS = [
         color: 'primary',
     },
     {
-        id: 'NW-10481',
+        id: 'NW-10465',
         customer: 'Alex Popescu',
         email: 'alex.popescu@example.com',
         date: 'Nov 23, 2026',
@@ -1107,7 +1107,7 @@ export const ORDERS = [
         color: 'accent',
     },
     {
-        id: 'NW-10480',
+        id: 'NW-10464',
         customer: 'Elena Dumitru',
         email: 'elena.dumitru@example.com',
         date: 'Nov 22, 2026',
@@ -1119,7 +1119,7 @@ export const ORDERS = [
         color: 'info',
     },
     {
-        id: 'NW-10479',
+        id: 'NW-10463',
         customer: 'Radu Stan',
         email: 'radu.stan@example.com',
         date: 'Nov 22, 2026',
@@ -1131,7 +1131,7 @@ export const ORDERS = [
         color: 'success',
     },
     {
-        id: 'NW-10478',
+        id: 'NW-10462',
         customer: 'Ioana Marin',
         email: 'ioana.marin@example.com',
         date: 'Nov 21, 2026',
@@ -1143,7 +1143,7 @@ export const ORDERS = [
         color: 'warning',
     },
     {
-        id: 'NW-10477',
+        id: 'NW-10461',
         customer: 'Mihai Georgescu',
         email: 'mihai.georgescu@example.com',
         date: 'Nov 21, 2026',
@@ -1155,7 +1155,7 @@ export const ORDERS = [
         color: 'danger',
     },
     {
-        id: 'NW-10476',
+        id: 'NW-10460',
         customer: 'Ana Constantin',
         email: 'ana.constantin@example.com',
         date: 'Nov 20, 2026',
@@ -1167,7 +1167,7 @@ export const ORDERS = [
         color: 'secondary',
     },
     {
-        id: 'NW-10475',
+        id: 'NW-10459',
         customer: 'Victor Lungu',
         email: 'victor.lungu@example.com',
         date: 'Nov 20, 2026',
@@ -1179,7 +1179,7 @@ export const ORDERS = [
         color: 'primary',
     },
     {
-        id: 'NW-10482',
+        id: 'NW-10458',
         customer: 'Maria Ionescu',
         email: 'maria.ionescu@example.com',
         date: 'Nov 23, 2026',
@@ -1191,7 +1191,7 @@ export const ORDERS = [
         color: 'primary',
     },
     {
-        id: 'NW-10481',
+        id: 'NW-10457',
         customer: 'Alex Popescu',
         email: 'alex.popescu@example.com',
         date: 'Nov 23, 2026',
@@ -1203,7 +1203,7 @@ export const ORDERS = [
         color: 'accent',
     },
     {
-        id: 'NW-10480',
+        id: 'NW-10456',
         customer: 'Elena Dumitru',
         email: 'elena.dumitru@example.com',
         date: 'Nov 22, 2026',
@@ -1215,7 +1215,7 @@ export const ORDERS = [
         color: 'info',
     },
     {
-        id: 'NW-10479',
+        id: 'NW-10455',
         customer: 'Radu Stan',
         email: 'radu.stan@example.com',
         date: 'Nov 22, 2026',
@@ -1227,7 +1227,7 @@ export const ORDERS = [
         color: 'success',
     },
     {
-        id: 'NW-10478',
+        id: 'NW-10454',
         customer: 'Ioana Marin',
         email: 'ioana.marin@example.com',
         date: 'Nov 21, 2026',
@@ -1239,7 +1239,7 @@ export const ORDERS = [
         color: 'warning',
     },
     {
-        id: 'NW-10477',
+        id: 'NW-10453',
         customer: 'Mihai Georgescu',
         email: 'mihai.georgescu@example.com',
         date: 'Nov 21, 2026',
@@ -1959,12 +1959,15 @@ export const ORDER_STAT_CARDS = [
     },
 ];
 
+// Tab counts are calculated from ORDERS in OrdersTable.
 export const ORDER_STATUS_TABS = [
-    { label: 'All', count: 1846 },
-    { label: 'Pending', count: 12 },
-    { label: 'Processing', count: 34 },
-    { label: 'Shipped', count: 58 },
-    { label: 'Delivered', count: 1742 },
+    { label: 'All' },
+    { label: 'Pending' },
+    { label: 'Processing' },
+    { label: 'Shipped' },
+    { label: 'Delivered' },
+    { label: 'Cancelled' },
+    { label: 'Refunded' },
 ];
 
 export const ORDER_FILTERS = [
