@@ -4,16 +4,28 @@ import Footer from '@/components/common/admin/Footer';
 import PageHeading from '@/components/common/admin/PageHeading';
 import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
+import OrderModal from '@/components/perPage/admin/orders/OrderModal';
 import OrdersTable from '@/components/perPage/admin/orders/OrdersTable';
 
 import { ORDER_STAT_CARDS } from '@/lib/adminData.jsx';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 
 export default function AdminOrders() {
+    // order is null in create mode.
+    const [orderModal, setOrderModal] = useState({
+        isOpen: false,
+        order: null,
+    });
+
     useEffect(() => {
         document.title = 'Orders | Northwind Admin';
     }, []);
+
+    const openOrderModal = (order = null) =>
+        setOrderModal({ isOpen: true, order });
+
+    const closeOrderModal = () => setOrderModal({ isOpen: false, order: null });
 
     return (
         <>
@@ -51,20 +63,27 @@ export default function AdminOrders() {
                             >
                                 <Icon name="download" size={16} /> Export CSV
                             </a>
-                            <a
-                                href="/admin/order-detail"
+                            <button
+                                type="button"
+                                onClick={() => openOrderModal()}
                                 className="inline-flex items-center justify-center gap-2 border border-brand bg-brand px-4 py-2.5 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
                             >
                                 <Icon name="plus" size={16} /> Create order
-                            </a>
+                            </button>
                         </PageHeading>
                         <CardList cardsList={ORDER_STAT_CARDS} />
-                        <OrdersTable />
+                        <OrdersTable onOpenOrder={openOrderModal} />
                     </main>
 
                     <Footer />
                 </div>
             </div>
+
+            <OrderModal
+                isOpen={orderModal.isOpen}
+                order={orderModal.order}
+                onClose={closeOrderModal}
+            />
         </>
     );
 }

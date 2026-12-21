@@ -1,6 +1,21 @@
 import PanelHeader from '@/components/common/admin/PanelHeader';
 
-export default function PricingInventory() {
+// product is the loaded product, for the fields the form does not save yet.
+// Fields in data are bound to the product form; onChange is its change handler.
+export default function PricingInventory({
+    product = null,
+    data = {},
+    errors = {},
+    onChange,
+}) {
+    const price = Number(data.price);
+    const cost = Number(data.cost);
+    // Margin is shown only when both price and cost are known.
+    const margin =
+        price > 0 && data.cost !== '' && data.cost != null
+            ? Math.round(((price - cost) / price) * 100)
+            : null;
+
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -29,12 +44,28 @@ export default function PricingInventory() {
                                 className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                                 id="productPrice"
                                 name="price"
-                                defaultValue="24.90"
+                                value={data.price ?? ''}
+                                onChange={onChange}
+                                aria-invalid={Boolean(errors.price)}
+                                aria-describedby={
+                                    errors.price
+                                        ? 'productPriceError'
+                                        : undefined
+                                }
+                                placeholder="0.00"
                                 min="0"
                                 step="0.01"
                                 required
                             />
                         </div>
+                        {errors.price && (
+                            <p
+                                id="productPriceError"
+                                className="mt-1.5 text-sm text-red-600"
+                            >
+                                {errors.price}
+                            </p>
+                        )}
                     </div>
                     <div className="col-span-12 min-[768px]:col-span-4">
                         <label
@@ -51,12 +82,28 @@ export default function PricingInventory() {
                                 type="number"
                                 className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                                 id="productComparePrice"
-                                name="compare_price"
-                                defaultValue="29.90"
+                                name="compare_at_price"
+                                value={data.compare_at_price ?? ''}
+                                onChange={onChange}
+                                aria-invalid={Boolean(errors.compare_at_price)}
+                                aria-describedby={
+                                    errors.compare_at_price
+                                        ? 'productComparePriceError'
+                                        : undefined
+                                }
+                                placeholder="0.00"
                                 min="0"
                                 step="0.01"
                             />
                         </div>
+                        {errors.compare_at_price && (
+                            <p
+                                id="productComparePriceError"
+                                className="mt-1.5 text-sm text-red-600"
+                            >
+                                {errors.compare_at_price}
+                            </p>
+                        )}
                     </div>
                     <div className="col-span-12 min-[768px]:col-span-4">
                         <label
@@ -74,17 +121,30 @@ export default function PricingInventory() {
                                 className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                                 id="productCost"
                                 name="cost"
-                                defaultValue="9.40"
+                                value={data.cost ?? ''}
+                                onChange={onChange}
+                                aria-invalid={Boolean(errors.cost)}
+                                placeholder="0.00"
                                 min="0"
                                 step="0.01"
                                 aria-describedby="productCostHelp"
                             />
                         </div>
+                        {errors.cost && (
+                            <p
+                                id="productCostError"
+                                className="mt-1.5 text-sm text-red-600"
+                            >
+                                {errors.cost}
+                            </p>
+                        )}
                         <div
                             id="productCostHelp"
                             className="mt-1.5 block text-sm text-brand-muted"
                         >
-                            Margin: 62%
+                            {margin === null
+                                ? 'Margin is calculated from price and cost.'
+                                : 'Margin: ' + margin + '%'}
                         </div>
                     </div>
                     <div className="col-span-12 min-[768px]:col-span-4">
@@ -99,9 +159,23 @@ export default function PricingInventory() {
                             className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                             id="productSku"
                             name="sku"
-                            defaultValue="NW-TS-101"
+                            value={data.sku ?? ''}
+                            onChange={onChange}
+                            aria-invalid={Boolean(errors.sku)}
+                            aria-describedby={
+                                errors.sku ? 'productSkuError' : undefined
+                            }
+                            placeholder="e.g. NW-0001"
                             required
                         />
+                        {errors.sku && (
+                            <p
+                                id="productSkuError"
+                                className="mt-1.5 text-sm text-red-600"
+                            >
+                                {errors.sku}
+                            </p>
+                        )}
                     </div>
                     <div className="col-span-12 min-[768px]:col-span-4">
                         <label
@@ -115,7 +189,8 @@ export default function PricingInventory() {
                             className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                             id="productStock"
                             name="stock"
-                            defaultValue="342"
+                            defaultValue={product?.stock ?? ''}
+                            placeholder="0"
                             min="0"
                             required
                         />
@@ -132,7 +207,8 @@ export default function PricingInventory() {
                             className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                             id="productLowStock"
                             name="low_stock"
-                            defaultValue="25"
+                            defaultValue={product?.low_stock_threshold ?? ''}
+                            placeholder="e.g. 10"
                             min="0"
                         />
                     </div>
@@ -144,7 +220,11 @@ export default function PricingInventory() {
                                 role="switch"
                                 id="productBackorder"
                                 name="backorder"
-                                defaultChecked
+                                defaultChecked={Boolean(
+                                    product?.inventory?.some(
+                                        (row) => row.allow_backorder,
+                                    ),
+                                )}
                             />
                             <label
                                 className="text-sm text-brand"

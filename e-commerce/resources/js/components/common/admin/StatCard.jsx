@@ -37,6 +37,8 @@ export default function StatCard({ card }) {
                 </p>
 
                 <div className="mt-auto flex items-end justify-between gap-2">
+                    {/* Cards without trend data pass change: null. */}
+                    {card.change != null && (
                     <p className="mb-0 text-xs text-brand-muted">
                         <span
                             className={
@@ -56,6 +58,7 @@ export default function StatCard({ card }) {
                         </span>{' '}
                         {card.caption || 'vs last month'}
                     </p>
+                    )}
                     {sparkOptions && (
                         <div className="dash-sparkline shrink-0 overflow-hidden">
                             <Chart

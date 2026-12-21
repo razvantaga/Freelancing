@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
 
 // store routes
 
@@ -117,4 +118,11 @@ Route::prefix('admin')
     ->group(function () {
         Route::resource('categories', CategoryController::class)
             ->only(['index', 'store', 'update', 'destroy']);
-    });
+});
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('products', ProductController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+});

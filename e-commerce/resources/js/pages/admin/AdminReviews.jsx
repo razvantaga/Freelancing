@@ -2,11 +2,11 @@ import Footer from '@/components/common/admin/Footer';
 import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 
-import useEffect from 'react';
 import ReviewsHeader from '@/components/perPage/admin/customers/ReviewsHeader';
 import RatingOverview from '@/components/perPage/admin/customers/RatingOverview';
 import SentimentChart from '@/components/perPage/admin/customers/SentimentChart';
 import ReviewsList from '@/components/perPage/admin/customers/ReviewsList';
+import { useEffect } from 'react';
 
 export default function AdminReviews() {
     useEffect(() => {

@@ -3,15 +3,76 @@ import Footer from '@/components/common/admin/Footer';
 import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 
-import { PRODUCT_STAT_CARDS, TREND_TEXT } from '@/lib/adminData.jsx';
-import { useEffect } from 'react';
+import ProductModal from '@/components/perPage/admin/products/ProductModal';
 import ProductsHeader from '@/components/perPage/admin/products/ProductsHeader';
 import ProductsTable from '@/components/perPage/admin/products/ProductsTable';
+import { router } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
 
-export default function AdminProducts() {
+export default function AdminProducts({
+    products,
+    stats = [],
+    categories = [],
+    collections = [],
+    editingProduct = null,
+}) {
+    // product is the table row, null in add mode.
+    const [productModal, setProductModal] = useState({
+        isOpen: false,
+        product: null,
+    });
+    const [loadingProductId, setLoadingProductId] = useState(null);
+
     useEffect(() => {
         document.title = 'Products | Northwind Admin';
     }, []);
+
+    const openProductModal = (product = null) => {
+        setProductModal({ isOpen: true, product });
+
+        if (!product) {
+            return;
+        }
+
+        // Fetch only the full data of this product, keeping the URL unchanged.
+        setLoadingProductId(product.id);
+        router.reload({
+            only: ['editingProduct'],
+            data: { edit: product.id },
+            preserveUrl: true,
+
+            onSuccess: (page) => {
+                console.log('Full Inertia props:', page.props);
+                console.log('Editing product:', page.props.editingProduct);
+            },
+
+            onError: (errors) => {
+                console.error('Inertia errors:', errors);
+            },
+
+            onFinish: (visit) => {
+                // A newer reload replaced this one and clears the loading state itself.
+                if (visit.interrupted) {
+                    return;
+                }
+
+                setLoadingProductId((current) =>
+                    current === product.id ? null : current,
+                );
+            },
+        });
+    };
+
+    const closeProductModal = () => {
+        setProductModal({ isOpen: false, product: null });
+        setLoadingProductId(null);
+    };
+
+    // Ignore details left over from a previously opened product.
+    const productDetails =
+        productModal.product && editingProduct?.id === productModal.product.id
+            ? editingProduct
+            : null;
 
     return (
         <>
@@ -35,14 +96,33 @@ export default function AdminProducts() {
                         id="dashboard-content"
                         className="mx-auto w-full max-w-[1600px] grow px-4 py-6 text-brand min-[768px]:px-6 min-[1200px]:px-12 min-[1200px]:py-8"
                     >
-                        <ProductsHeader />
-                        <CardList cardsList={PRODUCT_STAT_CARDS} />
-                        <ProductsTable />
+                        <ProductsHeader
+                            onAddProduct={() => openProductModal()}
+                        />
+                        <CardList cardsList={stats} />
+                        <ProductsTable
+                            products={products}
+                            onEditProduct={openProductModal}
+                        />
                     </main>
 
                     <Footer />
                 </div>
             </div>
+
+            <ProductModal
+                key={(productModal.product?.id ?? 'new') + (productDetails ? '-loaded' : '')}
+                isOpen={productModal.isOpen}
+                product={productModal.product}
+                details={productDetails}
+                isLoading={
+                    loadingProductId !== null &&
+                    loadingProductId === productModal.product?.id
+                }
+                categories={categories}
+                collections={collections}
+                onClose={closeProductModal}
+            />
         </>
     );
 }

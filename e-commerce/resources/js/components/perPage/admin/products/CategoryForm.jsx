@@ -4,13 +4,40 @@ import {
 } from '@/actions/App/Http/Controllers/Admin/CategoryController';
 
 import PanelHeader from '@/components/common/admin/PanelHeader';
+import RichTextEditor from '@/components/common/admin/RichTextEditor';
 import Icon from '@/components/UI/Icon';
 
 import { useForm } from '@inertiajs/react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+// Same limits and messages as CategoryController; name uniqueness is checked by the server.
+const NAME_MAX_LENGTH = 55;
+const DESCRIPTION_MAX_LENGTH = 255;
+
+function validateCategory(values) {
+    const validationErrors = {};
+    const name = (values.name ?? '').trim();
+    const description = values.description ?? '';
+
+    if (!name) {
+        validationErrors.name = 'Please enter category name.';
+    } else if (name.length > NAME_MAX_LENGTH) {
+        validationErrors.name = `Category name cannot exceed ${NAME_MAX_LENGTH} characters.`;
+    }
+
+    if (!description) {
+        validationErrors.description = 'Please enter category description.';
+    } else if (description.length > DESCRIPTION_MAX_LENGTH) {
+        validationErrors.description = `Category description cannot exceed ${DESCRIPTION_MAX_LENGTH} characters.`;
+    }
+
+    return validationErrors;
+}
 
 export default function CategoryForm({ category, onCancel, categories = [] }) {
     const isEditing = Boolean(category);
+    // Bumped after a successful create so the description editor starts empty.
+    const [editorVersion, setEditorVersion] = useState(0);
 
     // Form state managed by Inertia.
     const form = useForm({
@@ -20,7 +47,8 @@ export default function CategoryForm({ category, onCancel, categories = [] }) {
         visible: true,
     });
 
-    const { data, setData, processing, errors, reset, clearErrors } = form;
+    const { data, setData, processing, errors, reset, clearErrors, setError } =
+        form;
 
     // Populate or reset form when selected category changes.
     useEffect(() => {
@@ -38,12 +66,37 @@ export default function CategoryForm({ category, onCancel, categories = [] }) {
     const handleChange = (event) => {
         const { name, value, type, checked } = event.target;
 
-        setData(name, type === 'checkbox' ? checked : value);
+        const nextValue = type === 'checkbox' ? checked : value;
+
+        setData(name, nextValue);
+
+        // Once a field shows an error, re-check it on every change so the
+        // message disappears as soon as the value becomes valid.
+        if (errors[name]) {
+            const fieldError = validateCategory({
+                ...data,
+                [name]: nextValue,
+            })[name];
+
+            if (fieldError) {
+                setError(name, fieldError);
+            } else {
+                clearErrors(name);
+            }
+        }
     };
 
     // Handle form submission.
     const handleSubmit = (event) => {
         event.preventDefault();
+
+        const validationErrors = validateCategory(data);
+
+        if (Object.keys(validationErrors).length > 0) {
+            clearErrors();
+            setError(validationErrors);
+            return;
+        }
 
         if (isEditing) {
             form.submit(updateCategory(category.id), {
@@ -52,7 +105,10 @@ export default function CategoryForm({ category, onCancel, categories = [] }) {
         } else {
             form.submit(storeCategory(), {
                 preserveScroll: true,
-                onSuccess: () => reset(),
+                onSuccess: () => {
+                    reset();
+                    setEditorVersion((version) => version + 1);
+                },
             });
         }
     };
@@ -72,7 +128,12 @@ export default function CategoryForm({ category, onCancel, categories = [] }) {
                 id="categoryFormTitle"
             />
 
-            <form className="p-6" id="categoryForm" onSubmit={handleSubmit}>
+            <form
+                className="p-6"
+                id="categoryForm"
+                onSubmit={handleSubmit}
+                noValidate
+            >
                 {/* Category name */}
                 <div className="mb-4">
                     <label
@@ -91,11 +152,18 @@ export default function CategoryForm({ category, onCancel, categories = [] }) {
                         onChange={handleChange}
                         required
                         maxLength={55}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={
+                            errors.name ? 'categoryNameError' : undefined
+                        }
                         className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                     />
 
                     {errors.name && (
-                        <p className="mt-1 text-sm text-red-600">
+                        <p
+                            id="categoryNameError"
+                            className="mt-1 text-sm text-red-600"
+                        >
                             {errors.name}
                         </p>
                     )}
@@ -143,25 +211,44 @@ export default function CategoryForm({ category, onCancel, categories = [] }) {
 
                 {/* Description */}
                 <div className="mb-4">
-                    <label
-                        htmlFor="categoryDescription"
+                    {/* The editor is not a form control, so it is labelled via aria-labelledby. */}
+                    <span
+                        id="categoryDescriptionLabel"
                         className="mb-1.5 block text-sm font-medium text-brand"
                     >
                         Description
-                    </label>
+                    </span>
 
-                    <textarea
+                    {/* The key recreates the editor for another category or after a create;
+                        the 255 limit counts the HTML and is checked on submit. */}
+                    <RichTextEditor
+                        key={(category?.id ?? 'new') + '-' + editorVersion}
                         id="categoryDescription"
                         name="description"
-                        rows={3}
-                        maxLength={255}
-                        value={data.description}
-                        onChange={handleChange}
-                        className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
+                        labelId="categoryDescriptionLabel"
+                        defaultValue={category?.description ?? ''}
+                        invalid={Boolean(errors.description)}
+                        describedBy={
+                            errors.description
+                                ? 'categoryDescriptionError'
+                                : undefined
+                        }
+                        onChange={(html) =>
+                            handleChange({
+                                target: {
+                                    name: 'description',
+                                    value: html,
+                                    type: 'text',
+                                },
+                            })
+                        }
                     />
 
                     {errors.description && (
-                        <p className="mt-1 text-sm text-red-600">
+                        <p
+                            id="categoryDescriptionError"
+                            className=" text-sm text-red-600"
+                        >
                             {errors.description}
                         </p>
                     )}

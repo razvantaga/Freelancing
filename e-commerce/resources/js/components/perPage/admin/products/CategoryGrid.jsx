@@ -8,6 +8,8 @@ import { useMemo, useState } from 'react';
 import CategoryActions from './CategoryActions';
 
 const pageSize = 6;
+// Shown for categories saved without an icon.
+const defaultIcon = 'tag';
 
 export default function CategoryGrid({ categories, onEdit, onDelete }) {
     console.log('Categories:', categories);
@@ -73,7 +75,9 @@ export default function CategoryGrid({ categories, onEdit, onDelete }) {
                                             }
                                         >
                                             <Icon
-                                                name={category.icon}
+                                                name={
+                                                    category.icon || defaultIcon
+                                                }
                                                 size={20}
                                             />
                                         </span>

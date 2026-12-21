@@ -3,7 +3,15 @@ import ImagePlaceholder from '@/components/common/admin/ImagePlaceholder';
 import PanelHeader from '@/components/common/admin/PanelHeader';
 import { MEDIA_LABELS } from '@/lib/adminData.jsx';
 
-export default function Media() {
+export default function Media({ product = null }) {
+    // Edit mode shows the product's own images; add mode shows the slot labels.
+    const labels = product
+        ? (product.images ?? []).map(
+              (image) =>
+                  image.label || image.alt || image.path.split('/').pop(),
+          )
+        : MEDIA_LABELS;
+
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -17,10 +25,15 @@ export default function Media() {
 
             <div className="p-6">
                 <div className="grid grid-cols-12 gap-4">
-                    {MEDIA_LABELS.map((label) => (
+                    {product && labels.length === 0 && (
+                        <p className="col-span-12 text-sm text-brand-muted">
+                            This product has no images yet.
+                        </p>
+                    )}
+                    {labels.map((label, index) => (
                         <div
                             className="col-span-6 min-[768px]:col-span-3"
-                            key={label}
+                            key={label + index}
                         >
                             <div className="relative">
                                 <ImagePlaceholder

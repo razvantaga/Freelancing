@@ -23,7 +23,7 @@ function matchesOrder(order, query, filters) {
     );
 }
 
-export default function OrdersTable() {
+export default function OrdersTable({ onOpenOrder }) {
     const [selectedIds, setSelectedIds] = useState([]);
     const selectAllRef = useRef(null);
     const {
@@ -215,12 +215,13 @@ export default function OrdersTable() {
                                     />
                                 </td>
                                 <td className="whitespace-nowrap">
-                                    <a
-                                        href="/admin/order-detail"
-                                        className="font-semibold no-underline"
+                                    <button
+                                        type="button"
+                                        onClick={() => onOpenOrder(order)}
+                                        className="cursor-pointer font-semibold no-underline"
                                     >
                                         #{order.id}
-                                    </a>
+                                    </button>
                                     <span className="block text-sm text-brand-muted">
                                         {order.date}
                                     </span>
@@ -270,16 +271,19 @@ export default function OrdersTable() {
                                         </button>
                                         <ul className="absolute top-full right-0 z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
                                             <li>
-                                                <a
-                                                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
-                                                    href="/admin/order-detail"
+                                                <button
+                                                    type="button"
+                                                    className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
+                                                    onClick={() =>
+                                                        onOpenOrder(order)
+                                                    }
                                                 >
                                                     <Icon
                                                         name="eye"
                                                         size={16}
                                                     />{' '}
                                                     View details
-                                                </a>
+                                                </button>
                                             </li>
                                             <li>
                                                 <a

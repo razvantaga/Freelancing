@@ -7,7 +7,9 @@ import {
 } from '@/lib/adminData.jsx';
 import React from 'react';
 
-export default function PersonalizationSettings() {
+export default function PersonalizationSettings({ product = null }) {
+    const settings = product?.personalization_settings ?? null;
+
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -29,7 +31,7 @@ export default function PersonalizationSettings() {
                                 role="switch"
                                 id="allowText"
                                 name="allow_text"
-                                defaultChecked
+                                defaultChecked={Boolean(settings?.allow_text)}
                             />
                             <label
                                 className="text-sm text-brand"
@@ -47,7 +49,7 @@ export default function PersonalizationSettings() {
                                 role="switch"
                                 id="allowImage"
                                 name="allow_image"
-                                defaultChecked
+                                defaultChecked={Boolean(settings?.allow_image)}
                             />
                             <label
                                 className="text-sm text-brand"
@@ -70,7 +72,8 @@ export default function PersonalizationSettings() {
                             className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                             id="maxChars"
                             name="max_chars"
-                            defaultValue="30"
+                            defaultValue={settings?.max_chars ?? ''}
+                            placeholder="e.g. 30"
                             min="1"
                             max="200"
                         />
@@ -88,7 +91,8 @@ export default function PersonalizationSettings() {
                                 className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                                 id="maxFileSize"
                                 name="max_file_size"
-                                defaultValue="5"
+                                defaultValue={settings?.max_file_size_mb ?? ''}
+                                placeholder="e.g. 5"
                                 min="1"
                                 max="20"
                             />
@@ -113,7 +117,10 @@ export default function PersonalizationSettings() {
                                 className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                                 id="personalizationFee"
                                 name="personalization_fee"
-                                defaultValue="3.00"
+                                defaultValue={
+                                    settings?.personalization_fee ?? ''
+                                }
+                                placeholder="0.00"
                                 min="0"
                                 step="0.01"
                             />
@@ -142,7 +149,12 @@ export default function PersonalizationSettings() {
                                             className="w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand"
                                             id={'printArea' + field.label}
                                             name={'print_area_' + field.key}
-                                            defaultValue={field.value}
+                                            defaultValue={
+                                                settings?.[
+                                                    'print_area_' + field.key
+                                                ] ?? ''
+                                            }
+                                            placeholder={String(field.value)}
                                             min="0"
                                             max="100"
                                         />
@@ -167,7 +179,7 @@ export default function PersonalizationSettings() {
                                     id={'font' + (index + 1)}
                                     name="fonts[]"
                                     value={font}
-                                    defaultChecked
+                                    defaultChecked={Boolean(product)}
                                 />
                                 <label
                                     className="text-sm text-brand"
@@ -193,7 +205,7 @@ export default function PersonalizationSettings() {
                                         name="text_colors[]"
                                         value={colorName.toLowerCase()}
                                         autoComplete="off"
-                                        defaultChecked
+                                        defaultChecked={Boolean(product)}
                                     />
                                     <label
                                         className="inline-flex items-center justify-center gap-2 border border-brand/15 px-3 py-1.5 text-xs font-medium tracking-[0.12em] text-brand uppercase transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"

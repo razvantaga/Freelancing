@@ -3,11 +3,9 @@ import StatusBadge from '@/components/common/admin/StatusBadge';
 import TableFooter from '@/components/common/admin/TableFooter';
 import TableToolbar from '@/components/common/admin/TableToolbar';
 import useListFilters from '@/hooks/useListFilters';
-import {
-    PRODUCT_FILTERS,
-    PRODUCT_TABLE as PRODUCTS,
-} from '@/lib/adminData.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { PRODUCT_FILTERS } from '@/lib/adminData.jsx';
+import { router } from '@inertiajs/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 function matchesProduct(product, query, filters) {
     const matchesQuery =
@@ -19,13 +17,27 @@ function matchesProduct(product, query, filters) {
     return (
         matchesQuery &&
         (!filters.category ||
-            product.category.toLowerCase() === filters.category) &&
+            (product.category ?? '').toLowerCase() === filters.category) &&
         (!filters.status || product.status.toLowerCase() === filters.status)
     );
 }
 
-export default function ProductsTable() {
+export default function ProductsTable({ products = [], onEditProduct }) {
     const [selectedSkus, setSelectedSkus] = useState([]);
+    // Category options come from the categories present in the product list.
+    const productFilters = useMemo(() => {
+        const categories = [
+            ...new Set(products.map((product) => product.category)),
+        ]
+            .filter(Boolean)
+            .sort((first, second) => first.localeCompare(second));
+
+        return PRODUCT_FILTERS.map((filter) =>
+            filter.name === 'category'
+                ? { ...filter, options: categories }
+                : filter,
+        );
+    }, [products]);
     const selectAllRef = useRef(null);
     const {
         searchQuery,
@@ -37,7 +49,7 @@ export default function ProductsTable() {
         filteredItems: filteredProducts,
         paginatedItems: paginatedProducts,
         totalPages,
-    } = useListFilters(PRODUCTS, {
+    } = useListFilters(products, {
         initialFilters: { category: '', status: '' },
         matchesItem: matchesProduct,
         pageSize: 8,
@@ -73,6 +85,20 @@ export default function ProductsTable() {
         );
     }
 
+    function handleDelete(product) {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete "${product.name}"?`,
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        router.delete(`/admin/products/${product.id}`, {
+            preserveScroll: true,
+        });
+    }
+
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -90,7 +116,7 @@ export default function ProductsTable() {
             <TableToolbar
                 id="products"
                 placeholder="Search by name or SKU"
-                filters={PRODUCT_FILTERS}
+                filters={productFilters}
                 searchQuery={searchQuery}
                 onSearchChange={setSearchQuery}
                 filterValues={filters}
@@ -189,12 +215,15 @@ export default function ProductsTable() {
                                             <Icon name="package" size={20} />
                                         </div>
                                         <div className="min-w-44">
-                                            <a
-                                                href="/admin/product-edit"
-                                                className="font-semibold text-brand no-underline"
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    onEditProduct(product)
+                                                }
+                                                className="cursor-pointer text-left font-semibold text-brand no-underline"
                                             >
                                                 {product.name}
-                                            </a>
+                                            </button>
                                             <span className="block text-sm text-brand-muted">
                                                 {product.sku}
                                             </span>
@@ -202,13 +231,13 @@ export default function ProductsTable() {
                                     </div>
                                 </td>
                                 <td className="hidden text-sm min-[992px]:table-cell">
-                                    {product.category}
+                                    {product.category ?? '—'}
                                 </td>
                                 <td className="hidden text-sm text-brand-muted min-[768px]:table-cell">
                                     {product.personalization}
                                 </td>
                                 <td className="text-right font-semibold">
-                                    ${product.price}
+                                    {product.price} lei
                                 </td>
                                 <td
                                     className={
@@ -241,16 +270,19 @@ export default function ProductsTable() {
                                         </button>
                                         <ul className="absolute top-full right-0 z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-brand shadow-sm group-hover:block focus-within:block">
                                             <li>
-                                                <a
-                                                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
-                                                    href="/admin/product-edit"
+                                                <button
+                                                    type="button"
+                                                    className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
+                                                    onClick={() =>
+                                                        onEditProduct(product)
+                                                    }
                                                 >
                                                     <Icon
                                                         name="edit"
                                                         size={16}
                                                     />{' '}
                                                     Edit
-                                                </a>
+                                                </button>
                                             </li>
                                             <li>
                                                 <a
@@ -283,6 +315,7 @@ export default function ProductsTable() {
                                                 <a
                                                     className="flex w-full items-center gap-2 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/5"
                                                     href="#"
+                                                    onClick={() => handleDelete(product)}
                                                 >
                                                     <Icon
                                                         name="trash"

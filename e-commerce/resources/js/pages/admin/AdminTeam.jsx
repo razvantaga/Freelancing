@@ -2,11 +2,11 @@ import Footer from '@/components/common/admin/Footer';
 import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 
-import useEffect from 'react';
 import TeamHeader from '@/components/perPage/admin/settings/TeamHeader';
 import TeamMembers from '@/components/perPage/admin/settings/TeamMembers';
 import RolesPermissions from '@/components/perPage/admin/settings/RolesPermissions';
 import TeamWorkload from '@/components/perPage/admin/settings/TeamWorkload';
+import { useEffect } from 'react';
 
 export default function AdminTeam() {
     useEffect(() => {
