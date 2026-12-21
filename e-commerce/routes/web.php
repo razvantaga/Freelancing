@@ -126,3 +126,11 @@ Route::prefix('admin')
         Route::resource('products', ProductController::class)
             ->only(['index', 'store', 'update', 'destroy']);
 });
+
+// customers 
+
+// orders
+
+// team
+
+// inventory
