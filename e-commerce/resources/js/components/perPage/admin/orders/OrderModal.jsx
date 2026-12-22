@@ -65,14 +65,14 @@ export default function OrderModal({ isOpen, order, onClose }) {
 
             <div className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 grid content-start gap-6 min-[1200px]:col-span-8">
-                    <OrderItems />
+                    <OrderItems order={order} />
                     {/* Designs and history only exist for placed orders. */}
                     {isEditing && <OrderPersonalization />}
                     {isEditing && <OrderTimeline />}
                 </div>
                 <div className="col-span-12 grid content-start gap-6 min-[1200px]:col-span-4">
-                    <CustomerCard />
-                    <PaymentSummary />
+                    <CustomerCard order={order} />
+                    <PaymentSummary order={order} />
                 </div>
             </div>
         </Modal>

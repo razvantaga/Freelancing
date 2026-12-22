@@ -2,7 +2,9 @@ import PanelHeader from "@/components/common/admin/PanelHeader";
 import Icon from "@/components/UI/Icon";
 import { ORDER_ITEMS } from "@/lib/adminData";
 
-export default function OrderItems() {
+// order is the table row; null when creating an order, which has no items yet.
+// The line items are demo data, the rows do not include them.
+export default function OrderItems({ order = null }) {
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -10,7 +12,9 @@ export default function OrderItems() {
         >
             <PanelHeader
                 title="Items"
-                subtitle="3 products, 4 units"
+                subtitle={
+                    order ? '3 products, 4 units' : 'No products added yet'
+                }
                 id="orderItemsTitle"
             />
 
@@ -40,7 +44,17 @@ export default function OrderItems() {
                         </tr>
                     </thead>
                     <tbody>
-                        {ORDER_ITEMS.map((item) => (
+                        {!order && (
+                            <tr>
+                                <td
+                                    colSpan={5}
+                                    className="text-center text-sm text-brand-muted"
+                                >
+                                    Products added to the order appear here.
+                                </td>
+                            </tr>
+                        )}
+                        {order && ORDER_ITEMS.map((item) => (
                             <tr
                                 className="transition-colors hover:bg-brand-background/70"
                                 key={item.sku}

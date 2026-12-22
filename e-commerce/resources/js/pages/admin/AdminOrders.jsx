@@ -63,13 +63,7 @@ export default function AdminOrders() {
                             >
                                 <Icon name="download" size={16} /> Export CSV
                             </a>
-                            <button
-                                type="button"
-                                onClick={() => openOrderModal()}
-                                className="inline-flex items-center justify-center gap-2 border border-brand bg-brand px-4 py-2.5 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
-                            >
-                                <Icon name="plus" size={16} /> Create order
-                            </button>
+
                         </PageHeading>
                         <CardList cardsList={ORDER_STAT_CARDS} />
                         <OrdersTable onOpenOrder={openOrderModal} />

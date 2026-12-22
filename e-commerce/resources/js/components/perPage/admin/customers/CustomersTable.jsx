@@ -20,7 +20,7 @@ function matchesCustomer(customer, query, filters) {
     );
 }
 
-export default function CustomersTable() {
+export default function CustomersTable({ onOpenCustomer }) {
     const [selected, setSelected] = useState([]);
     const selectAllRef = useRef(null);
     const {
@@ -182,12 +182,15 @@ export default function CustomersTable() {
                                             size="sm"
                                         />
                                         <div className="min-w-0">
-                                            <a
-                                                href="/admin/customer-detail"
-                                                className="block font-semibold whitespace-nowrap text-brand no-underline"
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    onOpenCustomer(customer)
+                                                }
+                                                className="block cursor-pointer font-semibold whitespace-nowrap text-brand no-underline"
                                             >
                                                 {customer.name}
-                                            </a>
+                                            </button>
                                             <span className="block truncate text-sm text-brand-muted">
                                                 {customer.email}
                                             </span>
@@ -210,13 +213,51 @@ export default function CustomersTable() {
                                     <StatusBadge status={customer.segment} />
                                 </td>
                                 <td className="text-right">
-                                    <a
-                                        href="/admin/customer-detail"
-                                        className="inline-flex items-center justify-center gap-2 border border-0 border-brand/10 bg-white p-2 px-3 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
-                                        aria-label={'View ' + customer.name}
-                                    >
-                                        <Icon name="chevron-right" size={18} />
-                                    </a>
+                                    <div className="group relative">
+                                        <button
+                                            type="button"
+                                            className="inline-flex items-center justify-center gap-2 border border-0 border-brand/10 bg-white p-2 px-3 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                                            aria-expanded="false"
+                                            aria-label={
+                                                'Actions for ' + customer.name
+                                            }
+                                        >
+                                            <Icon name="more" size={18} />
+                                        </button>
+                                        <ul className="absolute top-full right-0 z-50 hidden min-w-48 border border-brand/10 bg-white p-2 text-left text-brand shadow-sm group-hover:block focus-within:block">
+                                            <li>
+                                                <button
+                                                    type="button"
+                                                    className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-brand-muted transition-colors hover:bg-brand-light/60 hover:text-brand"
+                                                    onClick={() =>
+                                                        onOpenCustomer(customer)
+                                                    }
+                                                >
+                                                    <Icon
+                                                        name="edit"
+                                                        size={16}
+                                                    />{' '}
+                                                    Edit
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <hr className="my-1 border-t border-brand/10" />
+                                            </li>
+                                            <li>
+                                                {/* Customers are demo data, so delete is not wired yet. */}
+                                                <button
+                                                    type="button"
+                                                    className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/5"
+                                                >
+                                                    <Icon
+                                                        name="trash"
+                                                        size={16}
+                                                    />{' '}
+                                                    Delete
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
                         ))}

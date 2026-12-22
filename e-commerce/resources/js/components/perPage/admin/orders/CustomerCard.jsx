@@ -3,7 +3,13 @@ import PanelHeader from "@/components/common/admin/PanelHeader";
 import StatusBadge from "@/components/common/admin/StatusBadge";
 import Icon from "@/components/UI/Icon";
 
-export default function CustomerCard() {
+const labelClass = 'mb-1.5 block text-sm font-medium text-brand';
+const inputClass =
+    'w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand';
+
+// order is the table row; null when creating an order.
+// The rows hold only name and email, so phone and address are entered on create.
+export default function CustomerCard({ order = null }) {
     return (
         <section
             className="min-w-0 border border-brand/10 bg-white text-brand"
@@ -18,56 +24,104 @@ export default function CustomerCard() {
                 </a>
             </PanelHeader>
 
-            <div className="p-6">
-                <div className="mb-4 flex items-center gap-4">
-                    <Avatar name="Maria Ionescu" color="primary" size="lg" />
+            {order ? (
+                <div className="p-6">
+                    <div className="mb-4 flex items-center gap-4">
+                        <Avatar
+                            name={order.customer}
+                            color={order.color}
+                            size="lg"
+                        />
+                        <div>
+                            <p className="mb-0 font-semibold">
+                                {order.customer}
+                            </p>
+                            <p className="mb-0 text-sm text-brand-muted">
+                                {order.items} items · ${order.total}
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul className="mb-0 grid list-none gap-2 p-0 text-sm">
+                        <li className="flex items-center gap-2">
+                            <Icon
+                                name="mail"
+                                size={16}
+                                className="shrink-0 text-brand-muted"
+                            />{' '}
+                            <a
+                                href={'mailto:' + order.email}
+                                className="text-brand no-underline hover:underline"
+                            >
+                                {order.email}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            ) : (
+                <div className="p-6">
+                    <div className="mb-4">
+                        <label
+                            htmlFor="orderCustomerName"
+                            className={labelClass}
+                        >
+                            Customer name
+                        </label>
+                        <input
+                            type="text"
+                            id="orderCustomerName"
+                            name="customer"
+                            placeholder="e.g. Maria Ionescu"
+                            className={inputClass}
+                        />
+                    </div>
+                    <div className="mb-4">
+                        <label
+                            htmlFor="orderCustomerEmail"
+                            className={labelClass}
+                        >
+                            Email
+                        </label>
+                        <input
+                            type="email"
+                            id="orderCustomerEmail"
+                            name="email"
+                            placeholder="name@example.com"
+                            className={inputClass}
+                        />
+                    </div>
+                    <div className="mb-4">
+                        <label
+                            htmlFor="orderCustomerPhone"
+                            className={labelClass}
+                        >
+                            Phone
+                        </label>
+                        <input
+                            type="tel"
+                            id="orderCustomerPhone"
+                            name="phone"
+                            placeholder="+40 700 000 000"
+                            className={inputClass}
+                        />
+                    </div>
                     <div>
-                        <p className="mb-0 font-semibold">Maria Ionescu</p>
-                        <p className="mb-1 text-sm text-brand-muted">
-                            18 orders · $1,284.50 spent
-                        </p>
-                        <StatusBadge status="VIP" />
+                        <label
+                            htmlFor="orderShippingAddress"
+                            className={labelClass}
+                        >
+                            Shipping address
+                        </label>
+                        <textarea
+                            id="orderShippingAddress"
+                            name="shipping_address"
+                            rows={3}
+                            placeholder="Street, number, postal code, city"
+                            className={inputClass}
+                        />
                     </div>
                 </div>
-
-                <ul className="mb-6 grid list-none gap-2 p-0 text-sm">
-                    <li className="flex items-center gap-2">
-                        <Icon
-                            name="mail"
-                            size={16}
-                            className="text-brand-muted"
-                        />{' '}
-                        <a
-                            href="mailto:maria.ionescu@example.com"
-                            className="break-all"
-                        >
-                            maria.ionescu@example.com
-                        </a>
-                    </li>
-                    <li className="flex items-center gap-2">
-                        <Icon
-                            name="phone"
-                            size={16}
-                            className="text-brand-muted"
-                        />{' '}
-                        +40 721 000 111
-                    </li>
-                </ul>
-
-                <h3 className="text-sm font-semibold">Shipping address</h3>
-                <address className="mb-6 text-sm text-brand-muted">
-                    Maria Ionescu
-                    <br />
-                    Str. Exemplu 12, Ap. 4<br />
-                    010101 Bucharest, Romania
-                </address>
-
-                <h3 className="text-sm font-semibold">Delivery</h3>
-                <p className="mb-0 flex items-center gap-2 text-sm text-brand-muted">
-                    <Icon name="truck" size={16} /> Express courier · 1–2
-                    business days
-                </p>
-            </div>
+            )}
         </section>
     );
 }

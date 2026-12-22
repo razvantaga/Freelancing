@@ -6,12 +6,25 @@ import TeamHeader from '@/components/perPage/admin/settings/TeamHeader';
 import TeamMembers from '@/components/perPage/admin/settings/TeamMembers';
 import RolesPermissions from '@/components/perPage/admin/settings/RolesPermissions';
 import TeamWorkload from '@/components/perPage/admin/settings/TeamWorkload';
-import { useEffect } from 'react';
+import TeamMemberModal from '@/components/perPage/admin/settings/TeamMemberModal';
+import { useEffect, useState } from 'react';
 
 export default function AdminTeam() {
+    // member is null when inviting a new member.
+    const [memberModal, setMemberModal] = useState({
+        isOpen: false,
+        member: null,
+    });
+
     useEffect(() => {
         document.title = 'Team & roles | Northwind Admin';
     }, []);
+
+    const openMemberModal = (member = null) =>
+        setMemberModal({ isOpen: true, member });
+
+    const closeMemberModal = () =>
+        setMemberModal({ isOpen: false, member: null });
 
     return (
         <>
@@ -35,8 +48,8 @@ export default function AdminTeam() {
                         id="dashboard-content"
                         className="mx-auto w-full max-w-[1600px] grow px-4 py-6 text-brand min-[768px]:px-6 min-[1200px]:px-12 min-[1200px]:py-8"
                     >
-                        <TeamHeader />
-                        <TeamMembers />
+                        <TeamHeader onInvite={() => openMemberModal()} />
+                        <TeamMembers onEditMember={openMemberModal} />
 
                         <div className="grid grid-cols-12 gap-6">
                             <div className="col-span-12 min-[1200px]:col-span-8">
@@ -51,6 +64,12 @@ export default function AdminTeam() {
                     <Footer />
                 </div>
             </div>
+
+            <TeamMemberModal
+                isOpen={memberModal.isOpen}
+                member={memberModal.member}
+                onClose={closeMemberModal}
+            />
         </>
     );
 }

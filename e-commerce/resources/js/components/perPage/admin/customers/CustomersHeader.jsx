@@ -1,7 +1,7 @@
 import Icon from '@/components/UI/Icon';
 import PageHeading from '@/components/common/admin/PageHeading';
 
-export default function CustomersHeader() {
+export default function CustomersHeader({ onAddCustomer }) {
     return (
         <PageHeading
             title="Customers"
@@ -19,6 +19,7 @@ export default function CustomersHeader() {
             </button>
             <button
                 type="button"
+                onClick={onAddCustomer}
                 className="inline-flex items-center justify-center gap-2 border border-brand bg-brand px-4 py-2.5 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
             >
                 <Icon name="user-plus" size={16} /> Add customer

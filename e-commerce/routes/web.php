@@ -112,7 +112,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 
-// admin routes
+// admin categories
 Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -120,6 +120,7 @@ Route::prefix('admin')
             ->only(['index', 'store', 'update', 'destroy']);
 });
 
+// admin products
 Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -127,10 +128,10 @@ Route::prefix('admin')
             ->only(['index', 'store', 'update', 'destroy']);
 });
 
-// customers 
+// admin customers 
 
-// orders
+// admin orders
 
-// team
+// admin team
 
-// inventory
+// admin inventory

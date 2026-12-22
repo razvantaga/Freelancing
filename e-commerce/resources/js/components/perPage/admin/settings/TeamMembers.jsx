@@ -3,7 +3,7 @@ import Avatar from '@/components/common/admin/Avatar';
 import StatusBadge from '@/components/common/admin/StatusBadge';
 import { MEMBERS } from '@/lib/adminData.jsx';
 
-export default function TeamMembers() {
+export default function TeamMembers({ onEditMember }) {
     return (
         <section className="mb-6" aria-labelledby="teamMembersTitle">
             <h2 className="sr-only" id="teamMembersTitle">
@@ -68,6 +68,7 @@ export default function TeamMembers() {
                                     type="button"
                                     className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 border border-brand/15 bg-white text-xs font-medium tracking-[0.12em] text-brand uppercase transition-colors hover:bg-brand-light/60 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
                                     aria-label={`Edit ${member.name}`}
+                                    onClick={() => onEditMember(member)}
                                 >
                                     <Icon name="edit" size={14} />
                                 </button>

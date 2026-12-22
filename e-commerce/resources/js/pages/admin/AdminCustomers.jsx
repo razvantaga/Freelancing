@@ -3,17 +3,30 @@ import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 
 import { STAT_CARDS } from '@/lib/adminData.jsx';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import CardList from '@/components/common/admin/CardsLIst';
 import CustomersHeader from '@/components/perPage/admin/customers/CustomersHeader';
 import CustomerGrowth from '@/components/perPage/admin/customers/CustomerGrowth';
 import CustomerSegments from '@/components/perPage/admin/customers/CustomerSegments';
 import CustomersTable from '@/components/perPage/admin/customers/CustomersTable';
+import CustomerModal from '@/components/perPage/admin/customers/CustomerModal';
 
 export default function AdminCustomers() {
+    // customer is null in add mode.
+    const [customerModal, setCustomerModal] = useState({
+        isOpen: false,
+        customer: null,
+    });
+
     useEffect(() => {
         document.title = 'Customers | Northwind Admin';
     }, []);
+
+    const openCustomerModal = (customer = null) =>
+        setCustomerModal({ isOpen: true, customer });
+
+    const closeCustomerModal = () =>
+        setCustomerModal({ isOpen: false, customer: null });
 
     return (
         <>
@@ -37,7 +50,9 @@ export default function AdminCustomers() {
                         id="dashboard-content"
                         className="mx-auto w-full max-w-[1600px] grow px-4 py-6 text-brand min-[768px]:px-6 min-[1200px]:px-12 min-[1200px]:py-8"
                     >
-                        <CustomersHeader />
+                        <CustomersHeader
+                            onAddCustomer={() => openCustomerModal()}
+                        />
                         <CardList cardsList={STAT_CARDS} />
 
                         <div className="mb-6 grid grid-cols-12 gap-6">
@@ -49,12 +64,18 @@ export default function AdminCustomers() {
                             </div>
                         </div>
 
-                        <CustomersTable />
+                        <CustomersTable onOpenCustomer={openCustomerModal} />
                     </main>
 
                     <Footer />
                 </div>
             </div>
+
+            <CustomerModal
+                isOpen={customerModal.isOpen}
+                customer={customerModal.customer}
+                onClose={closeCustomerModal}
+            />
         </>
     );
 }
