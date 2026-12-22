@@ -32,9 +32,10 @@ function countOrdersByStatus(orders) {
     }, {});
 }
 
-const STATUS_COUNTS = countOrdersByStatus(ORDERS);
 
-export default function OrdersTable({ onOpenOrder }) {
+export default function OrdersTable({ onOpenOrder, orders }) {
+    const STATUS_COUNTS = countOrdersByStatus(orders);
+
     const [selectedIds, setSelectedIds] = useState([]);
     const selectAllRef = useRef(null);
     const {
@@ -48,7 +49,7 @@ export default function OrdersTable({ onOpenOrder }) {
         filteredItems: filteredOrders,
         paginatedItems: paginatedData,
         totalPages,
-    } = useListFilters(ORDERS, {
+    } = useListFilters(orders, {
         initialFilters: { status: '', payment: '', personalization: '' },
         matchesItem: matchesOrder,
         pageSize: 8,
@@ -71,14 +72,14 @@ export default function OrdersTable({ onOpenOrder }) {
         setSelectedIds((current) =>
             event.target.checked
                 ? [
-                      ...new Set([
-                          ...current,
-                          ...filteredOrders.map((order) => order.id),
-                      ]),
-                  ]
+                    ...new Set([
+                        ...current,
+                        ...filteredOrders.map((order) => order.id),
+                    ]),
+                ]
                 : current.filter(
-                      (id) => !filteredOrders.some((order) => order.id === id),
-                  ),
+                    (id) => !filteredOrders.some((order) => order.id === id),
+                ),
         );
     }
 
@@ -133,7 +134,7 @@ export default function OrdersTable({ onOpenOrder }) {
                                         }
                                     >
                                         {index === 0
-                                            ? ORDERS.length
+                                            ? orders.length
                                             : (STATUS_COUNTS[tabStatus] ?? 0)}
                                     </span>
                                 </a>

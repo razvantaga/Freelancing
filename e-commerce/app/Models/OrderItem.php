@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class OrderItem extends Model
 {
+
+protected $casts = [
+    'unit_price' => 'decimal:2',
+    'personalization_fee' => 'decimal:2',
+    'quantity' => 'integer',
+    'total' => 'decimal:2',
+];
+
     /**
      * Get the order associated with this item.
      */

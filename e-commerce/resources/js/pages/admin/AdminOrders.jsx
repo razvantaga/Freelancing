@@ -6,12 +6,10 @@ import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 import OrderModal from '@/components/perPage/admin/orders/OrderModal';
 import OrdersTable from '@/components/perPage/admin/orders/OrdersTable';
-
-import { ORDER_STAT_CARDS } from '@/lib/adminData.jsx';
 import { useEffect, useState } from 'react';
 
 
-export default function AdminOrders() {
+export default function AdminOrders({ orders, stats = [] }) {
     // order is null in create mode.
     const [orderModal, setOrderModal] = useState({
         isOpen: false,
@@ -65,8 +63,8 @@ export default function AdminOrders() {
                             </a>
 
                         </PageHeading>
-                        <CardList cardsList={ORDER_STAT_CARDS} />
-                        <OrdersTable onOpenOrder={openOrderModal} />
+                        <CardList cardsList={stats} />
+                        <OrdersTable onOpenOrder={openOrderModal} orders={orders} />
                     </main>
 
                     <Footer />

@@ -8,6 +8,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
+
+protected $casts = [
+    'placed_at' => 'datetime',
+    'subtotal' => 'decimal:2',
+    'discount_total' => 'decimal:2',
+    'personalization_total' => 'decimal:2',
+    'shipping_total' => 'decimal:2',
+    'tax_total' => 'decimal:2',
+    'total' => 'decimal:2',
+];
+
     /**
      * Get the customer who placed this order.
      */
@@ -54,5 +65,10 @@ class Order extends Model
     public function couponRedemptions(): HasMany
     {
         return $this->hasMany(CouponRedemption::class);
+    }
+
+    public function paymentMethod(): BelongsTo
+    {
+        return $this->belongsTo(PaymentMethod::class);
     }
 }

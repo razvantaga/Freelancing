@@ -5,6 +5,7 @@ use Inertia\Inertia;
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\OrderController;
 
 // store routes
 
@@ -131,6 +132,12 @@ Route::prefix('admin')
 // admin customers 
 
 // admin orders
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('orders', OrderController::class)
+            ->only(['index']);
+});
 
 // admin team
 
