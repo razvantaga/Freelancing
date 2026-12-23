@@ -3,14 +3,14 @@ import Avatar from '@/components/common/admin/Avatar';
 import StatusBadge from '@/components/common/admin/StatusBadge';
 import { MEMBERS } from '@/lib/adminData.jsx';
 
-export default function TeamMembers({ onEditMember }) {
+export default function TeamMembers({ teamMembers, onEditMember }) {
     return (
         <section className="mb-6" aria-labelledby="teamMembersTitle">
             <h2 className="sr-only" id="teamMembersTitle">
                 Team members
             </h2>
             <div className="grid grid-cols-12 gap-6">
-                {MEMBERS.map((member) => (
+                {teamMembers.map((member) => (
                     <div
                         className="col-span-12 min-[576px]:col-span-6 min-[1200px]:col-span-4"
                         key={member.email}
@@ -57,11 +57,13 @@ export default function TeamMembers({ onEditMember }) {
                             </div>
                             <div className="flex items-center justify-between border-t border-brand/10 bg-transparent px-4 py-3 py-4">
                                 <span className="text-sm">
-                                    <span className="font-semibold">
-                                        {member.tasks}
-                                    </span>{' '}
                                     <span className="text-brand-muted">
-                                        tasks this week
+                                        {member.status === 'Invited'
+                                            ? 'Invited in'
+                                            : 'Member since'}
+                                    </span>{' '}
+                                    <span className="font-semibold">
+                                        {member.joined}
                                     </span>
                                 </span>
                                 <button

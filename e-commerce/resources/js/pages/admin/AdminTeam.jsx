@@ -9,7 +9,7 @@ import TeamWorkload from '@/components/perPage/admin/settings/TeamWorkload';
 import TeamMemberModal from '@/components/perPage/admin/settings/TeamMemberModal';
 import { useEffect, useState } from 'react';
 
-export default function AdminTeam() {
+export default function AdminTeam({ teamMembers }) {
     // member is null when inviting a new member.
     const [memberModal, setMemberModal] = useState({
         isOpen: false,
@@ -49,7 +49,7 @@ export default function AdminTeam() {
                         className="mx-auto w-full max-w-[1600px] grow px-4 py-6 text-brand min-[768px]:px-6 min-[1200px]:px-12 min-[1200px]:py-8"
                     >
                         <TeamHeader onInvite={() => openMemberModal()} />
-                        <TeamMembers onEditMember={openMemberModal} />
+                        <TeamMembers teamMembers={teamMembers} onEditMember={openMemberModal} />
 
                         <div className="grid grid-cols-12 gap-6">
                             <div className="col-span-12 min-[1200px]:col-span-8">
@@ -66,6 +66,7 @@ export default function AdminTeam() {
             </div>
 
             <TeamMemberModal
+                key={memberModal.member?.id ?? 'new'}
                 isOpen={memberModal.isOpen}
                 member={memberModal.member}
                 onClose={closeMemberModal}

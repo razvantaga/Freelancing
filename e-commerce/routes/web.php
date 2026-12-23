@@ -6,6 +6,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\TeamController;
 
 // store routes
 
@@ -140,5 +141,11 @@ Route::prefix('admin')
 });
 
 // admin team
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('team', TeamController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+});
 
 // admin inventory

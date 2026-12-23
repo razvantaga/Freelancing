@@ -1,31 +1,108 @@
+import { update as updateTeamMember } from '@/actions/App/Http/Controllers/Admin/TeamController';
+
 import Modal from '@/components/common/admin/Modal';
 import Icon from '@/components/UI/Icon';
+import { useForm } from '@inertiajs/react';
 
 const labelClass = 'mb-1.5 block text-sm font-medium text-brand';
 const inputClass =
     'w-full border border-brand/15 bg-white px-3 py-2 text-brand outline-none placeholder:text-brand-muted/50 focus:border-brand';
 
-// Role options of the former invite form; the label matches member.role.
+// The value matches roles.slug and the label matches member.role.
 const ROLE_OPTIONS = [
     { value: 'admin', label: 'Admin' },
-    { value: 'manager', label: 'Store manager' },
+    { value: 'manager', label: 'Manager' },
     { value: 'designer', label: 'Designer' },
     { value: 'fulfilment', label: 'Fulfilment' },
     { value: 'support', label: 'Support' },
 ];
 
-// Invite / edit team member dialog. member is the card data (null when inviting).
 export default function TeamMemberModal({ isOpen, member, onClose }) {
     const isEditing = Boolean(member);
-    const memberRole =
-        ROLE_OPTIONS.find((role) => role.label === member?.role)?.value ?? '';
+
+    function validateTeamMember(values) {
+        const validationErrors = {};
+
+        if (!values.name?.trim()) {
+            validationErrors.name = 'Name is required.';
+        } else if (values.name.length > 255) {
+            validationErrors.name = 'Name cannot exceed 255 characters.';
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!values.email?.trim()) {
+            validationErrors.email = 'Email is required.';
+        } else if (!emailRegex.test(values.email)) {
+            validationErrors.email = 'Please enter a valid email address.';
+        } else if (values.email.length > 255) {
+            validationErrors.email = 'Email cannot exceed 255 characters.';
+        }
+
+        if (!values.role) {
+            validationErrors.role = 'Please select a role.';
+        }
+
+        return validationErrors;
+    }
+
+
+    const form = useForm({
+        name: member?.name ?? '',
+        email: member?.email ?? '',
+        role: ROLE_OPTIONS.find((role) => role.label === member?.role)?.value ?? ''
+    });
+
+    const { data, setData, processing, errors, clearErrors, setError } = form;
+
+    function handleChange(event) {
+        const { name, value, type, checked } = event.target;
+
+        const nextValue = type === 'checkbox' ? checked : value;
+
+        setData(name, nextValue);
+
+        if (errors[name]) {
+            const fieldError = validateTeamMember({
+                ...data,
+                [name]: nextValue,
+            })[name];
+
+            if (fieldError) {
+                setError(name, fieldError);
+            } else {
+                clearErrors(name);
+            }
+        }
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        const validationErrors = validateTeamMember(data);
+
+        if (Object.keys(validationErrors).length > 0) {
+            clearErrors();
+            setError(validationErrors);
+            return;
+        }
+
+        if (isEditing) {
+            form.submit(updateTeamMember(member.id), {
+                preserveScroll: true,
+                // The redirect reloads the table; the modal closes on success.
+                onSuccess: () => onClose(),
+            });
+        } else {
+            console.log('success');
+        }
+    }
 
     return (
         <Modal
             id="teamMemberModal"
             isOpen={isOpen}
             onClose={onClose}
-            title={isEditing ? 'Edit ' + member.name : 'Invite a team member'}
+            title={isEditing ? 'Edit member ' + data.name : 'Invite a team member'}
             footer={
                 <>
                     <button
@@ -39,6 +116,7 @@ export default function TeamMemberModal({ isOpen, member, onClose }) {
                         type="submit"
                         form="teamMemberModalForm"
                         className="inline-flex items-center justify-center gap-2 border border-brand bg-brand px-4 py-2.5 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                        disabled={processing}
                     >
                         {isEditing ? (
                             <>
@@ -53,10 +131,10 @@ export default function TeamMemberModal({ isOpen, member, onClose }) {
                 </>
             }
         >
-            {/* Saving is not wired to the backend yet, so submit stays on the page. */}
+            {/* Inviting is not wired to the backend yet; only editing is saved. */}
             <form
                 id="teamMemberModalForm"
-                onSubmit={(event) => event.preventDefault()}
+                onSubmit={(event) => handleSubmit(event)}
             >
                 <div className="mb-4">
                     <label htmlFor="teamMemberName" className={labelClass}>
@@ -66,10 +144,16 @@ export default function TeamMemberModal({ isOpen, member, onClose }) {
                         type="text"
                         id="teamMemberName"
                         name="name"
-                        defaultValue={member?.name ?? ''}
+                        defaultValue={data.name}
                         placeholder="e.g. Andreea Pop"
                         className={inputClass}
+                        onChange={handleChange}
                     />
+                    {errors.name && (
+                        <p className="mt-1 mb-4 text-sm text-red-600">
+                            {errors.name}
+                        </p>
+                    )}
                 </div>
                 <div className="mb-4">
                     <label htmlFor="teamMemberEmail" className={labelClass}>
@@ -79,11 +163,17 @@ export default function TeamMemberModal({ isOpen, member, onClose }) {
                         type="email"
                         id="teamMemberEmail"
                         name="email"
-                        defaultValue={member?.email ?? ''}
+                        defaultValue={data.email}
                         placeholder="name@example.com"
                         className={inputClass}
+                        onChange={handleChange}
                         required
                     />
+                    {errors.email && (
+                        <p className="mt-1 mb-4 text-sm text-red-600">
+                            {errors.email}
+                        </p>
+                    )}
                 </div>
                 <label htmlFor="teamMemberRole" className={labelClass}>
                     Role
@@ -92,8 +182,9 @@ export default function TeamMemberModal({ isOpen, member, onClose }) {
                     <select
                         id="teamMemberRole"
                         name="role"
-                        defaultValue={memberRole}
+                        defaultValue={data.role}
                         className="w-full appearance-none border border-brand/15 bg-white py-2 pr-10 pl-3 text-brand transition-colors outline-none focus:border-brand"
+                        onChange={handleChange}
                         required
                     >
                         <option value="" disabled>
@@ -105,6 +196,11 @@ export default function TeamMemberModal({ isOpen, member, onClose }) {
                             </option>
                         ))}
                     </select>
+                    {errors.role && (
+                        <p className="mt-1 mb-4 text-sm text-red-600">
+                            {errors.role}
+                        </p>
+                    )}
                     <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-brand-muted">
                         <Icon name="chevron-down" size={16} />
                     </span>
