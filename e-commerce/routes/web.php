@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\CustomerController;
 
 // store routes
 
@@ -94,10 +95,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::inertia('/personalizations', 'admin/AdminPersonalizations')->name('personalizations');
     Route::inertia('/customers', 'admin/AdminCustomers')->name('customers');
-    Route::get('/customers/{customer}', function (string $customer) {
-        return Inertia::render('admin/AdminCustomerDetail', ['customer' => $customer]);
-    })->name('customers.detail');
-    Route::inertia('/customer-detail', 'admin/AdminCustomerDetail')->name('customers.detail.alias');
 
     Route::inertia('/products', 'admin/AdminProducts')->name('products');
     Route::get('/products/{product}/edit', function (string $product) {
@@ -131,6 +128,12 @@ Route::prefix('admin')
 });
 
 // admin customers 
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('customers', CustomerController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+});
 
 // admin orders
 Route::prefix('admin')

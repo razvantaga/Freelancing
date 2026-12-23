@@ -5,20 +5,21 @@ import { chartOptions } from '@/utils/adminHelpers';
 import { useMemo } from 'react';
 import { adminColorClasses } from '@/lib/adminStyles';
 
-export default function CustomerSegments() {
+// segments maps each segment name to its share of customers, in percent.
+export default function CustomerSegments({ segments, total }) {
     const options = useMemo(
         () =>
             chartOptions({
                 type: 'donut',
                 height: 240,
-                colors: ['primary', 'info', 'accent', 'secondary'],
+                colors: SEGMENTS.map((segment) => segment.color),
                 format: 'percent',
                 legend: false,
-                series: [8, 34, 46, 12],
-                labels: ['VIP', 'Returning', 'New', 'Inactive'],
-                total: { label: 'Customers', value: '12.5k' },
+                series: SEGMENTS.map((segment) => segments[segment.name]),
+                labels: SEGMENTS.map((segment) => segment.name),
+                total: { label: 'Customers', value: String(total) },
             }),
-        [],
+        [segments, total],
     );
 
     return (
@@ -59,7 +60,7 @@ export default function CustomerSegments() {
                                 </span>
                             </span>
                             <span className="font-semibold">
-                                {segment.value}%
+                                {segments[segment.name]}%
                             </span>
                         </li>
                     ))}

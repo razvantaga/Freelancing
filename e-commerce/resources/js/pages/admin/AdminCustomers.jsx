@@ -2,7 +2,6 @@ import Footer from '@/components/common/admin/Footer';
 import Sidebar from '@/components/common/admin/Sidebar';
 import Topbar from '@/components/common/admin/Topbar';
 
-import { STAT_CARDS } from '@/lib/adminData.jsx';
 import { useEffect, useState } from 'react';
 import CardList from '@/components/common/admin/CardsLIst';
 import CustomersHeader from '@/components/perPage/admin/customers/CustomersHeader';
@@ -11,7 +10,7 @@ import CustomerSegments from '@/components/perPage/admin/customers/CustomerSegme
 import CustomersTable from '@/components/perPage/admin/customers/CustomersTable';
 import CustomerModal from '@/components/perPage/admin/customers/CustomerModal';
 
-export default function AdminCustomers() {
+export default function AdminCustomers({ customers, segments, stats, growth }) {
     // customer is null in add mode.
     const [customerModal, setCustomerModal] = useState({
         isOpen: false,
@@ -53,18 +52,21 @@ export default function AdminCustomers() {
                         <CustomersHeader
                             onAddCustomer={() => openCustomerModal()}
                         />
-                        <CardList cardsList={STAT_CARDS} />
+                        <CardList cardsList={stats} />
 
                         <div className="mb-6 grid grid-cols-12 gap-6">
                             <div className="col-span-12 min-[1200px]:col-span-8">
-                                <CustomerGrowth />
+                                <CustomerGrowth growth={growth} />
                             </div>
                             <div className="col-span-12 min-[1200px]:col-span-4">
-                                <CustomerSegments />
+                                <CustomerSegments
+                                    segments={segments}
+                                    total={customers.length}
+                                />
                             </div>
                         </div>
 
-                        <CustomersTable onOpenCustomer={openCustomerModal} />
+                        <CustomersTable customers={customers} onOpenCustomer={openCustomerModal} />
                     </main>
 
                     <Footer />
@@ -72,6 +74,7 @@ export default function AdminCustomers() {
             </div>
 
             <CustomerModal
+                key={customerModal.customer?.id ?? ''}
                 isOpen={customerModal.isOpen}
                 customer={customerModal.customer}
                 onClose={closeCustomerModal}

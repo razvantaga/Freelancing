@@ -17,7 +17,7 @@ export default function CustomerCard({ order = null }) {
         >
             <PanelHeader title="Customer" id="orderCustomerTitle">
                 <a
-                    href="/admin/customer-detail"
+                    href="/admin/customers"
                     className="inline-flex items-center justify-center gap-2 border border-0 bg-transparent px-0 px-3 py-1.5 text-xs font-medium text-brand no-underline underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
                 >
                     View profile

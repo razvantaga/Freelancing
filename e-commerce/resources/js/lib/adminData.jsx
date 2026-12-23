@@ -772,15 +772,9 @@ export const STAT_CARDS = [
 ];
 
 export const SEGMENTS = [
-    { name: 'VIP', value: 8, description: '10+ orders', color: 'primary' },
-    { name: 'Returning', value: 34, description: '2–9 orders', color: 'info' },
-    { name: 'New', value: 46, description: '1 order', color: 'accent' },
-    {
-        name: 'Inactive',
-        value: 12,
-        description: 'No order in 90 days',
-        color: 'secondary',
-    },
+    { name: 'VIP', description: '10+ orders', color: 'primary' },
+    { name: 'Returning', description: '2–9 orders', color: 'info' },
+    { name: 'New', description: '0–1 orders', color: 'accent' },
 ];
 
 export const TREND_TEXT = {

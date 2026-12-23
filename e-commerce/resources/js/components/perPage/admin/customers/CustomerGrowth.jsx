@@ -1,10 +1,10 @@
 import Chart from '@/components/common/admin/Chart';
 import PanelHeader from '@/components/common/admin/PanelHeader';
-import { MONTHS } from '@/lib/adminData.jsx';
 import { chartOptions } from '@/utils/adminHelpers';
 import { useMemo } from 'react';
 
-export default function CustomerGrowth() {
+// growth holds the month labels and the customer counts per month.
+export default function CustomerGrowth({ growth }) {
     const options = useMemo(
         () =>
             chartOptions({
@@ -13,24 +13,12 @@ export default function CustomerGrowth() {
                 colors: ['primary', 'warning'],
                 format: 'number',
                 series: [
-                    {
-                        name: 'New',
-                        data: [
-                            310, 342, 298, 365, 388, 372, 401, 395, 428, 447,
-                            481, 412,
-                        ],
-                    },
-                    {
-                        name: 'Returning',
-                        data: [
-                            212, 228, 219, 246, 262, 271, 289, 284, 307, 326,
-                            352, 341,
-                        ],
-                    },
+                    { name: 'New', data: growth.new },
+                    { name: 'Returning', data: growth.returning },
                 ],
-                categories: MONTHS,
+                categories: growth.months,
             }),
-        [],
+        [growth],
     );
 
     return (
@@ -40,7 +28,7 @@ export default function CustomerGrowth() {
         >
             <PanelHeader
                 title="New vs. returning customers"
-                subtitle="Customers who ordered each month"
+                subtitle={'Customers who ordered each month, ' + growth.period}
                 id="customerGrowthTitle"
             />
 

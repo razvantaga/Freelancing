@@ -4,7 +4,7 @@ import StatusBadge from '@/components/common/admin/StatusBadge';
 import TableFooter from '@/components/common/admin/TableFooter';
 import TableToolbar from '@/components/common/admin/TableToolbar';
 import useListFilters from '@/hooks/useListFilters';
-import { CUSTOMERS } from '@/lib/adminData.jsx';
+import { router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 function matchesCustomer(customer, query, filters) {
@@ -20,7 +20,7 @@ function matchesCustomer(customer, query, filters) {
     );
 }
 
-export default function CustomersTable({ onOpenCustomer }) {
+export default function CustomersTable({ customers, onOpenCustomer }) {
     const [selected, setSelected] = useState([]);
     const selectAllRef = useRef(null);
     const {
@@ -33,7 +33,7 @@ export default function CustomersTable({ onOpenCustomer }) {
         filteredItems: filteredCustomers,
         paginatedItems: paginatedCustomers,
         totalPages,
-    } = useListFilters(CUSTOMERS, {
+    } = useListFilters(customers, {
         initialFilters: { segment: '' },
         matchesItem: matchesCustomer,
         pageSize: 8,
@@ -66,6 +66,21 @@ export default function CustomersTable({ onOpenCustomer }) {
                 ? [...current, email]
                 : current.filter((item) => item !== email),
         );
+    }
+
+    function handleDelete(customer) {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete "${customer.name}"? Their orders are kept, but the account and addresses are removed.`,
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        router.delete(`/admin/customers/${customer.id}`, {
+            preserveScroll: true,
+            onSuccess: () => handleSelectItem(customer.email, false),
+        });
     }
 
     return (
@@ -204,7 +219,7 @@ export default function CustomersTable({ onOpenCustomer }) {
                                     {customer.orders}
                                 </td>
                                 <td className="text-right font-semibold">
-                                    ${customer.spent}
+                                    {customer.spent} lei
                                 </td>
                                 <td className="hidden text-sm text-brand-muted min-[768px]:table-cell">
                                     {customer.joined}
@@ -244,10 +259,12 @@ export default function CustomersTable({ onOpenCustomer }) {
                                                 <hr className="my-1 border-t border-brand/10" />
                                             </li>
                                             <li>
-                                                {/* Customers are demo data, so delete is not wired yet. */}
                                                 <button
                                                     type="button"
                                                     className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/5"
+                                                    onClick={() =>
+                                                        handleDelete(customer)
+                                                    }
                                                 >
                                                     <Icon
                                                         name="trash"
